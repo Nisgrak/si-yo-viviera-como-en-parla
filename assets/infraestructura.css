@@ -782,3 +782,36 @@
 
 /* Una columna sin dato (esperanza de vida, antigüedad de los coches): misma forma, cifra apagada. */
 .tp-cifra--sin .tp-cifra__v { font-size: clamp(1.5rem, 6.5vw, 2.25rem); color: var(--ink-3); margin-top: .55rem; }
+
+/* La espera: las tres listas frente a frente, Parla y la otra en dos columnas. El nombre
+   de cada ciudad, una vez arriba; debajo, una fila por lista con su rótulo a lo ancho, la cifra
+   de este año y, en pequeño, la del mismo mes de los años anteriores. */
+.espera-tres { row-gap: 0; }
+.espera-tres__cab .tp-cifra__que { margin-top: .1rem; }
+.espera-tres__q {
+  grid-column: 1 / -1;
+  margin-top: 1.1rem; padding-top: .7rem; border-top: 1px solid var(--line);
+  font-size: .8125rem; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--ink-2);
+}
+.espera-tres__ahora { display: flex; align-items: baseline; gap: .4rem; }
+.espera-tres__ahora .tp-cifra__v { margin-top: .3rem; font-size: clamp(2rem, 8vw, 2.75rem); }
+.espera-tres__ahora .tp-cifra__que { margin-top: 0; }
+/* El mismo mes de cada año, en barras bajo la cifra. Los años cuelgan bajo el eje; el de este
+   año, en negrita y con su barra en el color de la ciudad. */
+.espera-mini {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 2.6rem)); gap: .45rem;
+  width: fit-content; height: 4.25rem; margin: .55rem 0 1.4rem;
+  border-bottom: 1px solid var(--line-alta);
+}
+.espera-mini__col { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; min-width: 0; }
+.espera-mini__v { font-size: .75rem; font-weight: 700; color: var(--ink-3); font-variant-numeric: tabular-nums; margin-bottom: .15rem; }
+.espera-mini__barra { display: block; width: 100%; border-radius: 3px 3px 0 0; background: var(--line-alta); }
+.espera-mini__y { position: absolute; top: 100%; margin-top: .25rem; font-size: .75rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.espera-mini__col--ultimo .espera-mini__y { font-weight: 800; color: var(--ink); }
+.tp-cifra[data-quien='referencia'] .espera-mini__col--ultimo .espera-mini__barra { background: var(--ref); }
+.tp-cifra[data-quien='referencia'] .espera-mini__col--ultimo .espera-mini__y { color: var(--ref); }
+.tp-cifra[data-quien='aqui'] .espera-mini__col--ultimo .espera-mini__barra { background: var(--ink-3); }
+.espera-tres .espera__ojo { grid-column: 1 / -1; margin-top: .9rem; }
+.espera-tres + .tp-nota { margin-top: 1.5rem; }
+/* El aviso de una lista que se ha encogido mucho: la misma nota, con una raya a la izquierda. */
+.espera__ojo { padding-left: .9rem; border-left: 3px solid var(--ink-3); }

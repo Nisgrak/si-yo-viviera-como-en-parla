@@ -688,6 +688,10 @@ a:hover { text-decoration-color: var(--ref); }
 .ktit__dos { display: grid; grid-template-columns: 1fr 1fr; column-gap: 7mm; align-items: end; margin: .04em 0 .06em; }
 .ktit__col { min-width: 0; }
 .ktit__n--rojo { color: #c02719; }
+/* Varias cifras de cada ciudad, una fila por dato (cartel.js, `filas`). */
+.ktit__filas { align-items: start; }
+.ktit__fila { grid-column: 1 / -1; margin: .3em 0 .04em; }
+.ktit__n--fila { font-size: .9em; }
 /* Una línea corta bajo el nombre de la ciudad o pegada a su cifra (cartel.js, `nota` y `pie`). */
 .ktit__h {
   font-size: .3em; line-height: 1.02; letter-spacing: -.015em; white-space: normal;

@@ -1,0 +1,131 @@
+{
+ "generado": "herramientas/sanidad/desglose_pruebas.py",
+ "hospital": "2664",
+ "meses": [
+  "2025-09",
+  "2026-09"
+ ],
+ "fuente": "https://servicioselectronicos.sanidadmadrid.org/LEQ/ConsultaPruebas.aspx",
+ "tipos": {
+  "COLONOSCOPIAS": {
+   "2025-09": {
+    "pacientes": 72,
+    "dias": 37.79
+   },
+   "2026-09": {
+    "pacientes": 171,
+    "dias": 43.76
+   }
+  },
+  "DENSITOMETRIAS": {
+   "2025-09": {
+    "pacientes": 231,
+    "dias": 66.16
+   },
+   "2026-09": {
+    "pacientes": 6,
+    "dias": 7.33
+   }
+  },
+  "ECOGRAFÍAS": {
+   "2025-09": {
+    "pacientes": 2822,
+    "dias": 119.45
+   },
+   "2026-09": {
+    "pacientes": 1347,
+    "dias": 29.72
+   }
+  },
+  "ECOCARDIOGRAMAS": {
+   "2025-09": {
+    "pacientes": 0,
+    "dias": 0.0
+   },
+   "2026-09": {
+    "pacientes": 0,
+    "dias": 0.0
+   }
+  },
+  "ELECTROMIOGRAMA": {
+   "2025-09": {
+    "pacientes": 88,
+    "dias": 39.58
+   },
+   "2026-09": {
+    "pacientes": 43,
+    "dias": 24.07
+   }
+  },
+  "ERGOMETRÍAS": {
+   "2025-09": {
+    "pacientes": 0,
+    "dias": 0.0
+   },
+   "2026-09": {
+    "pacientes": 0,
+    "dias": 0.0
+   }
+  },
+  "GASTROSCOPIAS": {
+   "2025-09": {
+    "pacientes": 85,
+    "dias": 39.11
+   },
+   "2026-09": {
+    "pacientes": 91,
+    "dias": 30.41
+   }
+  },
+  "HEMODINAMICA": {
+   "2025-09": {
+    "pacientes": 0,
+    "dias": 0.0
+   },
+   "2026-09": {
+    "pacientes": 0,
+    "dias": 0.0
+   }
+  },
+  "MAMOGRAFIAS": {
+   "2025-09": {
+    "pacientes": 332,
+    "dias": 139.03
+   },
+   "2026-09": {
+    "pacientes": 483,
+    "dias": 3.47
+   }
+  },
+  "RESONANCIA MAGNETICA": {
+   "2025-09": {
+    "pacientes": 320,
+    "dias": 91.09
+   },
+   "2026-09": {
+    "pacientes": 110,
+    "dias": 50.68
+   }
+  },
+  "TC": {
+   "2025-09": {
+    "pacientes": 296,
+    "dias": 115.31
+   },
+   "2026-09": {
+    "pacientes": 28,
+    "dias": 26.18
+   }
+  },
+  "TOTAL": {
+   "2025-09": {
+    "pacientes": 4246,
+    "dias": 111.01
+   },
+   "2026-09": {
+    "pacientes": 2279,
+    "dias": 26.04
+   }
+  }
+ }
+}

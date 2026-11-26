@@ -25,13 +25,20 @@ function textoSeparado(e) {
 /* Lo que enseña el cartel montado. */
 export function leerCartel(c) {
   const t = (s) => [...c.querySelectorAll(s)].map(texto);
-  const cols = [...c.querySelectorAll('.ktit__col')].map((col) => ({
+  /* Con `filas` (cartel.js), varias cifras por ciudad: el nombre va en la cabecera y las cifras, fila a
+     fila. Cada columna se lee con la cifra de la primera fila; las demás van en `filas`. */
+  const g = c.querySelector('.ktit__filas');
+  const filas = g ? [...g.querySelectorAll('.ktit__fila')].map((f) => {
+    const v = [f.nextElementSibling, f.nextElementSibling && f.nextElementSibling.nextElementSibling];
+    return { q: texto(f), v: v.map((x) => (x ? texto(x) : '')), rojo: v.map((x) => !!(x && x.classList.contains('ktit__n--rojo'))) };
+  }) : [];
+  const cols = [...c.querySelectorAll('.ktit__col')].map((col, i) => ({
     quien: texto(col.querySelector('.ktit__a') || col),
-    n: texto(col.querySelector('.ktit__n') || col),
-    rojo: !!col.querySelector('.ktit__n--rojo')
+    n: g ? (filas[0] ? filas[0].v[i] : '') : texto(col.querySelector('.ktit__n') || col),
+    rojo: g ? !!(filas[0] && filas[0].rojo[i]) : !!col.querySelector('.ktit__n--rojo')
   }));
   return {
-    cols, texto: texto(c), pre: t('.kpre')[0] || '', antes: t('.ktit > .ktit__a'), q: t('.ktit__q'), fin: t('.ktit__m'),
+    cols, filas, texto: texto(c), pre: t('.kpre')[0] || '', antes: t('.ktit > .ktit__a'), q: t('.ktit__q'), fin: t('.ktit__m'),
     sub: t('.ksub')[0] || '', cajas: [...c.querySelectorAll('.kcaja')].map((x) => ({ q: texto(x.querySelector('b') || { textContent: '' }), v: texto(x) })),
     unica: t('.ktit > .ktit__n')
   };
@@ -162,6 +169,16 @@ export function auditarCarteles({ doc, win, pagina, ciudad, previas, informe, si
           if (otro) informe.fallo('b', donde, `el cartel y la vista previa redondean la cifra de ${c} (${x}) y la pieza en pantalla la enseña con decimales`);
           else informe.fallo('b', donde, `la cifra de ${c} del cartel (${x}) no sale en la pieza de la pantalla`);
         }
+      }
+      /* Las demás filas: cada cifra sale en pantalla y en la descripción, y el rojo, solo en la de Parla. */
+      for (const f of k.filas.slice(1)) {
+        if (f.rojo[1]) informe.fallo('c', donde, `el rojo no está solo en la columna de Parla (fila «${f.q}»)`);
+        f.v.forEach((x, i) => {
+          if (/^[—–-]$/.test(sinUnidad(x))) return;
+          if (sec && !aparece(pantalla, x)) informe.fallo('b', donde, `la cifra de ${k.cols[i].quien} en la fila «${f.q}» del cartel (${x}) no sale en la pieza de la pantalla`);
+          const p = previas.og(ciudad, clave);
+          if (p && !aparece(p.description || '', x)) informe.fallo('b', donde, `la descripción de la vista previa no lleva la cifra de ${k.cols[i].quien} en la fila «${f.q}» (${x})`);
+        });
       }
       if (esFicha) auditarFicha({ k, ficha, sec, donde, informe, og: previas.og(ciudad, id) });
     }

@@ -47,8 +47,10 @@ def lista(c, k):
     # dibujar cómo ha cambiado (None donde el hospital no la publica).
     serie = [round(ant[y]['demoraDias'], 1) if ant.get(y) and ant[y].get('demoraDias') else None
              for y in sorted(ant)] + [round(x['demoraDias'], 1)]
+    # Y los pacientes en lista, en los mismos meses: si la lista se encoge mucho, la media dice poco.
+    pac = [ant[y]['pacientes'] if ant.get(y) else None for y in sorted(ant)] + [x['pacientes']]
     return {'dias': round(x['demoraDias'], 1), 'pacientes': x['pacientes'], 'por1000': x['por1000'],
-            'antes': round(a['demoraDias'], 1) if a else None, 'serie': serie}
+            'antes': round(a['demoraDias'], 1) if a else None, 'serie': serie, 'pacSerie': pac}
 
 
 ciudades = {}
@@ -66,6 +68,32 @@ for cid, c in E['ciudades'].items():
         'sinDato': c.get('sinDato') or [],
     }
 
+# El desglose por tipo de prueba del Infanta Cristina (sanidad/desglose_pruebas.py): de dónde sale la
+# bajada de su lista de pruebas y qué pruebas no publica. Los nombres, como se dicen en la página.
+NOMBRE_PRUEBA = {
+    'COLONOSCOPIAS': 'colonoscopias', 'DENSITOMETRIAS': 'densitometrías', 'ECOGRAFÍAS': 'ecografías',
+    'ECOCARDIOGRAMAS': 'ecocardiogramas', 'ELECTROMIOGRAMA': 'electromiogramas', 'ERGOMETRÍAS': 'ergometrías',
+    'GASTROSCOPIAS': 'gastroscopias', 'HEMODINAMICA': 'hemodinámica', 'MAMOGRAFIAS': 'mamografías',
+    'RESONANCIA MAGNETICA': 'resonancias', 'TC': 'escáneres',
+}
+CODIGO_HOSPITAL = {'2664': 'infanta_cristina'}
+desglose = {}
+ruta_desglose = os.path.join(RAIZ, 'herramientas/sanidad/desglose_pruebas.json')
+if os.path.exists(ruta_desglose):
+    DP = json.load(open(ruta_desglose, encoding='utf-8'))
+    m0, m1 = DP['meses'][0], DP['meses'][-1]
+    tipos = {k: v for k, v in DP['tipos'].items() if k != 'TOTAL'}
+    # Las que más pacientes pierden, de más a menos (solo las que bajan).
+    bajan = sorted(((k, v[m0]['pacientes'], v[m1]['pacientes']) for k, v in tipos.items()
+                    if v[m0] and v[m1] and v[m1]['pacientes'] < v[m0]['pacientes']),
+                   key=lambda x: x[2] - x[1])
+    desglose[CODIGO_HOSPITAL[DP['hospital']]] = {
+        'meses': [m0, m1],
+        'bajan': [[NOMBRE_PRUEBA[k], a, b] for k, a, b in bajan[:3]],
+        # Con 0 pacientes en todos los meses: el hospital no las publica.
+        'noPublica': [NOMBRE_PRUEBA[k] for k, v in tipos.items() if all(x and x['pacientes'] == 0 for x in v.values())],
+    }
+
 f = E['fuentes']
 salida = {
     'mes': E['mes'],
@@ -79,6 +107,7 @@ salida = {
                      f['servicioConsulta']['urls']['quirurgica']],
         'portal': [f['portalQuirurgica']['titulo'], f['portalQuirurgica']['url']],
     },
+    'desglosePruebas': desglose,
     # La memoria de cada hospital, de donde sale su población de referencia.
     'memorias': {hid: f['memoria2024_' + hid]['url'] for hid in CORTO},
 }

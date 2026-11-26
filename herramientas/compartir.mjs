@@ -418,6 +418,37 @@ const listaEspera = (k, tit, sub) => ({
   pie: 'Servicio Madrileño de Salud, listas de espera por hospital, ' + SA.mes + '.',
   desc: (n, a, b, id) => `${sub} ${a} días de media en el hospital de Parla, ${sinArt(SA.ciudades[D.REFERENCIA])}, y ${b} en el que le toca a ${n}, ${sinArt(SA.ciudades[id])}. ${mesCap}, con datos oficiales.`
 });
+/* La espera: las tres listas, una fila cada una, con Parla y la otra ciudad en dos columnas.
+   El rojo, en la cifra de Parla cuando espera más. */
+function imagenEspera(m) {
+  const r = SA.ciudades[D.REFERENCIA], o = SA.ciudades[m.id];
+  const filas = [['quirurgica', 'Para operarse'], ['consultas', 'Primera consulta con el especialista'], ['pruebas', 'Una prueba diagnóstica']];
+  const v = (c, k) => (c[k] ? num(c[k].dias, 1) : '—');
+  const col = (quien, nota, color) => `<div style="display:flex;flex-direction:column;width:300px">
+      <span style="font-size:32px;font-weight:800;font-stretch:75%;text-transform:uppercase;color:${color}">${esc(quien)}</span>
+      <span style="font-size:22px;font-weight:600;color:#525252">${esc(nota)}</span></div>`;
+  const celda = (t, color) => `<span style="display:flex;width:300px;font-size:76px;font-weight:800;font-stretch:62%;line-height:.9;color:${color}">${esc(t)}<span style="font-size:36px;margin-left:10px;align-self:flex-end">días</span></span>`;
+  return `<div style="${LIENZO}">
+    ${fondoBallena(400, 30)}
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:center;gap:18px">
+        <img src="${ballena('#161616', '#8c8c8c')}" style="width:${Math.round(40 * PROPORCION)}px;height:40px">
+        <span style="font-size:28px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#161616">${esc(D.NOMBRE_WEB)}</span>
+        <span style="font-size:28px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#717171">· La espera</span>
+      </div>
+      <span style="font-size:38px;font-weight:700;font-stretch:80%;line-height:1.08;color:#161616">Días que llevan de media en lista, en el hospital que le toca a cada ciudad</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex"><div style="display:flex;width:420px"></div>${col('Parla', sinArt(r), '#1a67c2')}${col(m.nombre, sinArt(o), '#161616')}</div>
+      ${filas.map(([k, q]) => `<div style="display:flex;align-items:flex-end;border-top:2px solid #d4d4d4;padding-top:6px">
+        <span style="display:flex;width:420px;font-size:28px;font-weight:700;line-height:1.1;color:#161616;padding-bottom:8px">${esc(q)}</span>
+        ${celda(v(r, k), r[k] && o[k] && num(r[k].dias, 1) !== num(o[k].dias, 1) && r[k].dias > o[k].dias ? '#c02719' : '#1a67c2')}${celda(v(o, k), '#161616')}
+      </div>`).join('')}
+    </div>
+    <div style="font-size:22px;line-height:1.2;color:#525252">Servicio Madrileño de Salud, listas de espera por hospital, ${esc(SA.mes)}.</div>
+  </div>`;
+}
+
 /* El dato de cada página, como lo calcula la propia página. */
 const CIFRAS = {
   economia: {
@@ -435,13 +466,18 @@ const CIFRAS = {
     desc: (n, a, b) => `De cada 100 viviendas de Parla, ${a} tienen una estación a 15 minutos andando; en ${n}, ${b}. Por dónde sale la gente en coche, lo llena que va la A-42 y qué pasa si falla el tren.`
   },
   espera: {
-    titulo: 'Días que llevan de media en lista los que esperan una operación, en el hospital que le toca a cada ciudad',
+    /* Las tres listas, no solo una: cada una con la cifra de Parla y la de la otra ciudad (imagenEspera). */
+    titulo: 'Días que llevan de media en lista los que siguen esperando, en el hospital que le toca a cada ciudad',
     seccion: 'La espera', unidad: ' días',
     v: (id) => SA.ciudades[id] ? num(SA.ciudades[id].quirurgica.dias, 1) : null,
-    nota: (id) => sinArt(SA.ciudades[id]),
-    linea: (id) => 'Primera consulta: ' + (SA.ciudades[id].consultas ? num(SA.ciudades[id].consultas.dias, 1) + ' días' : 'sin dato'),
+    pintar: (m) => imagenEspera(m),
     pie: 'Servicio Madrileño de Salud, listas de espera por hospital, ' + SA.mes + '.',
-    desc: (n, a, b) => `Quien espera una operación en el hospital de Parla lleva de media ${a} días; en el que le toca a ${n}, ${b} días. La espera para operarse, para el especialista y para una prueba, con datos oficiales.`
+    desc: (n, a, b, id) => {
+      const r = SA.ciudades[D.REFERENCIA], o = SA.ciudades[id];
+      const d = (c, k) => (c[k] ? num(c[k].dias, 1) : 'sin dato');
+      return `Días de media en lista en el hospital de Parla y en el que le toca a ${n}: para operarse, ${d(r, 'quirurgica')} y ${d(o, 'quirurgica')}; ` +
+        `para la primera consulta con el especialista, ${d(r, 'consultas')} y ${d(o, 'consultas')}; para una prueba, ${d(r, 'pruebas')} y ${d(o, 'pruebas')}. ${mesCap}, con datos oficiales.`;
+    }
   },
   cabecera: {
     titulo: 'Tarjetas sanitarias de 14 años o más por cada plaza de médico de familia en los centros de salud',
@@ -980,7 +1016,7 @@ async function previa(clave, m) {
   const par = (f) => (f ? [f(R, 'Parla'), f(m.id, m.nombre)] : null);
   const x = c.nota || c.linea || c.pos ? { nota: par(c.nota), linea: par(c.linea), pos: c.pos ? c.pos(m.id, m.nombre) : null } : null;
   if (process.env.PIEZAS_JSON) (PIEZAS[clave] = PIEZAS[clave] || {})[m.id] = { a, b, x, pie };
-  await pintar(imagenPareja(c.seccion, titulo, m.nombre, a, b, c.unidad, pie, b == null ? c.sola(m.nombre, m.id) : null, x), join(DIST, 'assets/compartir', imagen));
+  await pintar(c.pintar ? c.pintar(m) : imagenPareja(c.seccion, titulo, m.nombre, a, b, c.unidad, pie, b == null ? c.sola(m.nombre, m.id) : null, x), join(DIST, 'assets/compartir', imagen));
   return { imagen, desc: b == null ? c.descSola(m.nombre, a, m.id) : c.desc(m.nombre, a, b, m.id) };
 }
 

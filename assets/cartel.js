@@ -129,6 +129,23 @@
         g.appendChild(c);
       });
       tit.appendChild(g);
+    } else if (d.filas) {
+      /* Con `filas`, varias cifras de cada ciudad frente a frente: { quien: [Parla, otra],
+         nota: [..], filas: [{ q, v: [Parla, otra], rojo }] }. El rótulo de cada fila, a lo ancho. */
+      const g = el('div', 'ktit__dos ktit__filas');
+      d.filas.quien.forEach(function (q, i) {
+        const c = el('div', 'ktit__col');
+        c.appendChild(el('span', 'ktit__a', esc(q)));
+        if (d.filas.nota) c.appendChild(el('span', 'ktit__h ktit__h--nota', esc(d.filas.nota[i])));
+        g.appendChild(c);
+      });
+      d.filas.filas.forEach(function (f) {
+        g.appendChild(el('span', 'ktit__h ktit__fila', esc(f.q)));
+        f.v.forEach(function (v, i) {
+          g.appendChild(el('span', 'ktit__n ktit__n--fila' + (i === 0 && f.rojo ? ' ktit__n--rojo' : ''), cifraHtml(v)));
+        });
+      });
+      tit.appendChild(g);
     } else tit.appendChild(el('span', 'ktit__n', cifraHtml(d.cifra)));
     if (d.que) tit.appendChild(el('span', 'ktit__q', esc(d.que)));
     if (d.fin) tit.appendChild(el('span', 'ktit__m', esc(d.fin)));
@@ -232,9 +249,10 @@
     tit.querySelectorAll('span').forEach(function (sp) {
       if (sp.classList.contains('ktit__sig')) return;      /* va con su número */
       /* El nombre y las líneas pequeñas llevan menos cierre de letras que el titular (que es lo que mide la regla): se les da un poco de aire. */
-      const e = sp.classList.contains('ktit__n') ? 1.35 :
+      const e = sp.classList.contains('ktit__n--fila') ? 1.35 * 0.9 : sp.classList.contains('ktit__n') ? 1.35 :
         sp.classList.contains('ktit__a') ? 0.42 * 1.1 : sp.classList.contains('ktit__h') ? 0.3 * 1.1 : 1;
-      const lim = sp.closest('.ktit__col') ? anchoCol : ancho;
+      /* En `filas`, las cifras no van dentro de una columna, pero ocupan una: la mitad del ancho. */
+      const lim = sp.closest('.ktit__col') || sp.classList.contains('ktit__n--fila') ? anchoCol : ancho;
       /* La cifra (.ktit__n) hereda el cierre de letras del titular en puntos, no en em de su propio
          cuerpo (1,35 veces mayor): la regla lo copia, o se queda corta y la cifra se sale de su columna. */
       const cifra = sp.classList.contains('ktit__n');

@@ -123,34 +123,79 @@
   /* ── La espera: las listas del hospital de cada ciudad ───────────────
      Los datos los escribe herramientas/sanidad.py. Se compara el hospital
      que le corresponde a cada ciudad (Pinto no tiene: le toca el de
-     Getafe), con la demora media de los que siguen en lista. Si en alguna
-     lista Parla espera menos, se dice. */
-  /* Las dos listas con su propio cartel: la primera consulta con el especialista y
-     las pruebas. Parla y la otra ciudad frente a frente, cada una con el hospital
-     que le toca; el rojo, en la columna de Parla, si espera más (menos días es mejor). */
+     Getafe), con la demora media de los que siguen en lista. Las tres
+     listas pesan lo mismo: operarse, la primera consulta con el especialista
+     y una prueba. Contar solo una sería escoger la que conviene.
+     Cada cifra sale una vez: debajo de la de este año, el mismo mes de cada
+     año en barras pequeñas (miniEspera), en vez de un gráfico aparte que la repita.
+     Un cartel para la sección, con las tres listas. Los enlaces de antes a
+     /getafe/consultas/ y /getafe/pruebas/ siguen llevando aquí (compartir.mjs). */
+  const LISTAS_ESPERA = ['quirurgica', 'consultas', 'pruebas'];
   const TEXTO_LISTA = {
-    consultas: { seccion: 'La primera consulta', antes: 'Para la primera consulta con el especialista',
-      sub: 'Días que llevan de media en lista los que siguen esperando', enlace: 'La primera consulta con el especialista en Parla y en ' },
-    pruebas: { seccion: 'Las pruebas', antes: 'Para una prueba diagnóstica',
-      sub: 'Escáner, resonancia, ecografía, colonoscopia… Días que llevan de media en lista los que siguen esperando',
-      enlace: 'La espera para una prueba en Parla y en ' }
+    quirurgica: { corto: 'Para operarse', puesto: 'para operarse', cartel: 'Para operarse' },
+    consultas: { corto: 'Primera consulta con el especialista', puesto: 'para la primera consulta', cartel: 'Primera consulta' },
+    pruebas: { corto: 'Una prueba: escáner, resonancia, ecografía…', puesto: 'para una prueba', cartel: 'Una prueba' }
   };
-  function cartelLista(k, r, a, S) {
-    const T = TEXTO_LISTA[k];
-    const hospital = function (c) { return c.corto.replace(/^(el|la) /, ''); };
-    botones('#' + k + '-botones', k, T.seccion, function () {
-      const c = function (id) { return id === REF ? r : a; };
-      const d = function (id) { return c(id)[k].dias; };
-      return {
-        pre: 'Parla frente a ' + NOMBRE[AQUI] + ' · ' + T.seccion + ', ' + S.mes,
-        antes: T.antes,
-        dos: window.CARTEL.frente(NOMBRE, REF, AQUI, function (id) { return num(d(id), 1); },
-          num(d(REF), 1) !== num(d(AQUI), 1) && d(REF) > d(AQUI), { nota: function (id) { return hospital(c(id)); } }),
-        que: 'días de media en lista',
-        sub: T.sub + ' en ' + S.mes + ', en el hospital que le toca a cada ciudad.',
-        cajas: [{ q: 'Fuente', v: S.fuentes.consulta[0].replace(' · ', ', ') + '.' }]
-      };
-    }, T.enlace + NOMBRE[AQUI], 'espera-' + k);
+  function sinArticulo(c) { return c.corto.replace(/^(el|la) /, ''); }
+
+  /* Los hospitales distintos de las once ciudades, una vez cada uno. */
+  function hospitalesEspera(S) {
+    const vistos = {};
+    return Object.keys(S.ciudades).map(function (id) { return S.ciudades[id]; }).filter(function (c) {
+      if (vistos[c.hid]) return false;
+      vistos[c.hid] = true;
+      return true;
+    });
+  }
+  /* «el de menos espera», «el 2.º con menos espera», «el 3.º con más espera»: desde el lado más cercano. */
+  function puestoEspera(S, k, c) {
+    const hs = hospitalesEspera(S).filter(function (h) { return h[k]; });
+    const menos = hs.filter(function (h) { return h[k].dias < c[k].dias; }).length;
+    const mas = hs.filter(function (h) { return h[k].dias > c[k].dias; }).length;
+    const lado = menos <= mas ? 'menos' : 'más';
+    const p = (menos <= mas ? menos : mas) + 1;
+    return { texto: (p === 1 ? 'el de ' : 'el ' + p + '.º con ') + lado + ' espera', n: hs.length };
+  }
+
+  /* Si la lista de un hospital se ha quedado en menos del 60 % de los pacientes de hace un año, su
+     media se compara mal: se dice, con lo que se sabe de dónde sale la bajada (desglosePruebas). */
+  function avisoLista(S, k, c) {
+    const ps = c[k].pacSerie || [];
+    const p1 = ps[ps.length - 1], p0 = ps[ps.length - 2];
+    if (p0 == null || p1 == null || p1 >= 0.6 * p0) return null;
+    const ds = k === 'pruebas' && S.desglosePruebas ? S.desglosePruebas[c.hid] : null;
+    const lista = { quirurgica: 'para operarse', consultas: 'de primeras consultas', pruebas: 'de pruebas' }[k];
+    const nota = el('p', 'tp-nota espera__ojo');
+    nota.appendChild(el('strong', null, 'La lista ' + lista + ' ' + del_(c.corto) + ' ha encogido. '));
+    nota.appendChild(document.createTextNode('Ha pasado de ' + entero(p0) + ' pacientes en ' + S.mes.split(' de ')[0] + ' de ' +
+      S.anios[S.anios.length - 2] + ' a ' + entero(p1) + ' en ' + S.mes +
+      (ds && ds.bajan.length ? ', sobre todo en ' + listaY(ds.bajan.map(function (b) {
+        return b[0] + ' (de ' + entero(b[1]) + ' a ' + entero(b[2]) + ')';
+      })) : '') + '. El SERMAS no dice por qué. Puede ser que el hospital atienda a más gente o que derive pacientes a otros centros; ' +
+      'con estos datos no se distingue. Por eso su media de días se compara mal con la de antes y con la de otros hospitales.' +
+      (ds && ds.noPublica.length ? ' Además, ' + c.corto + ' no publica ' + listaY(ds.noPublica).replace(/ y ([^ ]+)$/, ' ni $1') +
+        ', que no entran en su media.' : '')));
+    return nota;
+  }
+
+  /* Bajo la cifra de una lista, el mismo mes de cada año en barras. La de este año va en color y con
+     el año en negrita, sin número encima: su número es la cifra grande de arriba. */
+  function miniEspera(S, x, tope, c, k) {
+    const g = el('div', 'espera-mini');
+    g.setAttribute('role', 'img');
+    g.setAttribute('aria-label', mayuscula(c.corto) + ', ' + TEXTO_LISTA[k].puesto + ', cada ' + S.mes.split(' de ')[0] + ': ' +
+      S.anios.map(function (y, i) { const v = x.serie[i]; return y + ', ' + (v == null ? 'sin dato' : num(v, 1) + ' días'); }).join('; '));
+    S.anios.forEach(function (y, i) {
+      const v = x.serie[i], ultimo = i === S.anios.length - 1;
+      const col = el('div', 'espera-mini__col' + (ultimo ? ' espera-mini__col--ultimo' : ''));
+      if (!ultimo) col.appendChild(el('span', 'espera-mini__v', v == null ? '—' : num(v, 0)));
+      const barra = el('span', 'espera-mini__barra');
+      barra.style.height = (v == null ? 0 : v / tope * 100).toFixed(1) + '%';
+      col.appendChild(barra);
+      col.appendChild(el('span', 'espera-mini__y', y));
+      g.appendChild(col);
+    });
+    return g;
   }
 
   function espera() {
@@ -159,126 +204,83 @@
     if (!S || !S.ciudades[REF] || !S.ciudades[AQUI]) { if (caja) caja.hidden = true; return; }
     if (caja) caja.hidden = false;
     const r = S.ciudades[REF], a = S.ciudades[AQUI];
-    const dias = function (v) { return num(v, 1) + ' días'; };
+    const misma = r.hid === a.hid;
+    const previos = S.anios.slice(0, -1);
     $('#espera-txt').textContent = 'Lo que llevan esperando de media los que siguen en lista en el hospital que ' +
-      'le toca a cada ciudad: para operarse, para la primera consulta con el especialista y para una prueba.';
+      'le toca a cada ciudad, en ' + S.mes + ': para operarse, para la primera consulta con el especialista y para una prueba. ' +
+      'Debajo de cada cifra, en barras, la del mismo mes de ' + listaY(previos) + '.';
 
-    /* La espera para operarse, en grande, y cómo ha cambiado el mismo mes de cada año. */
-    $('#espera-evolucion').textContent = 'Días de espera para operarse, cada ' + S.mes.split(' de ')[0];
+    /* Las tres listas frente a frente: el nombre de cada ciudad una vez y, debajo, una fila por lista. */
     const cif = $('#espera-cifras');
     vaciar(cif);
     [[REF, r, 'referencia'], [AQUI, a, 'aqui']].forEach(function (g) {
-      const d = el('div', 'tp-cifra');
+      const d = el('div', 'tp-cifra espera-tres__cab');
       d.dataset.quien = g[2];
       d.appendChild(el('p', 'tp-cifra__quien', NOMBRE[g[0]]));
-      d.appendChild(el('p', 'tp-cifra__v', num(g[1].quirurgica.dias, 1)));
-      d.appendChild(el('p', 'tp-cifra__que', 'días de espera media para operarse en ' + g[1].corto + ', ' + S.mes));
+      d.appendChild(el('p', 'tp-cifra__que', mayuscula(g[1].corto)));
       cif.appendChild(d);
     });
-    const ev = $('#espera-evol');
-    vaciar(ev);
-    /* Parla no comparte hospital con ninguna, pero por si acaso. */
-    const misma = r.hid === a.hid;
-    const series = [[REF, r, 'referencia']].concat(misma ? [] : [[AQUI, a, 'aqui']]);
-    const topeEv = Math.max.apply(null, series.reduce(function (t, g) {
-      return t.concat(g[1].quirurgica.serie.filter(function (v) { return v != null; }));
-    }, []));
-    series.forEach(function (g) {
-      const panel = el('div', 'evol__panel');
-      panel.dataset.quien = g[2];
-      panel.appendChild(el('p', 'evol__quien', mayuscula(g[1].corto)));
-      const cols = el('div', 'evol__cols');
-      cols.setAttribute('role', 'img');
-      cols.setAttribute('aria-label', mayuscula(g[1].corto) + ': ' + S.anios.map(function (y, i) {
-        const v = g[1].quirurgica.serie[i]; return y + ', ' + (v == null ? 'sin dato' : dias(v));
-      }).join('; '));
-      S.anios.forEach(function (y, i) {
-        const v = g[1].quirurgica.serie[i];
-        const c = el('div', 'evol__col' + (i === S.anios.length - 1 ? ' evol__col--ultimo' : ''));
-        c.appendChild(el('span', 'evol__v', v == null ? '—' : num(v, 0)));
-        const barra = el('span', 'evol__barra');
-        barra.style.height = (v == null ? 0 : v / topeEv * 100).toFixed(1) + '%';
-        c.appendChild(barra);
-        c.appendChild(el('span', 'evol__y', y));
-        cols.appendChild(c);
-      });
-      panel.appendChild(cols);
-      ev.appendChild(panel);
-    });
-    const subida = function (c) {
-      const se = c.quirurgica.serie, ini = se[0], fin = se[se.length - 1];
-      if (ini == null) return null;
-      return fin - ini;
-    };
-    const sr = subida(r), sa = subida(a);
-    const cambio = function (v) { return (v > 0 ? 'ha subido ' : 'ha bajado ') + num(Math.abs(v)) + ' días'; };
-    $('#espera-evol-txt').textContent = sr == null ? '' : 'Desde ' + S.antes + ', la espera para operarse en ' +
-      r.corto + ' ' + cambio(sr) + (misma || sa == null ? '.' : '; en ' + a.corto + ' ' + cambio(sa) + '.');
-
-    const LISTAS = [['consultas', 'Para la primera consulta con el especialista'],
-      ['pruebas', 'Para una prueba: escáner, resonancia, ecografía, colonoscopia…']];
-    const cont = $('#espera-listas');
-    vaciar(cont);
     let menos = 0, mas = 0, comparadas = 0;
-    const comparar = function (x, y) { comparadas++; if (x.dias < y.dias) menos++; else if (x.dias > y.dias) mas++; };
-    LISTAS.forEach(function (L) {
-      const k = L[0];
-      /* La barra va contra la espera más larga de los hospitales de las once. */
-      const tope = Object.keys(S.ciudades).reduce(function (t, id) {
-        const x = S.ciudades[id][k]; return x ? Math.max(t, x.dias) : t;
-      }, 0);
-      const hL = el('h3', 'espera__h', L[1]);
-      hL.id = 'espera-' + k;
-      hL.dataset.sentido = 'menos';
-      cont.appendChild(hL);
-      const ul = el('ul', 'mun salir__filas espera__filas');
-      [[REF, 'referencia', r], [AQUI, 'aqui', a]].forEach(function (g) {
-        const x = g[2][k];
-        const li = el('li', 'mun__fila');
-        li.setAttribute('data-quien', g[1]);
-        li.appendChild(el('span', 'mun__q', NOMBRE[g[0]] + ' · ' + g[2].corto.replace(/^(el|la) /, '')));
-        li.appendChild(el('span', 'mun__v', x ? dias(x.dias) : 'sin dato'));
-        const b = el('span', 'mun__barra');
-        const i = el('i');
-        i.style.width = (x ? x.dias / tope * 100 : 0).toFixed(1) + '%';
-        b.appendChild(i);
-        li.appendChild(b);
-        ul.appendChild(li);
+    const peores = [];
+    LISTAS_ESPERA.forEach(function (k) {
+      const q = el('h3', 'espera-tres__q', TEXTO_LISTA[k].corto);
+      q.id = 'espera-' + k;            /* adonde llevan /getafe/consultas/ y /getafe/pruebas/ */
+      /* Sin data-sentido: «Cuanto menos, mejor» va una vez, el de toda la rejilla (#espera-cifras). */
+      cif.appendChild(q);
+      /* La misma escala para las dos columnas de la fila: la espera más larga de sus barras. */
+      const tope = Math.max.apply(null, [r, a].reduce(function (s, c) {
+        return s.concat(c[k] ? c[k].serie.filter(function (v) { return v != null; }) : []);
+      }, [1]));
+      [[r, 'referencia'], [a, 'aqui']].forEach(function (g) {
+        const x = g[0][k];
+        const d = el('div', 'tp-cifra espera-tres__v' + (x ? '' : ' tp-cifra--sin'));
+        d.dataset.quien = g[1];
+        const v = el('p', 'espera-tres__ahora');
+        v.appendChild(el('span', 'tp-cifra__v', x ? num(x.dias, 1) : 'sin dato'));
+        if (x) v.appendChild(el('span', 'tp-cifra__que', 'días'));
+        d.appendChild(v);
+        if (x) d.appendChild(miniEspera(S, x, tope, g[0], k));
+        cif.appendChild(d);
       });
-      cont.appendChild(ul);
       if (r[k] && a[k]) {
-        comparar(r[k], a[k]);
-        if (TEXTO_LISTA[k]) {
-          /* El cartel de la lista y «Compartir esta sección» (/getafe/consultas/, /getafe/pruebas/). */
-          const bl = el('div', 'seccion__botones');
-          bl.id = k + '-botones';
-          cont.appendChild(bl);
-          cartelLista(k, r, a, S);
-        }
-      } else {
-        const sin = [r, a].filter(function (c) { return !c[k]; }).map(function (c) { return c.corto; });
-        cont.appendChild(el('p', 'salir__pie', mayuscula(listaY(sin)) + (sin.length > 1 ? ' no tienen' : ' no tiene') +
-          ' dato de esta lista en ' + S.mes + '.'));
+        comparadas++;
+        if (r[k].dias < a[k].dias) menos++; else if (r[k].dias > a[k].dias) { mas++; peores.push(k); }
       }
+      [r].concat(misma ? [] : [a]).forEach(function (c) {
+        const n = c[k] && avisoLista(S, k, c);
+        if (n) cif.appendChild(n);
+      });
     });
 
-    /* El balance de las tres listas, sin adornos. */
-    if (r.quirurgica && a.quirurgica) comparar(r.quirurgica, a.quirurgica);
+    /* Dónde queda el hospital de Parla entre los de las once, lista a lista. */
+    const pos = LISTAS_ESPERA.filter(function (k) { return r[k]; }).map(function (k) {
+      const p = puestoEspera(S, k, r);
+      return { k: k, texto: p.texto, n: p.n };
+    });
+    const nHosp = pos.length ? pos[0].n : 0;
+    $('#espera-puesto').textContent = pos.length ? 'De los ' + letra(nHosp) + ' hospitales que les tocan a las ' +
+      letra(IDS_TODAS().length) + ' ciudades, el Infanta Cristina es ' + listaY(pos.map(function (p) {
+        return p.texto + ' ' + TEXTO_LISTA[p.k].puesto;
+      })) + '.' : '';
+
+    /* El balance de las tres listas, sin adornos. Un empate no cuenta ni como menos ni como más. */
     const cuantas = ['ninguna', 'una', 'dos', 'tres'];
-    /* Un empate no cuenta ni como menos ni como más. */
-    let t = misma || !comparadas ? '' : comparadas === 1
-      ? 'En la única lista que publican los dos, la de operarse, se espera ' + (menos ? 'menos' : mas ? 'más' : 'lo mismo') + ' en el hospital de Parla. '
-      : menos === comparadas ? 'En las ' + cuantas[comparadas] + ' listas se espera menos en el hospital de Parla. '
-      : mas === comparadas ? 'En las ' + cuantas[comparadas] + ' listas se espera más en el hospital de Parla. '
-      : 'En ' + cuantas[menos] + ' de las ' + cuantas[comparadas] + ' listas se espera menos en el hospital de Parla. ';
-    $('#espera-cuenta').textContent = t;
+    $('#espera-cuenta').textContent = misma || !comparadas ? '' : comparadas === 1
+      ? 'En la única lista que publican los dos, se espera ' + (menos ? 'menos' : mas ? 'más' : 'lo mismo') + ' en el hospital de Parla.'
+      : menos === comparadas ? 'En las ' + cuantas[comparadas] + ' listas se espera menos en el hospital de Parla.'
+      : mas === comparadas ? 'En las ' + cuantas[comparadas] + ' listas se espera más en el hospital de Parla.'
+      : 'En ' + cuantas[menos] + ' de las ' + cuantas[comparadas] + ' listas se espera menos en el hospital de Parla' +
+        (mas ? '; ' + listaY(peores.map(function (k) { return TEXTO_LISTA[k].puesto; })) + ', más.' : '.');
 
     const pie = $('#espera-pie');
     vaciar(pie);
     pie.appendChild(document.createTextNode('Demora media, en días naturales, de los que seguían en lista en ' + S.mes +
-      '. Con la libre elección, cualquiera puede pedir otro hospital, y cada hospital atiende también a gente de fuera de su zona, ' +
-      'así que en la lista hay también gente de fuera. Pacientes en lista para operarse por cada 1.000 personas que tiene asignadas: ' +
-      num(r.quirurgica.por1000, 1) + ' en ' + r.corto + ' y ' + num(a.quirurgica.por1000, 1) + ' en ' + a.corto + '. '));
+      ', y la del mismo mes de los dos años anteriores (las listas cambian con la época del año). ' +
+      'Con la libre elección, cualquiera puede pedir otro hospital, así que en la lista de cada uno hay también gente de fuera de su zona. ' +
+      'Pacientes en lista por cada 1.000 personas que tiene asignadas cada hospital, en ' + r.corto + (misma ? '' : ' y en ' + a.corto) + ': ' +
+      LISTAS_ESPERA.filter(function (k) { return r[k] && a[k]; }).map(function (k) {
+        return TEXTO_LISTA[k].puesto + ', ' + num(r[k].por1000, 1) + (misma ? '' : ' y ' + num(a[k].por1000, 1));
+      }).join('; ') + '. '));
     const f1 = el('a', null, S.fuentes.consulta[0]);
     f1.href = S.fuentes.consulta[1];
     pie.appendChild(f1);
@@ -291,26 +293,27 @@
     });
     pie.appendChild(document.createTextNode('.'));
 
-    /* El cartel y el enlace con su vista previa (/getafe/espera/). */
+    /* El cartel de la sección y el enlace con su vista previa (/getafe/espera/): las tres listas, frente a frente. */
     const bot = $('#espera-botones');
     vaciar(bot);
     if (!window.CARTEL) return;
-    const sinArticulo = function (c) { return c.corto.replace(/^(el|la) /, ''); };
     bot.appendChild(window.CARTEL.boton({
       id: 'espera', ciudad: function () { return AQUI; },
       titulo: function () { return 'Parla y ' + NOMBRE[AQUI] + ' · La espera'; },
       datos: function () {
         return {
           pre: 'Parla frente a ' + NOMBRE[AQUI] + ' · La espera, ' + S.mes,
-          antes: 'Días de espera media para operarse',
-          dos: window.CARTEL.frente(NOMBRE, REF, AQUI, function (id) { return num((id === REF ? r : a).quirurgica.dias, 1); },
-            num(r.quirurgica.dias, 1) !== num(a.quirurgica.dias, 1) && r.quirurgica.dias > a.quirurgica.dias,
-            { nota: function (id) { return sinArticulo(id === REF ? r : a); } }),
-          que: 'días',
-          sub: 'En lista, en el hospital que le toca a cada ciudad, en ' + S.mes + '.',
-          cajas: [{ q: 'Parla, primera consulta', v: dias(r.consultas.dias), ref: true },
-            { q: NOMBRE[AQUI] + ', primera consulta', v: a.consultas ? dias(a.consultas.dias) : 'sin dato' },
-            cajaFuente([S.fuentes.consulta])]
+          antes: 'Días de espera media en el hospital',
+          filas: {
+            quien: [NOMBRE[REF], NOMBRE[AQUI]], nota: [sinArticulo(r), sinArticulo(a)],
+            filas: LISTAS_ESPERA.map(function (k) {
+              return { q: TEXTO_LISTA[k].cartel,
+                v: [r[k] ? num(r[k].dias, 1) : '—', a[k] ? num(a[k].dias, 1) : '—'],
+                rojo: !!(r[k] && a[k]) && num(r[k].dias, 1) !== num(a[k].dias, 1) && r[k].dias > a[k].dias };
+            })
+          },
+          sub: 'Lo que llevan de media en lista los que siguen esperando, en el hospital que le toca a cada ciudad, en ' + S.mes + '.',
+          cajas: [cajaFuente([S.fuentes.consulta])]
         };
       }
     }));

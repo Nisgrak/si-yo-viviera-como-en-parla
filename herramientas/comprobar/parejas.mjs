@@ -20,7 +20,6 @@ export const PAREJAS_EN_DOS_COLUMNAS = [
   'duenos-cien:cien',
   'especial-cifras:tp-cifra',
   'espera-cifras:tp-cifra',
-  'espera-evol:evol__panel',
   'estudios-cifras:tp-cifra',
   'falla-cifras:tp-cifra',
   'falla-juntos:tp__col',
