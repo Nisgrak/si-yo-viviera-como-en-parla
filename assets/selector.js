@@ -13,6 +13,17 @@
    cifra con window.SELECTOR_DATO = function (id) { return '21'; }.
    ═══════════════════════════════════════════════════════════════════════ */
 
+/* ¿La visita llega con una ciudad ya elegida? (la vista previa de una ciudad,
+   un #ciudad en el enlace o la que se guardó en otra visita). Solo entonces
+   cada página pone en la barra la dirección de esa ciudad al cargar. Si no,
+   la deja como está: Google llega sin nada de eso, y cambiarle
+   infraestructura.html por /getafe/infraestructura/, que lleva noindex, lo
+   tomaba por una redirección y no indexaba la sección. */
+window.CIUDAD_ELEGIDA = (function () {
+  if (document.documentElement.hasAttribute('data-ciudad') || location.hash.length > 1) return true;
+  try { return !!localStorage.getItem('municipio'); } catch (e) { return false; }
+})();
+
 (function () {
   'use strict';
 

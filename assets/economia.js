@@ -1068,6 +1068,6 @@
     pintar();
   });
   fuentesMetodo();
-  enlace();
+  if (window.CIUDAD_ELEGIDA) enlace();
   pintar();
 })();

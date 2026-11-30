@@ -1290,6 +1290,6 @@
     const h = (location.hash || '').replace('#', '');
     if (valida(h) && h !== AQUI) { sel.value = h; sel.dispatchEvent(new Event('change')); }
   });
-  enlace();
+  if (window.CIUDAD_ELEGIDA) enlace();
   pintar();
 })();

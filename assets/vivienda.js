@@ -989,6 +989,6 @@
     enlace();
     pintar();
   });
-  enlace();
+  if (window.CIUDAD_ELEGIDA) enlace();
   pintar();
 })();
