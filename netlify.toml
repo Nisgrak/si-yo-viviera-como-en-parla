@@ -6,3 +6,49 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Cada sección, una sola dirección: Netlify también sirve /sanidad sin .html, y
+# Google llegó a quedarse con /inclusion en vez de inclusion.html, la del
+# canonical y el sitemap. El 301 le dice cuál es la buena.
+
+[[redirects]]
+  from = "/infraestructura"
+  to = "/infraestructura.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/vivienda"
+  to = "/vivienda.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/economia"
+  to = "/economia.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sanidad"
+  to = "/sanidad.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/educacion"
+  to = "/educacion.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/inclusion"
+  to = "/inclusion.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/consulta"
+  to = "/consulta.html"
+  status = 301
+  force = true
