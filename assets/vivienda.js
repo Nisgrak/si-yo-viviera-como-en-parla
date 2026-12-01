@@ -248,13 +248,22 @@
     const b = el('b', 'parla', entero(p.dPob) + ' vecinos y ' + entero(p.dCasas) + ' viviendas');
     n.appendChild(document.createTextNode('Entre 2015 y 2025 Parla ganó '));
     n.appendChild(b);
-    n.appendChild(document.createTextNode(': ' + num(casasPor100(p), 1) + ' viviendas por cada 100 vecinos nuevos. '));
+    /* Y entre paréntesis, la tasa en palabras: «una por cada 16 que llegan» (assets/palabras.js). */
+    const pal = function (v) {
+      const t = v > 0 && window.PALABRAS && window.PALABRAS.unoPorCada(v, 100, 'f');
+      return t ? ' (' + t + ' que llegan)' : '';
+    };
+    n.appendChild(document.createTextNode(': ' + num(casasPor100(p), 1) + ' viviendas por cada 100 vecinos nuevos' +
+      pal(casasPor100(p)) + '. '));
     if (a.dPob > 0) {
-      n.appendChild(document.createTextNode(NOMBRE[AQUI] + ' ganó ' + entero(a.dPob) + ' vecinos y ' +
-        entero(a.dCasas) + ' viviendas: ' + num(casasPor100(a), 1) + ' por cada 100.'));
+      /* La otra ciudad, también en negrita (en tinta: el color es de Parla). */
+      n.appendChild(document.createTextNode(NOMBRE[AQUI] + ' ganó '));
+      n.appendChild(el('b', 'otra', entero(a.dPob) + ' vecinos y ' + entero(a.dCasas) + ' viviendas'));
+      n.appendChild(document.createTextNode(': ' + num(casasPor100(a), 1) + ' por cada 100' + pal(casasPor100(a)) + '.'));
     } else {
-      n.appendChild(document.createTextNode(NOMBRE[AQUI] + ' perdió ' + entero(-a.dPob) + ' vecinos y ganó ' +
-        entero(a.dCasas) + ' viviendas.'));
+      n.appendChild(document.createTextNode(NOMBRE[AQUI] + ' perdió ' + entero(-a.dPob) + ' vecinos y ganó '));
+      n.appendChild(el('b', 'otra', entero(a.dCasas) + ' viviendas'));
+      n.appendChild(document.createTextNode('.'));
     }
   }
 

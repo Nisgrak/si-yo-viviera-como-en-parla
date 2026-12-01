@@ -106,7 +106,11 @@
     n.appendChild(b);
     n.appendChild(document.createTextNode('. ' + deCadaDiez(sp).replace(/^./, function (x) { return x.toUpperCase(); }) +
       ' lo hacen por la misma carretera: la ' + p.puertas[0].via + ' ' + p.puertas[0].hacia + '. En ' +
-      NOMBRE[I.AQUI] + ', la salida más usada se lleva ' + deCadaDiez(sa) + '.'));
+      NOMBRE[I.AQUI] + ', la salida más usada se lleva '));
+    /* La otra ciudad, también en negrita (en tinta: el color es de Parla). */
+    const o = document.createElement('b'); o.className = 'otra'; o.textContent = deCadaDiez(sa);
+    n.appendChild(o);
+    n.appendChild(document.createTextNode('.'));
   };
 
   function comun() {

@@ -68,8 +68,9 @@ La credibilidad es el producto; sin ella esto es un cartel más.
   «¿Y si en Parla viviéramos como en [Getafe]? Tendríamos 21 más». El desplegable lleva
   el mismo tipo y el mismo peso que el resto del titular, en azul y subrayado para que se vea
   que se toca. En las páginas temáticas, igual: «La sanidad de Parla y la sanidad de [Getafe]».
-- **Dos voces:** la cabecera de la portada habla en plural, como vecinos («tendríamos»,
-  «donde estamos mejor»); el resto de la web, en tercera persona y seca, como un acta («A Parla
+- **Dos voces:** la cabecera de la portada habla en plural, como vecinos («tendríamos»); la
+  frase verde de debajo, la de lo que hay de más, va en tercera persona («Parla tiene 7 de más»)
+  para que no haya dos «tendríamos» en sentidos opuestos; el resto de la web, en tercera persona y seca, como un acta («A Parla
   le faltan…»).
 - **Jerarquía de lectura:** portada → «El recuento» (todo lo que falta, en una pantalla) →
   contexto → el detalle de cada cosa. Quien solo lea una sección tiene que salir sabiendo qué le

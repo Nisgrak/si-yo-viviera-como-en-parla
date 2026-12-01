@@ -443,8 +443,15 @@
     vaciar(n);
     n.appendChild(document.createTextNode('Por cada 100 vecinos de Parla que trabajan hay '));
     n.appendChild(el('b', 'parla', num(ultimo(p.puestos), 1) + ' puestos de trabajo'));
-    n.appendChild(document.createTextNode(' en Parla. En ' + NOMBRE[AQUI] + ', ' +
-      num(ultimo(a.puestos), 1) + '.'));
+    /* Y entre paréntesis, la tasa en palabras: «uno por cada tres» (assets/palabras.js). */
+    const pal = function (v) {
+      const t = window.PALABRAS && window.PALABRAS.unoPorCada(v, 100, 'm', 'vecino');
+      return t ? ' (' + t + ')' : '';
+    };
+    n.appendChild(document.createTextNode(' en Parla' + pal(ultimo(p.puestos)) + '. En '));
+    /* La otra ciudad, también en negrita (en tinta: el color es de Parla). */
+    n.appendChild(el('b', 'otra', NOMBRE[AQUI] + ', ' + num(ultimo(a.puestos), 1) + pal(ultimo(a.puestos))));
+    n.appendChild(document.createTextNode('.'));
   }
 
   /* ── Dónde se trabaja ─────────────────────────────────────────────── */
@@ -654,7 +661,7 @@
         fuentes: ['irpf'] },
       desdeDinero('pobreza'),
       { id: 'gini', titulo: 'Cómo se reparte dentro', sentido: 'menos',
-        pie: 'Índice de Gini de la renta por unidad de consumo, 2024',
+        pie: 'Cuánto se parecen los ingresos dentro de la ciudad (índice de Gini de la renta por unidad de consumo), 2024',
         v: function (id) { return r(id).gini; }, fmt: function (v) { return num(v, 1); },
         nota: 'De 0, si todos los vecinos ingresaran lo mismo, a 100, si uno se lo llevara todo: cuanto más bajo, ' +
           'más parecidos son los ingresos dentro de la ciudad, sean altos o bajos. ' +
@@ -965,7 +972,7 @@
           '. ' + puesto(function (id) { return k(id).estado; }),
         fuentes: ['conprel'] },
       { id: 'pmp', titulo: 'Lo que tarda en pagar', sentido: 'menos',
-        pie: 'Periodo medio de pago a proveedores en días, media de septiembre de 2025 a agosto de 2026',
+        pie: 'Días que tarda de media en pagar sus facturas (periodo medio de pago a proveedores), media de septiembre de 2025 a agosto de 2026',
         medias: [['Máximo legal', 30]],
         v: function (id) { return k(id).pmp; }, fmt: function (v) { return entero(v) + ' días'; },
         nota: 'Los días que pasan de media desde que el ayuntamiento da por buena una factura hasta que la paga. En ' + mes(k(REF).pmpPeriodo) +
@@ -984,7 +991,7 @@
           };
         } } },
       { id: 'remanente', titulo: 'Lo que le queda en caja', sentido: 'mas',
-        pie: 'Remanente de tesorería por habitante, descontadas las facturas pendientes de aplicar, 31 de diciembre de 2024',
+        pie: 'Lo que le queda en caja, por habitante (remanente de tesorería, descontadas las facturas pendientes de aplicar), 31 de diciembre de 2024',
         v: function (id) { return k(id).remanenteAjustado; }, fmt: eur,
         nota: 'Lo que tendría el ayuntamiento si cobrara lo que le deben y pagara lo que debe a corto plazo. ' +
           enNegativo() + ' A Parla le faltaban ' + num(-k(REF).remanenteEuros['2024'] / 1e6, 1) +

@@ -10,7 +10,9 @@
    Teclado: Intro, espacio o flecha abajo abren; flechas, Inicio y Fin se
    mueven; una letra salta a la ciudad que empieza por ella; Intro elige;
    Escape o Tab cierran. Una página puede poner al lado de cada ciudad una
-   cifra con window.SELECTOR_DATO = function (id) { return '21'; }.
+   cifra con window.SELECTOR_DATO = function (id) { return 'faltan 21'; } (o
+   { t: '3 de más', clase: '…' } para darle otra clase), y encima de la lista
+   un rótulo con window.SELECTOR_CABECERA.
    ═══════════════════════════════════════════════════════════════════════ */
 
 /* ¿La visita llega con una ciudad ya elegida? (la vista previa de una ciudad,
@@ -68,7 +70,7 @@ window.CIUDAD_ELEGIDA = (function () {
     sel.addEventListener('change', rotular);
 
     let activa = -1;
-    function opciones() { return Array.prototype.slice.call(lista.children); }
+    function opciones() { return Array.prototype.slice.call(lista.querySelectorAll('.ciudad')); }
     function marcar(i) {
       const os = opciones();
       if (!os.length) return;
@@ -80,6 +82,12 @@ window.CIUDAD_ELEGIDA = (function () {
 
     function pintar() {
       while (lista.firstChild) lista.removeChild(lista.firstChild);
+      if (window.SELECTOR_CABECERA && typeof window.SELECTOR_DATO === 'function') {
+        const cab = el('li', 'ciudades__cab', window.SELECTOR_CABECERA);
+        cab.setAttribute('role', 'presentation');
+        cab.setAttribute('aria-hidden', 'true');
+        lista.appendChild(cab);
+      }
       Array.prototype.forEach.call(sel.options, function (o, i) {
         const li = el('li', 'ciudad');
         li.id = 'ciudad-' + o.value;
@@ -88,7 +96,20 @@ window.CIUDAD_ELEGIDA = (function () {
         li.dataset.valor = o.value;
         li.appendChild(el('span', 'ciudad__n', o.textContent));
         const dato = typeof window.SELECTOR_DATO === 'function' ? window.SELECTOR_DATO(o.value) : null;
-        if (dato != null && dato !== '') li.appendChild(el('span', 'ciudad__d', dato));
+        const d = dato && typeof dato === 'object' ? dato : { t: dato };
+        if (d.t != null && d.t !== '') {
+          /* «faltan 21»: la palabra, más fina, y la cifra. */
+          const caja = el('span', 'ciudad__d' + (d.clase ? ' ' + d.clase : ''));
+          const m = /^(\D+?)\s(\S+)$/.exec(d.t) || /^(\S+)\s(\D+)$/.exec(d.t);
+          if (m && /\d/.test(m[1])) {
+            caja.appendChild(document.createTextNode(m[1]));
+            caja.appendChild(el('span', 'ciudad__pal ciudad__pal--detras', m[2]));
+          } else if (m) {
+            caja.appendChild(el('span', 'ciudad__pal', m[1]));
+            caja.appendChild(document.createTextNode(m[2]));
+          } else caja.textContent = d.t;
+          li.appendChild(caja);
+        }
         li.addEventListener('mousemove', function () { if (activa !== i) marcar(i); });
         li.addEventListener('click', function () { elegir(o.value); });
         lista.appendChild(li);

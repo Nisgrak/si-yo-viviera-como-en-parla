@@ -1134,7 +1134,8 @@
      de la Comunidad (del directorio de centros educativos). Son uno o dos
      por ciudad y atienden a una zona, así que se dice si los hay, sin
      cocientes, como el campus y el conservatorio. */
-  const ORIENTA = [['ufil', 'UFIL'], ['cepa', 'CEPA'], ['eoep', 'Orientación'],
+  /* La cabecera dice qué es, y debajo la sigla oficial: [clave, qué es, sigla]. */
+  const ORIENTA = [['ufil', 'Jóvenes sin la ESO', 'UFIL'], ['cepa', 'Adultos', 'CEPA'], ['eoep', 'Orientación'],
     ['eoepTemprana', 'Atención temprana']];
   function orientacion() {
     const X = window.DISCAPACIDAD, o = function (id) { return X.ciudades[id].orientacion; };
@@ -1143,7 +1144,12 @@
     vaciar(m);
     const tabla = el('table', 'matriz__t');
     const cab = el('tr');
-    [''].concat(ORIENTA.map(function (k) { return k[1]; })).forEach(function (t) { cab.appendChild(el('th', null, t)); });
+    cab.appendChild(el('th', null, ''));
+    ORIENTA.forEach(function (k) {
+      const th = el('th', null, k[1]);
+      if (k[2]) th.appendChild(el('span', 'matriz__sigla', '(' + k[2] + ')'));
+      cab.appendChild(th);
+    });
     const thead = el('thead'); thead.appendChild(cab); tabla.appendChild(thead);
     const tb = el('tbody');
     IDS_TODAS().slice().sort(function (x, y) {
@@ -1217,15 +1223,24 @@
       /* «el Severo Ochoa» no dice de dónde es: se añade la ciudad. */
       const deQuien = a.corto.indexOf(NOMBRE[AQUI].split(' ')[0]) >= 0 ? ''
         : a.duena === AQUI ? ', el de ' + NOMBRE[AQUI] : ', el que le toca a ' + NOMBRE[AQUI];
-      n.appendChild(document.createTextNode(' que atiende' + (a !== r && a.por1000 != null
-        ? '; ' + a.corto + deQuien + ', ' + num(a.por1000, 1) + '.' : '.')));
+      /* Y en palabras, cuántas veces las del de Parla (assets/palabras.js). */
+      const enPalabras = a !== r && a.por1000 != null && r.por1000 > 0 && window.PALABRAS
+        ? window.PALABRAS.veces(a.por1000 / r.por1000) : null;
+      /* La otra ciudad, también en negrita: su cifra y la comparación en palabras. */
+      if (a !== r && a.por1000 != null) {
+        n.appendChild(document.createTextNode(' que atiende; '));
+        n.appendChild(el('b', 'otra', a.corto + deQuien + ', ' + num(a.por1000, 1) + (enPalabras ? ': ' + enPalabras : '')));
+        n.appendChild(document.createTextNode('.'));
+      } else n.appendChild(document.createTextNode(' que atiende.'));
     } else if (PAGINA === 'educacion') {
       const fp = indDe('fp'), base = D.BASES[fp.base];
       const v = function (id) { return fp.datos[id].n / base.valores[id] * 100; };
       const uni = indDe('universidad');
       n.appendChild(document.createTextNode('Parla ' + (uni.datos[REF].n ? 'tiene' : 'no tiene') + ' campus universitario público, y en FP pública tiene '));
       n.appendChild(el('b', 'parla', num(v(REF), 1) + ' alumnos por cada 100 jóvenes'));
-      n.appendChild(document.createTextNode('. ' + NOMBRE[AQUI] + ', ' + num(v(AQUI), 1) + '.'));
+      n.appendChild(document.createTextNode('. '));
+      n.appendChild(el('b', 'otra', NOMBRE[AQUI] + ', ' + num(v(AQUI), 1)));
+      n.appendChild(document.createTextNode('.'));
       const dato = $('#portada-dato');
       if (dato) {
         vaciar(dato);
@@ -1245,7 +1260,9 @@
       n.appendChild(document.createTextNode('En Parla hay ' + entero(r.intelectual) + ' personas con discapacidad intelectual reconocida, y '));
       n.appendChild(el('b', 'parla', r.residencial.plazas === 0 && r.dia.plazas === 0
         ? 'ninguna plaza para ellas en una residencia ni en un centro de día' : enDos(r)));
-      n.appendChild(document.createTextNode('. ' + NOMBRE[AQUI] + ', con ' + entero(a.intelectual) + ', tiene ' + enDos(a) + '.'));
+      n.appendChild(document.createTextNode('. ' + NOMBRE[AQUI] + ', con ' + entero(a.intelectual) + ', tiene '));
+      n.appendChild(el('b', 'otra', enDos(a)));
+      n.appendChild(document.createTextNode('.'));
       const dato = $('#portada-dato');
       if (dato) {
         vaciar(dato);

@@ -1402,7 +1402,7 @@ window.DATOS = (function () {
         /* Sin media regional: el atlas da municipios, distritos y secciones, no
            la Comunidad. El umbral es el mismo para todos: la mediana de España. */
         titulo: 'Quien vive en riesgo de pobreza',
-        pie: 'Población con ingresos bajo el 60\u00a0% de la mediana de España, 2024',
+        pie: 'De cada 100 vecinos, los que están en riesgo de pobreza (ingresos por debajo del 60\u00a0% de la mediana de España), 2024',
         unidad: '%',
         decimales: 1,
         valores: {
@@ -1520,7 +1520,7 @@ window.DATOS = (function () {
           majadahonda: 1146
         },
         fuenteId: 'conprel',
-        nota: 'Obligaciones reconocidas netas de los nueve capítulos, consolidando el ayuntamiento con sus organismos autónomos para no contar dos veces lo que se transfiere entre ellos. Madrid capital gasta 1.662\u00a0€ por habitante, un 61\u00a0% más que el resto de la Comunidad, y empuja la media hacia arriba, así que se da también sin ella. Parla es la última de los {N} municipios comparados.'
+        nota: 'Todo lo que gasta el ayuntamiento en el año, sumando sus organismos y sin contar dos veces el dinero que se pasan entre ellos (obligaciones reconocidas netas, capítulos 1 a 9, consolidado con sus organismos autónomos). Madrid capital gasta 1.662\u00a0€ por habitante, un 61\u00a0% más que el resto de la Comunidad, y empuja la media hacia arriba, así que se da también sin ella. Parla es la última de los {N} municipios comparados.'
       },
       {
         id: 'inversion',
@@ -1531,10 +1531,10 @@ window.DATOS = (function () {
         mediaSinCapital: 112,
         alAnio: { con: 'la inversión', verbo: 'invertiría', si: 'invirtiera' },
         titulo: 'Lo que construye',
-        pie: 'Inversión real por habitante, media de 2021 a 2024',
+        pie: 'Lo que invierte en obra y equipamiento, por habitante (inversión real), media de 2021 a 2024',
         /* Pozuelo no tiene liquidación publicada de 2022 ni de 2023. */
         pieCiudad: {
-          pozuelo: 'Inversión real por habitante, media de 2021 y 2024: Hacienda no publica ' +
+          pozuelo: 'Lo que invierte en obra y equipamiento, por habitante (inversión real), media de 2021 y 2024: Hacienda no publica ' +
             'las liquidaciones de 2022 y 2023 de Pozuelo de Alarcón'
         },
         valores: {
@@ -1551,7 +1551,7 @@ window.DATOS = (function () {
           majadahonda: 135
         },
         fuenteId: 'conprel',
-        nota: 'El capítulo VI del presupuesto: obra nueva, reformas de colegios y calles, equipamiento. Es la partida que más se mueve de un año a otro, así que se promedian cuatro ejercicios. Parla es la última de los {N} en tres de esos cuatro años.'
+        nota: 'Lo que gasta en obra nueva, reformas de colegios y calles y equipamiento (capítulo VI del presupuesto, inversiones reales). Es la partida que más se mueve de un año a otro, así que se promedian cuatro ejercicios. Parla es la última de los {N} en tres de esos cuatro años.'
       },
       {
         id: 'servicios-sociales',

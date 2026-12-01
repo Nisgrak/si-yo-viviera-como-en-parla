@@ -339,7 +339,7 @@
     if (c.ind.base && c.ind.base !== 'total') {
       cont.appendChild(el('p', 'tasas__base',
         'En ese tramo: ' + NOMBRE_REF + ' <b>' + entero(c.baseParla) + '</b>, ' +
-        NOMBRE[AQUI] + ' ' + entero(c.baseOtra) + '.'));
+        NOMBRE[AQUI] + ' <b class="otra">' + entero(c.baseOtra) + '</b>.'));
     }
 
     [{ id: REF, v: c.tasaParla }, { id: AQUI, v: c.tasaOtra }].forEach(function (f) {
@@ -359,7 +359,7 @@
 
     /* Un decimal, como el titular: es la misma cifra vista desde el otro lado. */
     cont.appendChild(el('p', 'tasas__pie', 'Con la proporción de ' + NOMBRE[AQUI] +
-      ', Parla tendría ' + (esSuperficie(c) ? cuentaSuperficie(c).tendria : num(c.tendria)) +
+      ', Parla tendría ' + (esSuperficie(c) ? cuentaSuperficie(c).tendria : cantidad(c, c.tendria)) +
       '. Tiene ' + (esSuperficie(c) ? cuentaSuperficie(c).parla : entero(c.parla)) + '.'));
     return cont;
   }
@@ -633,7 +633,7 @@
     todos.innerHTML = ICONO_PAGINA.tabla + '<span>Todos los datos</span>' + FLECHA;
     hueco.appendChild(todos);
 
-    /* "Y tendríamos 7 menos en educación, donde estamos mejor." Las áreas, y
+    /* «En educación, Parla tiene 7 de más: …». Las áreas, y
        no los servicios uno a uno, porque en la portada no cabe una lista. */
     const gana = $('#gana-portada');
     const sobra = Math.round(SOBRA);
@@ -645,8 +645,8 @@
         const k = c.ind.grupo.toLowerCase();
         if (areas.indexOf(k) < 0) areas.push(k);
       });
-      gana.textContent = 'Y tendríamos ' + sobra + ' menos en ' + areas.join(' y ') +
-        ', donde estamos mejor.';
+      gana.textContent = 'En ' + areas.join(' y ') + ', Parla tiene ' + sobra +
+        ' de más: más de lo que le tocaría con la proporción de ' + NOMBRE[AQUI] + '.';
     } else {
       gana.textContent = '';
     }
@@ -708,7 +708,7 @@
     const trozos = [];
     if (masPobre) trozos.push('en renta por habitante');
     if (ultimos) {
-      trozos.push('en <b>' + ultimos + ' de los ' + cuentan.length + '</b> equipamientos');
+      trozos.push('en <b>' + ultimos + ' de los ' + cuentan.length + '</b> tipos de equipamiento que se cuentan');
     }
     if (!trozos.length) { $('#golpe').hidden = true; return; }
 
@@ -783,9 +783,10 @@
     b.setAttribute('aria-controls', id);
     b.appendChild(icono(ICONO[i.id], 'rec__ico'));
     b.appendChild(el('span', 'rec__q', i.titulo));
-    b.appendChild(el('span', 'rec__n', modo === 'sobra'
+    b.appendChild(cifraLinea(modo === 'sobra'
       ? '+' + (esSuperficie(c) ? cuentaSuperficie(c).falta : cantidad(c, -c.falta))
-      : esCartera(c) ? String(c.falta) : esSuperficie(c) ? cuentaSuperficie(c).falta : cantidad(c, c.falta)));
+      : esCartera(c) ? String(c.falta) : esSuperficie(c) ? cuentaSuperficie(c).falta : cantidad(c, c.falta),
+      modo === 'sobra' ? 'de más' : 'faltan', unidadLinea(c)));
     b.appendChild(el('span', 'rec__v'));
     h.appendChild(b);
     li.appendChild(h);
@@ -805,6 +806,51 @@
     });
     li.appendChild(art);
     return li;
+  }
+
+  /* La cifra de una línea del recuento y, debajo, pequeño, qué es: «faltan»
+     o «de más», para que no dependa del rótulo de la esquina. Fuera del
+     recuento, con su unidad («alumnos que faltan»), porque allí cada línea se
+     mide en una cosa distinta. */
+  function cifraLinea(cifra, que, unidad) {
+    const n = el('span', 'rec__n');
+    n.appendChild(document.createTextNode(cifra));
+    const mas = que === 'de más';
+    n.appendChild(el('span', 'rec__u', !unidad ? que
+      : /^de /.test(unidad) ? unidad + (mas ? ' más' : ' que faltan')
+      : unidad + (mas ? ' de más' : ' que faltan')));
+    return n;
+  }
+  /* La unidad de las líneas de fuera del recuento, que no son equipamientos.
+     La superficie ya la lleva la cifra (km², ha). */
+  function unidadLinea(c) {
+    if (c.ind.enTotal !== false || esSuperficie(c)) return '';
+    if (esCartera(c)) return 'unidades';
+    return c.ind.mide || '';
+  }
+
+  /* La leyenda del decimal, con un ejemplo sacado del propio recuento: la
+     primera línea que suma cuya cifra tenga un decimal claro (de ,2 a ,8). */
+  function leyendaDecimal(orden) {
+    let c = null, cifra = null;
+    for (let i = 0; i < orden.length && !c; i++) {
+      const x = orden[i];
+      if (x.ind.enTotal === false || esSuperficie(x) || esCartera(x)) continue;
+      const t = num(x.falta);
+      const d = /,(\d)$/.exec(t);
+      if (d && +d[1] >= 2 && +d[1] <= 8) { c = x; cifra = t; }
+    }
+    if (!c) return null;
+    const g = c.ind.gen || 'm';
+    const ent = Math.floor(c.falta + 1e-9);
+    const pct = +/,(\d)$/.exec(cifra)[1] * 10;
+    const plural = c.ind.titulo.split(' ')[0].toLowerCase();
+    const sing = c.ind.sing.split(' ')[0];
+    const resto = ent === 0
+      ? 'el ' + pct + '\u00a0% de ' + (g === 'f' ? 'una ' : 'un ') + sing
+      : (ent === 1 ? (g === 'f' ? 'una ' : 'un ') + sing : entero(ent) + ' ' + plural) + ' y el ' + pct + '\u00a0% de ' + (g === 'f' ? 'otra' : 'otro');
+    return 'Las cifras llevan decimal porque salen de una proporción: «' + c.ind.titulo + ' ' + cifra +
+      '» ' + (ent === 0 ? 'es ' : 'son ') + resto + '.';
   }
 
   /* La pista de la primera vez: la primera línea que se abre lleva un
@@ -870,12 +916,38 @@
 
   /* La cifra del subtotal, con la exacta al pasar el ratón por encima. */
   function cifraSubtotal(lista, signo, exacta) {
-    const n = el('span', 'area__n', subtotal(lista, signo));
-    if (n.textContent.charAt(0) === '~') {
+    const t = subtotal(lista, signo);
+    const n = el('span', 'area__n');
+    if (t.charAt(0) === '~') {
+      /* «unos 8,3» en vez de «~8,3»: la tilde no la lee quien no sabe qué es. */
+      n.appendChild(el('span', 'area__unos', 'unos'));
+      n.appendChild(document.createTextNode(t.slice(1)));
       n.classList.add('area__n--aprox');
       n.title = 'Sin redondear cada línea: ' + (signo || '') + num(exacta, 2);
+    } else {
+      n.textContent = t;
     }
     return n;
+  }
+
+  /* «por habitante», «por niño de la edad que corresponde»…: contra quién se
+     cuenta cada línea de una lista, dicho llano, según su base. */
+  const POR_BASE = [
+    ['total', 'por habitante'],
+    ['infantil', 'por niño o joven de la edad que corresponde'],
+    ['primaria', 'por niño o joven de la edad que corresponde'],
+    ['secundaria', 'por niño o joven de la edad que corresponde'],
+    ['mayores', 'por mayor de 65 años']
+  ];
+  function porQuien(lista) {
+    const xs = [];
+    POR_BASE.forEach(function (b) {
+      const hay = lista.some(function (c) { return !esCartera(c) && (c.ind.base || 'total') === b[0]; });
+      if (hay && xs.indexOf(b[1]) < 0) xs.push(b[1]);
+    });
+    if (!xs.length) return 'por habitante';
+    if (xs.length === 1) return xs[0];
+    return xs.slice(0, -1).join(', ') + ' o ' + xs[xs.length - 1] + ', según el servicio';
   }
 
   function sumaFalta(lista) {
@@ -912,13 +984,16 @@
     const cont = $('#recuento');
     vaciar(cont);
 
+    const g = porAreas();
+    const ley = leyendaDecimal(g.orden);
+    if (ley) cont.appendChild(el('p', 'rec__leyenda', ley));
+
     const cols = el('div', 'rec__columnas');
     cols.appendChild(el('span', null, 'Le faltan'));
     cont.appendChild(cols);
 
     /* Agrupado por área, con su subtotal: un recuento se lee por bloques,
        no como una lista de quince cosas seguidas. */
-    const g = porAreas();
     g.areas.forEach(function (k) {
       const lista = g.mapa[k];
       const bloque = el('div', 'area');
@@ -948,21 +1023,28 @@
         'No suma a los ' + Math.round(TOTAL) + ' de la portada', ['euros'])));
       const ul = el('ul', 'area__filas');
       fuera.forEach(function (c) { ul.appendChild(filaRecuento(c, 'falta', 'aparte')); });
+      bloque.appendChild(ul);
 
       /* Lo que el ayuntamiento invierte y gasta, en euros al año: la misma cuenta
-         que todo lo demás, y en su ficha de «Detrás de todo, el dinero». */
+         que todo lo demás, y en su ficha de «Detrás de todo, el dinero». Va en
+         su propio subgrupo: es dinero, no servicios. */
+      bloque.appendChild(el('h4', 'area__sub', 'El dinero del ayuntamiento'));
+      const ud = el('ul', 'area__filas');
       D.contexto.dinero.filter(function (s) { return s.alAnio; }).reverse().forEach(function (s) {
         const a = alAnio(s);
-        const li = el('li', 'rec rec--' + (a.dif < 0 && !a.igual ? 'sobra' : 'aparte'));
+        const mas = a.dif < 0 && !a.igual;
+        const li = el('li', 'rec rec--' + (mas ? 'sobra' : 'aparte'));
         const e = el('a', 'rec__a');
         e.href = '#dinero-' + s.id;
         e.appendChild(icono('euro', 'rec__ico'));
         e.appendChild(el('span', 'rec__q', (s.id === 'inversion' ? 'Inversión' : 'Gasto') + ' municipal al año'));
-        e.appendChild(el('span', 'rec__n', a.igual ? '≈' : (a.dif < 0 ? '+' : '') + num(Math.abs(a.dif) / 1e6, 1) + '\u00a0M€'));
+        e.appendChild(a.igual ? cifraLinea('≈', 'igual', '')
+          : cifraLinea((mas ? '+' : '') + num(Math.abs(a.dif) / 1e6, 1) + '\u00a0millones', mas ? 'de más' : 'faltan',
+            'de euros'));
         li.appendChild(e);
-        ul.appendChild(li);
+        ud.appendChild(li);
       });
-      bloque.appendChild(ul);
+      bloque.appendChild(ud);
       cont.appendChild(bloque);
     }
 
@@ -981,7 +1063,7 @@
         ? 'No suma a los ' + Math.round(SOBRA) + ' que tiene de más' : 'No suma al recuento');
       bloque.appendChild(el('p', 'area__nota', sobran.length
         ? 'Servicios en los que ' + NOMBRE_REF + ' está por encima de ' + NOMBRE[AQUI] +
-          ' una vez ajustada la población de referencia. Con la proporción de ' + NOMBRE[AQUI] +
+          ' contando ' + porQuien(sobran) + ' (ajustada la población de referencia). Con la proporción de ' + NOMBRE[AQUI] +
           ', Parla tendría menos de esto.' + (aparte ? ' Lo que no es un equipamiento ' +
           aparte.charAt(0).toLowerCase() + aparte.slice(1) : '')
         : 'De los servicios que se miden en esta página, en ninguno está ' + NOMBRE_REF +
@@ -1289,9 +1371,12 @@
   /* En la lista del selector (assets/selector.js), al lado de cada ciudad,
      cuántos equipamientos le faltarían a Parla con ella. */
   window.SELECTOR_DATO = function (id) {
-    const n = Math.round(window.CALCULO.faltan(D, id).TOTAL);
-    return n > 0 ? '−' + n : '';
+    const r = window.CALCULO.faltan(D, id);
+    const n = Math.round(r.TOTAL), s = Math.round(r.SOBRA);
+    /* Sin signos: «faltan 21» se lee; «−21» había que interpretarlo. */
+    return n > 0 ? (n === 1 ? 'falta 1' : 'faltan ' + n) : s > 0 ? { t: s + ' de más', clase: 'ciudad__d--mas' } : '';
   };
+  window.SELECTOR_CABECERA = 'Lo que nos faltaría';
 
   function selector() {
     const sel = $('#sel-municipio');

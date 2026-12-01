@@ -231,7 +231,12 @@
     };
     return { unidad: u, tendria: texto(t), parla: texto(p), falta: texto(t - p) };
   }
-  function cantidad(c, v, dec) { return esSuperficie(c) ? enSuperficie(v) : num(v, dec); }
+  /* Las personas van sin decimal: «1.097 alumnos», no 1.096,7. */
+  function enPersonas(c) { return c.ind && c.ind.mide === 'alumnos'; }
+  function cantidad(c, v, dec) {
+    if (esSuperficie(c)) return enSuperficie(v);
+    return num(v, dec === undefined && enPersonas(c) ? 0 : dec);
+  }
   const NINGUNO = { f: 'ninguna', m: 'ninguno' };
 
   /* El titular de una ficha, en HTML (la cifra en su <span class="cifra">).
@@ -269,7 +274,7 @@
         '<span class="resto">y le ' + (num(c.tendria) === '1' ? 'correspondería' : 'corresponderían') + ' ' +
         num(c.tendria) + '</span>';
     }
-    return 'Le faltan <span class="cifra">' + num(c.falta) + '</span> <span class="resto">a ' +
+    return 'Le faltan <span class="cifra">' + cantidad(c, c.falta) + '</span> <span class="resto">a ' +
       (c.parla === 1 ? (g === 'f' ? 'la única' : 'el único')
         : (g === 'f' ? 'las ' : 'los ') + entero(c.parla)) + ' que tiene</span>';
   }

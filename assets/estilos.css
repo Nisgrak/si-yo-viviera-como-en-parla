@@ -329,6 +329,8 @@ a:hover { text-decoration-color: var(--ref); }
   color: var(--loss);
   font-weight: 800;
 }
+/* la otra ciudad, en negrita y en tinta: el rojo es lo que le falta a Parla */
+.portada__golpe b.otra { color: var(--ink); }
 
 /* marcador de la portada: remata la frase del titular */
 .marcador {
@@ -1160,6 +1162,7 @@ button.rec__a:hover .rec__v { border-color: var(--ink); background: var(--bg); }
   font-size: .75rem; line-height: 1.5; color: var(--ink-3);
 }
 .tasas__base b { color: var(--ref); font-weight: 700; }
+.tasas__base b.otra { color: var(--ink); }
 
 /* nombres */
 .nombres-bloque { margin-top: 1.5rem; }
@@ -1733,3 +1736,40 @@ html[data-indice='barra'] .pie { padding-bottom: calc(clamp(3.5rem, 11vw, 6rem) 
   text-decoration: underline; text-decoration-color: var(--line-alta); text-underline-offset: .22em;
 }
 .ver-mas:hover { color: var(--ink); }
+
+/* ── Claridad del recuento (prototipo) ──────────────────────────────────
+   La leyenda del decimal, la palabra bajo cada cifra («faltan», «de más»),
+   el «unos» del subtotal y el subgrupo del dinero (app.js, resumen). */
+.rec__leyenda {
+  margin: 0 0 1rem; max-width: 36rem;
+  font-size: .8125rem; line-height: 1.55; color: var(--ink-3);
+}
+.rec__n {
+  display: flex; flex-direction: column; align-items: flex-end;
+  line-height: 1.05; text-align: right;
+}
+.rec__u {
+  margin-top: .15rem; max-width: 5.25rem;
+  font-size: .6875rem; font-weight: 600; font-stretch: 100%;
+  letter-spacing: 0; line-height: 1.2; white-space: normal;
+}
+.area__unos {
+  margin-right: .3em;
+  font-size: .6875rem; font-weight: 700; font-stretch: 100%; letter-spacing: .02em;
+}
+.area__sub {
+  margin: 1.4rem 0 0; padding-bottom: .5rem;
+  border-bottom: 1px solid var(--line-alta);
+  font-size: .6875rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink-3);
+}
+/* La lista del selector: un rótulo arriba y «faltan 21» sin signo. */
+.ciudades__cab {
+  padding: .45rem .8rem .3rem;
+  font-size: .6875rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ink-3); cursor: default;
+}
+.ciudad__d { font-size: 1rem; }
+.ciudad__d--mas { color: var(--gain); }
+.ciudad__pal { margin-right: .3em; font-size: .8125rem; font-weight: 600; font-stretch: 100%; letter-spacing: 0; }
+.ciudad__pal--detras { margin: 0 0 0 .3em; }

@@ -815,3 +815,7 @@
 .espera-tres + .tp-nota { margin-top: 1.5rem; }
 /* El aviso de una lista que se ha encogido mucho: la misma nota, con una raya a la izquierda. */
 .espera__ojo { padding-left: .9rem; border-left: 3px solid var(--ink-3); }
+
+/* La sigla bajo lo que es, en la cabecera de la matriz (servicios.js,
+   orientacion), y lo que es cada unidad del hospital al lado de su nombre. */
+.matriz__sigla { display: block; font-weight: 400; letter-spacing: .04em; }

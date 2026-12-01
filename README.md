@@ -166,8 +166,9 @@ unidades que de verdad aparecen para esa ciudad:
 Se marcan con `enTotal: false` en `datos/datos.js`, con un campo `mide` que dice en qué se miden.
 
 **La portada da lo que falta, no el neto.** Si Parla tiene más en algo que sí suma —frente a
-Pinto, colegios e institutos—, la portada lo dice debajo del total («Y tendríamos 7 menos en
-educación, donde estamos mejor»), el recuento lo enseña como un área más, «Donde Parla tiene
+Pinto, colegios e institutos—, la portada lo dice debajo del total («En educación, Parla tiene 7
+de más: más de lo que le tocaría con la proporción de Pinto»; con un solo «tendríamos», el del
+titular, para no leer dos en sentidos opuestos), el recuento lo enseña como un área más, «Donde Parla tiene
 más», y su pie da las dos cifras y la resta: «A Parla le faltan 8 equipamientos y tiene 7 de
 más: 1 menos en neto». No se resta del número grande porque lo que falta sigue faltando aunque
 sobre otra cosa.

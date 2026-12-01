@@ -525,11 +525,15 @@
     n.appendChild(document.createTextNode('Hasta ' + D().nombre + ', desde la estación de Parla se tardan ' +
       t('parlatodo') + ' minutos un día normal y '));
     n.appendChild(el('b', 'parla', t('parlasin') + ' sin ' + laLinea(REF)));
-    n.appendChild(document.createTextNode(t('aquitodo') != null && t('aquisin') != null
-      ? '. Desde la de ' + r.aquitodo.est.nombre + ', ' + (t('aquitodo') === t('aquisin')
-        ? t('aquitodo') + ', con o sin ' + laLinea(I.AQUI)
-        : t('aquitodo') + ' y ' + t('aquisin') + ' sin ' + laLinea(I.AQUI)) + '.'
-      : '.'));
+    /* La otra ciudad, también en negrita (en tinta: el color es de Parla). */
+    if (t('aquitodo') != null && t('aquisin') != null) {
+      const igual = t('aquitodo') === t('aquisin');
+      n.appendChild(document.createTextNode('. Desde la de ' + r.aquitodo.est.nombre + ', ' +
+        (igual ? '' : t('aquitodo') + ' y ')));
+      n.appendChild(el('b', 'otra', igual ? t('aquitodo') + ', con o sin ' + laLinea(I.AQUI)
+        : t('aquisin') + ' sin ' + laLinea(I.AQUI)));
+    }
+    n.appendChild(document.createTextNode('.'));
   }
 
 
@@ -551,7 +555,11 @@
     if (!p) return;
     s.appendChild(document.createTextNode(' En tren, de la estación de Parla a Atocha se tardan '));
     s.appendChild(el('b', 'parla', p.t + ' minutos'));
-    s.appendChild(document.createTextNode(a ? '; de la de ' + a.nombre + ', ' + a.t + '.' : '.'));
+    if (a) {
+      s.appendChild(document.createTextNode('; de la de ' + a.nombre + ', '));
+      s.appendChild(el('b', 'otra', a.t + ' minutos'));
+    }
+    s.appendChild(document.createTextNode('.'));
   }
 
   /* ── El tren a mano: las once ciudades, sin mapas ─────────────────── */
