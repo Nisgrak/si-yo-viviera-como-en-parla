@@ -5,7 +5,8 @@
   "scripts": {
     "comprobar": "node herramientas/comprobar.mjs",
     "build": "node herramientas/comprobar.mjs && node herramientas/compartir.mjs && node herramientas/comprobar/dist.mjs",
-    "revisar": "node herramientas/revisar.mjs"
+    "revisar": "node herramientas/revisar.mjs",
+    "revisar:rapido": "node herramientas/revisar.mjs --cambios"
   },
   "engines": {
     "node": ">=20"

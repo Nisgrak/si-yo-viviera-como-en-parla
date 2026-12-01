@@ -17,7 +17,13 @@ export function cargarPrevias(raiz) {
       CONSULTA_JSON: json('consulta'), RUTAS_JSON: json('rutas') }
   });
   if (r.status !== 0) throw new Error('compartir.mjs en seco ha fallado:\n' + (r.stderr || r.stdout));
-  const leer = (n) => JSON.parse(readFileSync(json(n), 'utf8'));
+  return leerPrevias(dir);
+}
+
+/* Las vistas previas que ya escribió cargarPrevias en `dir`, sin volver a correr compartir.mjs: así las leen
+   los procesos hijos de comprobar.mjs. */
+export function leerPrevias(dir) {
+  const leer = (n) => JSON.parse(readFileSync(join(dir, n + '.json'), 'utf8'));
   return {
     dir: join(dir, 'seco'), raiz: dir,
     piezas: leer('piezas'), fichas: leer('fichas'), consulta: leer('consulta'), rutas: leer('rutas'),

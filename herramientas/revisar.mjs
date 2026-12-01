@@ -19,6 +19,9 @@
         «Todos los datos») redirigen bien.
 
    Opciones:   npm run revisar -- --pagina economia --ciudad getafe --bloque i,k --concurrencia 3
+               npm run revisar -- --cambios          (o npm run revisar:rapido): solo las páginas a las que afecta lo
+                                                       que ha cambiado respecto a HEAD (ver «paginasAfectadas»)
+               npm run revisar -- --cambiados assets/economia.js,assets/vivienda.css   (lo mismo, con esos ficheros)
    Sale con código 1 si algo falla, y dice página, ciudad y pieza. Playwright no está en el build de
    Netlify: se resuelve desde una instalación normal o desde herramientas/video/node_modules
    (`cd herramientas/video && npm install`). */
@@ -26,7 +29,8 @@ import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
-import { extname, join, normalize } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { dirname, extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { crearInforme } from './comprobar/comun.mjs';
 import { PAREJAS_EN_DOS_COLUMNAS, PAREJAS_APILADAS_A_PROPOSITO } from './comprobar/parejas.mjs';
@@ -38,13 +42,15 @@ const require = createRequire(import.meta.url);
 const args = process.argv.slice(2);
 const opcion = (n, defecto = null) => { const i = args.indexOf('--' + n); return i >= 0 ? args[i + 1] : defecto; };
 if (args.includes('--ayuda') || args.includes('-h')) {
-  console.log('npm run revisar -- [--pagina economia] [--ciudad getafe] [--bloque i,j,k,l,m,n] [--concurrencia 3]');
+  console.log('npm run revisar -- [--pagina economia] [--ciudad getafe] [--bloque i,j,k,l,m,n] [--concurrencia 5] [--cambios] [--cambiados a,b]');
   process.exit(0);
 }
 const SOLO_PAGINA = opcion('pagina');
 const SOLO_CIUDAD = opcion('ciudad');
 const BLOQUES = (opcion('bloque') || 'i,j,k,l,m,n').split(',').map((x) => x.trim());
-const N = Number(opcion('concurrencia', Math.max(2, Math.min(4, (require('node:os').cpus().length || 4) - 1))));
+/* Cuántas pestañas a la vez. Casi todo es esperar (a que cargue, a que se pinte), así que caben más que núcleos: con 4
+   núcleos y 3 GB, 5 es lo más rápido sin acercarse al límite de memoria (README, «Las comprobaciones»). */
+const N = Number(opcion('concurrencia', Math.max(2, Math.min(5, (require('node:os').cpus().length || 4) + 1))));
 
 /* ── Playwright: de una instalación normal o de herramientas/video ───── */
 function cargarPlaywright() {
@@ -63,9 +69,78 @@ require(join(RAIZ, 'datos/datos.js'));
 const D = globalThis.DATOS;
 const CIUDADES = D.MUNICIPIOS.filter((m) => m.id !== D.REFERENCIA).map((m) => m.id).filter((c) => !SOLO_CIUDAD || c === SOLO_CIUDAD);
 const TODAS = ['index', 'economia', 'vivienda', 'infraestructura', 'sanidad', 'educacion', 'inclusion', 'consulta'];
-const PAGINAS = TODAS.filter((p) => !SOLO_PAGINA || p === SOLO_PAGINA.replace(/\.html$/, ''));
+
+/* ── --cambios: solo las páginas a las que afecta lo que ha cambiado ─── */
+/* Qué ficheros usa cada página, leído de la propia página para que no se quede viejo: sus <script src> y <link href>,
+   lo que esas hojas de estilo cargan con url(), y las carpetas o ficheros de assets/ y datos/ que esos scripts
+   nombran (los mapas que infraestructura carga de datos/mapa/ y datos/transporte/, los fondos de assets/cartel/). */
+function usosDePaginas() {
+  const usa = {};
+  for (const pag of TODAS) {
+    const html = readFileSync(join(RAIZ, pag + '.html'), 'utf8');
+    const refs = new Set([pag + '.html']);
+    for (const m of html.matchAll(/<(?:script|link)\b[^>]*?\b(?:src|href)="([^"#?]+)/g)) {
+      if (!/^([a-z]+:)?\/\//.test(m[1])) refs.add(normalize(m[1]).replace(/^\.\//, ''));
+    }
+    for (const r of [...refs]) {
+      const f = join(RAIZ, r);
+      if (!existsSync(f) || statSync(f).isDirectory()) continue;
+      const txt = readFileSync(f, 'utf8');
+      if (r.endsWith('.css')) for (const u of txt.matchAll(/url\(\s*['"]?([^'")#?]+)/g)) { if (!/^(data:|[a-z]+:\/\/)/.test(u[1])) refs.add(normalize(join(dirname(r), u[1]))); }
+      if (r.endsWith('.js') || r.endsWith('.html')) for (const u of txt.matchAll(/['"`]((?:assets|datos)\/[^'"`\s]*)/g)) refs.add(u[1]);
+    }
+    for (const r of refs) (usa[r] = usa[r] || new Set()).add(pag);
+  }
+  return usa;
+}
+/* Lo que cuenta como cambio: git diff --name-only HEAD y lo no rastreado de assets/, datos/ y las páginas. */
+function ficherosCambiados() {
+  const git = (...a) => execFileSync('git', a, { cwd: RAIZ, encoding: 'utf8' }).split('\n').filter(Boolean);
+  return [...new Set([...git('diff', '--name-only', 'HEAD'), ...git('ls-files', '--others', '--exclude-standard', '--', 'assets', 'datos', '*.html')])];
+}
+/* Devuelve { paginas, motivos }: cada fichero de la web va a las páginas que lo usan; si lo usan todas, o si es un
+   fichero de assets/ o datos/ que ninguna nombra (no se sabe a cuál afecta), a todas. Los ficheros de la propia
+   revisión (revisar.mjs y lo que importa de comprobar/) también van a todas. Lo demás no es la web. */
+function paginasAfectadas(cambiados) {
+  const usa = usosDePaginas();
+  const REVISION = ['herramientas/revisar.mjs', 'herramientas/comprobar/comun.mjs', 'herramientas/comprobar/parejas.mjs'];
+  const paginas = new Set(), motivos = [];
+  for (const f of cambiados) {
+    const esWeb = /^(assets|datos)\//.test(f) || /^[^/]+\.html$/.test(f);
+    let a;
+    if (REVISION.includes(f)) a = new Set(TODAS);
+    else if (!esWeb) continue;
+    else {
+      a = new Set();
+      for (const [r, ps] of Object.entries(usa)) if (f === r || (r.endsWith('/') && f.startsWith(r))) ps.forEach((x) => a.add(x));
+      if (!a.size) {
+        if (/^[^/]+\.html$/.test(f)) continue;     /* una página que no es de las ocho (404.html…) */
+        a = new Set(TODAS);
+        motivos.push(`${f} → todas (ninguna página lo nombra: no se sabe a cuál afecta)`);
+        a.forEach((x) => paginas.add(x));
+        continue;
+      }
+    }
+    a.forEach((x) => paginas.add(x));
+    motivos.push(`${f} → ${a.size === TODAS.length ? 'todas' : [...a].join(', ')}`);
+  }
+  return { paginas: TODAS.filter((p) => paginas.has(p)), motivos };
+}
+const CAMBIADOS = opcion('cambiados') || process.env.REVISAR_CAMBIADOS;
+const POR_CAMBIOS = args.includes('--cambios') || !!CAMBIADOS;
+let AFECTADAS = TODAS;
+if (POR_CAMBIOS) {
+  const { paginas, motivos } = paginasAfectadas(CAMBIADOS ? CAMBIADOS.split(',').map((x) => x.trim()).filter(Boolean) : ficherosCambiados());
+  if (!paginas.length) { console.log('No ha cambiado nada de la web respecto a HEAD: no hay nada que revisar.'); process.exit(0); }
+  console.log('Lo que ha cambiado y a qué páginas afecta:\n  ' + motivos.join('\n  '));
+  AFECTADAS = paginas;
+}
+const PAGINAS = AFECTADAS.filter((p) => !SOLO_PAGINA || p === SOLO_PAGINA.replace(/\.html$/, ''));
 const PAGINAS_CON_CARTEL = PAGINAS.filter((p) => p !== 'consulta');
-if (!CIUDADES.length || !PAGINAS.length) { console.error('Ciudad o página desconocida.'); process.exit(2); }
+if (!CIUDADES.length || !PAGINAS.length) {
+  if (POR_CAMBIOS && CIUDADES.length) { console.log(`Lo que ha cambiado no afecta a ${SOLO_PAGINA}: no hay nada que revisar.`); process.exit(0); }
+  console.error('Ciudad o página desconocida.'); process.exit(2);
+}
 
 /* ── Servidor estático en un puerto libre ───────────────────────────── */
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png',
@@ -92,12 +167,66 @@ async function enParalelo(lista, n, f) {
 }
 const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/* ── Esperar a que la página esté quieta, en vez de pausas fijas ─────── */
+/* Antes se esperaba a la red quieta medio segundo (networkidle) y luego un rato fijo. Ahora cada página lleva un
+   vigía desde antes de su primer script: cuenta los setTimeout cortos (≤ 3 s) pendientes, y apunta cuándo cambió por
+   última vez el DOM o el scroll. La página está quieta cuando no hay peticiones en vuelo, ni temporizadores cortos
+   pendientes (los reintentos de ?ir= a 0,7 y 1,8 s, el plegado de plegar.js, los repintados de 150 ms), ni cambios
+   en el DOM o el scroll desde hace QUIETO ms, y las fuentes han cargado. Cada espera tiene un tope igual o mayor que
+   la pausa de antes: si se llega a él, se sigue igual que antes. */
+const QUIETO = 150;
+function vigia() {
+  const st = window.setTimeout, ct = window.clearTimeout, pend = new Set();
+  window.setTimeout = function (f, t, ...a) {
+    if (typeof f !== 'function' || Number(t) > 3000) return st.call(window, f, t, ...a);
+    const id = st.call(window, function (...b) { pend.delete(id); return f.apply(this, b); }, t, ...a);
+    pend.add(id);
+    return id;
+  };
+  window.clearTimeout = function (id) { pend.delete(id); return ct.call(window, id); };
+  window.__vigia = { pendientes: () => pend.size, cambio: performance.now() };
+  const marca = () => { window.__vigia.cambio = performance.now(); };
+  new MutationObserver(marca).observe(document, { childList: true, subtree: true, attributes: true, characterData: true });
+  addEventListener('scroll', marca, true);
+}
+/* La red quieta (lo que miraba networkidle, sin su medio segundo fijo): nada en vuelo desde hace QUIETO ms. */
+async function redQuieta(p, tope) {
+  const fin = Date.now() + tope;
+  while (Date.now() < fin && !(p.__red.vuelo === 0 && Date.now() - p.__red.ultima >= QUIETO)) await pausa(20);
+}
+/* Espera a que la página esté quieta y, si se da, a que se cumpla además `cond` (una función que corre en la página). */
+const vecesTope = { n: 0 };
+async function asentar(p, tope, cond = null, arg = null) {
+  const fin = Date.now() + tope;
+  while (Date.now() < fin) {
+    const red = p.__red && p.__red.vuelo === 0 && Date.now() - p.__red.ultima >= QUIETO;
+    if (red) {
+      const ok = await p.evaluate(async ([q, cond, arg]) => {
+        const v = window.__vigia;
+        if (!v || v.pendientes() || performance.now() - v.cambio < q) return false;
+        if (document.readyState !== 'complete' || (document.fonts && document.fonts.status !== 'loaded')) return false;
+        return cond ? !!(await (0, eval)('(' + cond + ')')(arg)) : true;
+      }, [QUIETO, cond && String(cond), arg]).catch(() => false);
+      if (ok) return true;
+    }
+    await pausa(40);
+  }
+  vecesTope.n++;
+  if (process.env.REVISAR_TOPES) console.log(`  (tope de ${tope} ms en ${p.url()})`);
+  return false;
+}
+
 /* Una página con lo habitual: errores de consola recogidos, y sin imprimir de verdad. */
 async function pagina(contexto, errores, { imprimir = false } = {}) {
   const p = await contexto.newPage();
   p.on('pageerror', (e) => errores.push('error de JavaScript: ' + String(e.message).split('\n')[0]));
   p.on('console', (m) => { if (m.type() === 'error') errores.push('consola: ' + m.text().split('\n')[0]); });
   p.on('requestfailed', (r) => errores.push('petición fallida: ' + r.url().replace(/^https?:\/\/[^/]+/, '')));
+  /* las peticiones en vuelo, para saber cuándo está quieta la red (asentar) */
+  p.__red = { vuelo: 0, ultima: Date.now() };
+  p.on('request', () => { p.__red.vuelo++; p.__red.ultima = Date.now(); });
+  for (const ev of ['requestfinished', 'requestfailed']) p.on(ev, () => { p.__red.vuelo = Math.max(0, p.__red.vuelo - 1); p.__red.ultima = Date.now(); });
+  await p.addInitScript(vigia);
   if (imprimir) {
     await p.addInitScript(() => {
       window.print = () => {};
@@ -107,7 +236,13 @@ async function pagina(contexto, errores, { imprimir = false } = {}) {
   }
   return p;
 }
-const ir = (p, base, pag, ciudad, extra = '') => p.goto(`${base}/${pag}.html${extra}#${ciudad}`, { waitUntil: 'networkidle', timeout: 30000 });
+/* Abrir una página y esperar a que esté quieta (en lugar de networkidle: lo mismo, y además sin temporizadores ni
+   cambios pendientes, sin el medio segundo fijo de networkidle). */
+async function ir(p, base, pag, ciudad, { cond = null, tope }) {
+  await p.goto(`${base}/${pag}.html#${ciudad}`, { waitUntil: 'load', timeout: 30000 });
+  await redQuieta(p, 30000);
+  await asentar(p, tope, cond);
+}
 
 /* ═══ i · los carteles ═══════════════════════════════════════════════ */
 
@@ -141,7 +276,8 @@ function medirCartel() {
 /* Contraste del texto sobre la foto: se pinta el cartel sin texto y se mira el fondo bajo cada trozo. */
 async function contraste(p, med) {
   const css = await p.addStyleTag({ content: '#cartel .kcapa *{color:transparent!important}' });
-  const buf = await p.locator('#cartel').screenshot({ type: 'png' });
+  /* caret 'initial': sin la hoja de estilo que esconde el cursor de texto (en el cartel no hay ninguno; mismos píxeles) */
+  const buf = await p.locator('#cartel').screenshot({ type: 'png', caret: 'initial' });
   await css.evaluate((e) => e.remove());
   return p.evaluate(async ([b64, textos]) => {
     const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode();
@@ -203,8 +339,8 @@ async function bloqueCarteles(browser, base) {
     const errores = [];
     const p = await pagina(ctx, errores, { imprimir: true });
     try {
-      await ir(p, base, pag, ciudad);
-      await pausa(500);
+      /* (antes: networkidle y 500 ms) quieta y con sus botones de cartel puestos */
+      await ir(p, base, pag, ciudad, { tope: 1000, cond: () => [...document.querySelectorAll('button.compartir')].some((b) => /Cartel/.test(b.textContent)) });
       await p.emulateMedia({ media: 'print' });
       const n = await p.evaluate(() => [...document.querySelectorAll('button.compartir')].filter((b) => /Cartel/.test(b.textContent)).length);
       for (let i = 0; i < n; i++) {
@@ -213,13 +349,18 @@ async function bloqueCarteles(browser, base) {
             const b = [...document.querySelectorAll('button.compartir')].filter((x) => /Cartel/.test(x.textContent))[i];
             const cont = b.closest('[id]');
             b.click();
-            await new Promise((r) => setTimeout(r, 20));
+            /* (antes: 20 ms) el diálogo se abre en el mismo clic; si tardara, se le esperan hasta 20 ms como antes */
+            for (let t = 0; t < 20 && !document.querySelector('dialog[open]'); t += 4) await new Promise((r) => setTimeout(r, 4));
             const f = document.querySelector('dialog[open] .fondo[data-fondo=' + fondo + ']');
             if (!f) return (cont ? cont.id : '?') + '\u0000sin diálogo';
             f.click();
             const img = document.querySelector('.cartel--afiche .kfondo');
             if (img && img.decode) await img.decode().catch(() => {});
-            await new Promise((r) => setTimeout(r, 60));
+            /* (antes: 60 ms) el cartel se monta en el clic; se espera a las fuentes que pida su texto y a que se pinte */
+            const c = document.getElementById('cartel');
+            if (c) c.getBoundingClientRect();
+            if (document.fonts) await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1000))]);
+            await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
             return cont ? cont.id : '?';
           }, [i, fondo]);
           const [pieza, err] = id.split('\u0000');
@@ -279,8 +420,7 @@ async function bloquePaginas(browser, base) {
       const p = await pagina(ctx, errores);
       const donde = { pagina: pag + '.html', ciudad, pieza: nombre };
       try {
-        await ir(p, base, pag, ciudad);
-        await pausa(300);
+        await ir(p, base, pag, ciudad, { tope: 800 });      /* (antes: networkidle y 300 ms) quieta */
         informe.caso('j');
         for (const e of [...new Set(errores)]) informe.fallo('j', donde, e);
         const r = await p.evaluate(() => {
@@ -353,8 +493,7 @@ async function bloqueEnlaces(browser, base) {
     const errores = [];
     try {
       const sondeo = await pagina(ctx, errores);
-      await ir(sondeo, base, pag, ciudad);
-      await pausa(300);
+      await ir(sondeo, base, pag, ciudad, { tope: 800 });      /* (antes: networkidle y 300 ms) quieta */
       const ids = await sondeo.evaluate(() => {
         const secs = [...document.querySelectorAll('[data-indice]')].filter((e) => e.id);
         const fichas = [...document.querySelectorAll('#recuento .rec > .ind')].map((e) => e.id);
@@ -371,7 +510,9 @@ async function bloqueEnlaces(browser, base) {
         informe.caso('k');
         const donde = { pagina: pag + '.html', ciudad, pieza: `?ir=${id} (${nombre}, ${que})` };
         await p.goto(`${base}/${pag}.html?ir=${encodeURIComponent(id)}#${ciudad}`, { waitUntil: 'load' });
-        await pausa(3300);
+        /* (antes: 3,3 s) hasta que hayan pasado los reintentos de indice.js (temporizadores pendientes) y el scroll y
+           la página estén quietos; tope, los 3,3 s de antes */
+        await asentar(p, 3300);
         const r = await p.evaluate(medirDestino, id);
         if (r.falta) informe.fallo('k', donde, 'el id del enlace no existe en la página');
         else {
@@ -393,9 +534,13 @@ async function bloqueEnlaces(browser, base) {
           /* El usuario hace scroll antes del primer reintento (0,7 s). Si los reintentos le devolvieran, la sección
              volvería a quedar arriba (top ≈ 0); si lo respetan, queda unos 900 px más abajo. Se mira la sección y no
              scrollY porque plegar.js pliega notas y la página se recoloca sola. */
+          /* Estos 150 ms son parte de la prueba, no una espera: el scroll tiene que llegar antes del primer reintento. */
           await pausa(150);
           await accion(p);
-          await pausa(2600);
+          /* (antes: 2,6 s) hasta que hayan pasado los dos reintentos (0,7 y 1,8 s: siguen pendientes como
+             temporizadores aunque el usuario haya tocado) y todo esté quieto: es lo mismo que mirar después de que
+             hayan tenido su ocasión de devolverle. Tope, los 2,6 s de antes. */
+          await asentar(p, 2600);
           const top = await p.evaluate((id) => Math.round(document.getElementById(id).getBoundingClientRect().top), ids.media);
           if (top < 400) informe.fallo('k', { pagina: pag + '.html', ciudad, pieza: `?ir=${ids.media} (${nombre}, ${que})` }, `tras hacer scroll (${que}) el reintento devuelve a la sección: queda a ${top} px del borde de arriba (debería quedar unos 900 px más abajo)`);
           await p.close();
@@ -419,8 +564,8 @@ async function bloqueRecuento(browser, base) {
     const p = await pagina(ctx, errores);
     const donde = (pieza) => ({ pagina: 'index.html', ciudad, pieza: `${pieza} (${nombre})` });
     try {
-      await ir(p, base, 'index', ciudad);
-      await pausa(500);
+      /* (antes: networkidle y 500 ms) quieta y con las fichas del recuento */
+      await ir(p, base, 'index', ciudad, { tope: 2000, cond: () => document.querySelectorAll('#recuento .rec > .ind').length > 0 });
       const estado = (id) => p.evaluate((id) => {
         const a = document.getElementById(id);
         const b = document.querySelector(`button.rec__a[aria-controls="${id}"]`);
@@ -455,7 +600,8 @@ async function bloqueRecuento(browser, base) {
       informe.caso('l');
       await p.locator('.selector__boton').first().click();
       await p.locator(`#ciudad-${otra}`).click();
-      await pausa(600);
+      /* (antes: 600 ms) hasta que la portada esté ya con la otra ciudad y quieta; tope 600 ms o más */
+      await asentar(p, 2000, (o) => location.hash === '#' + o, otra);
       const ahora = await p.$$eval('#recuento .rec > .ind', (xs) => xs.map((x) => ({ id: x.id, abierta: !x.hidden })));
       for (const id of [b, c]) {
         const f = ahora.find((x) => x.id === id);
@@ -513,7 +659,10 @@ async function bloqueDist(browser) {
           const ir = esperado.searchParams.get('ir');
           await p.goto(srv.base + ruta, { waitUntil: 'load' });
           await p.waitForURL((u) => u.pathname !== ruta, { timeout: 8000 }).catch(() => {});
-          await pausa(2300);
+          /* (antes: 2,3 s) la página de llegada cargada, con sus reintentos de ?ir= pasados y quieta; tope, 2,3 s */
+          const t23 = Date.now();
+          await p.waitForLoadState('load', { timeout: 2300 }).catch(() => {});
+          await asentar(p, Math.max(0, 2300 - (Date.now() - t23)));
           const url = new URL(p.url());
           if (url.pathname === ruta) informe.fallo('m', donde, 'la ruta no redirige');
           else if (tipo === 'dato de consulta') {
@@ -604,7 +753,7 @@ async function medirMapas(p) {
 
 async function bloqueMapas(browser, base) {
   const ciudades = SOLO_CIUDAD ? [SOLO_CIUDAD] : CIUDADES;
-  if (SOLO_PAGINA && SOLO_PAGINA !== 'infraestructura') return;
+  if (!PAGINAS.includes('infraestructura')) return;
   const tareas = [];
   for (const ciudad of ciudades) for (const v of VENTANAS_PORTATIL) tareas.push([ciudad, v]);
   await enParalelo(tareas, N, async ([ciudad, [w, h]]) => {
@@ -613,8 +762,8 @@ async function bloqueMapas(browser, base) {
     const errores = [];
     try {
       const p = await pagina(ctx, errores);
-      await ir(p, base, 'infraestructura', ciudad);
-      await p.waitForTimeout(1500);
+      /* (antes: networkidle y 1,5 s) quieta, con los lienzos de los mapas puestos */
+      await ir(p, base, 'infraestructura', ciudad, { tope: 2000, cond: () => document.querySelectorAll('#mapas .mapa__lienzo').length > 0 });
       const m = await medirMapas(p);
       const nombres = { salidas: 'mapas de salida por carretera', a42: 'mapa de la A-42', tp: 'mapas de transporte público' };
       for (const k of ['salidas', 'a42', 'tp']) {
@@ -661,6 +810,11 @@ try {
     k: () => bloqueEnlaces(navegador, servidor.base), l: () => bloqueRecuento(navegador, servidor.base), m: () => bloqueDist(navegador), n: () => bloqueMapas(navegador, servidor.base) };
   for (const b of BLOQUES) {
     if (!hacer[b]) { console.error('Bloque desconocido: ' + b); continue; }
+    /* Con --cambios, el recuento solo si cambia la portada, y las rutas de dist/ solo si cambia todo (llevan a varias
+       páginas a la vez). */
+    if (POR_CAMBIOS && b === 'l' && !PAGINAS.includes('index')) { console.log(`  · ${NOMBRES[b].padEnd(46)} sin cambios que le afecten`); continue; }
+    if (POR_CAMBIOS && b === 'm' && PAGINAS.length < TODAS.length) { console.log(`  · ${NOMBRES[b].padEnd(46)} solo con cambios en todas las páginas`); continue; }
+    if (POR_CAMBIOS && b === 'n' && !PAGINAS.includes('infraestructura')) { console.log(`  · ${NOMBRES[b].padEnd(46)} sin cambios que le afecten`); continue; }
     const t = Date.now();
     await hacer[b]();
     tiemposBloque[b] = (Date.now() - t) / 1000;
@@ -679,4 +833,5 @@ if (informe.fallos.length) {
     (informe.fallos.length > LIMITE ? `\n  … y ${informe.fallos.length - LIMITE} más (REVISAR_COMPLETO=1 para verlos todos)` : ''));
   process.exit(1);
 }
-console.log(`\nBien. Revisión completa en ${segundos} s.`);
+if (process.env.REVISAR_TOPES) console.log(`(${vecesTope.n} esperas llegaron a su tope)`);
+console.log(`\nBien. Revisión ${POR_CAMBIOS ? 'de lo cambiado' : 'completa'} en ${segundos} s.`);

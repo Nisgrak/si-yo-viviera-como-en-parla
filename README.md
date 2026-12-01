@@ -1388,8 +1388,15 @@ código, y falla con un mensaje que dice **página, ciudad y pieza**.
 pintar), pulsa cada «Cartel para compartir» y cada «Compartir esta sección» y lee lo que montan, y corre
 `herramientas/compartir.mjs` en seco (`COMPARTIR_SECO=<carpeta>`: lo mismo que el build, sin pintar las
 imágenes; cada imagen queda como el HTML con que se pintaría), de modo que lee las mismas cifras y
-descripciones que se publican. Tarda en torno a 100 s (las 80 cargas de página ya
-tardaban unos 83; lo nuevo suma unos 18). Con `COMPROBAR_TIEMPOS=1` enseña dónde se va el tiempo, y con
+descripciones que se publican. Abrir una página en jsdom es casi todo CPU, así que el trabajo se reparte
+entre procesos hijos (el mismo `comprobar.mjs` con `COMPROBAR_HIJO`), dos páginas a la vez en cada uno: el
+principal sirve la web, prepara las vistas previas, reparte cada página × ciudad y junta lo que devuelven
+(fallos, casos, enlaces e ids, excepciones usadas, carteles sin fuente), siempre en el orden de páginas y
+ciudades, antes de las comprobaciones de conjunto. Por defecto, un proceso por núcleo, y menos si la memoria
+libre no da (cada hijo llega a 400-500 MB: con 4 núcleos y 3 GB salen 4 con 2,1 GB libres y 3 con 1,7).
+Tarda unos 42 s con 4 procesos (antes, en un solo proceso, unos 97). `COMPROBAR_PROCESOS=n` fija cuántos
+(`0`: todo en el mismo proceso, como antes) y `COMPROBAR_POR_PROCESO=n` cuántas páginas a la vez en cada uno.
+Con `COMPROBAR_TIEMPOS=1` enseña dónde se va el tiempo (sumado entre procesos), y con
 `COMPROBAR_COMPLETO=1` no corta la lista de fallos; con `COMPROBAR_PAGINA=economia.html COMPROBAR_CIUDAD=getafe`
 limita la prueba a una página o ciudad mientras se trabaja.
 
@@ -1436,10 +1443,34 @@ normal o en `herramientas/video/node_modules` (`cd herramientas/video && npm ins
 npm run revisar                                        # todo
 npm run revisar -- --pagina economia --ciudad getafe   # una página o una ciudad
 npm run revisar -- --bloque i,k                        # solo algunos bloques
+npm run revisar:rapido                                 # solo las páginas a las que afecta lo cambiado (--cambios)
+npm run revisar -- --cambiados assets/economia.js      # lo mismo, diciéndole qué ficheros tomar como cambiados
 ```
 
 Da un resumen por bloque, la lista de fallos con página, ciudad y pieza, y sale con código 1 si algo falla.
-Completo tarda unos 9 minutos (los carteles son casi dos tercios); con `--pagina` o `--ciudad`, unos segundos por página y ciudad.
+Completo tarda unos 6,5 minutos (antes, 9; los carteles son casi tres cuartos); con `--pagina` o `--ciudad`, unos
+segundos por página y ciudad. `--concurrencia n` cambia cuántas pestañas van a la vez: por defecto 5, la más rápida
+con 4 núcleos y 3 GB sin acercarse al límite de memoria (con 6 ya no gana y tira más de swap).
+
+**`--cambios` (`npm run revisar:rapido`).** Mira `git diff --name-only HEAD` y lo no rastreado de `assets/`, `datos/`
+y las páginas, y revisa solo las páginas afectadas. Qué usa cada página se lee de la propia página, no de una lista
+a mano: sus `<script src>` y `<link href>`, lo que esas hojas cargan con `url()` y las rutas de `assets/` o `datos/`
+que nombran sus scripts (los mapas de `datos/mapa/` y `datos/transporte/`, los fondos de `assets/cartel/`). Así,
+`economia.js` lleva a economía; `servicios.js`, a sanidad, educación e inclusión; `app.js`, a la portada; y
+`estilos.css` o `datos/datos.js`, que cargan todas, a todas. Un fichero de `assets/` o `datos/` que ninguna página
+nombra va a todas (no se sabe a cuál afecta), y también los de la propia revisión (`revisar.mjs`,
+`comprobar/comun.mjs`, `comprobar/parejas.mjs`). Con `--cambios`, el recuento (l) solo corre si cambia la portada,
+los mapas (n) si cambia infraestructura, y las rutas de `dist/` (m) si cambian todas. Si no ha cambiado nada de la
+web, lo dice y sale. Antes de publicar se corre la completa.
+
+**Esperas.** No hay pausas fijas: cada página lleva un vigía desde antes de su primer script, y se espera a que esté
+quieta (nada en vuelo en la red, ningún `setTimeout` corto pendiente —los reintentos de `?ir=` a 0,7 y 1,8 s, el
+plegado de `plegar.js`—, ni cambios en el DOM ni en el scroll desde hace 150 ms, y las fuentes cargadas), más lo que
+mide cada bloque (los botones de cartel, las fichas del recuento, los lienzos de los mapas, la ciudad nueva en la
+portada). Cada espera tiene un tope igual o mayor que la pausa de antes, y al llegar a él se sigue como antes (pasa en
+la portada, cuyo total cuenta hacia arriba durante algo más de un segundo). Lo único que queda fijo son los 150 ms de k
+antes del scroll del usuario, que son parte de la prueba. Los carteles (i) casi no ganan: su tiempo es montar cada
+cartel (unos 0,2 s) y la captura PNG para el contraste (unos 0,3 s), CPU de Chromium, no esperas.
 
 ### Antes de publicar
 
