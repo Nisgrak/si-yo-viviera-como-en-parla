@@ -1376,8 +1376,8 @@ window.DATOS = (function () {
       },
       {
         id: 'renta',
-        /* Sin media regional: el INE no publica la de la Comunidad, y la de la
-           Comunidad de Madrid llega hasta 2023. Va en la nota, con su año. */
+        /* La media de la Comunidad es la del mismo atlas (tabla nacional 53689),
+           que va en datos/economia.js; economia.html la pinta y escribe la nota. */
         titulo: 'Lo que gana quien vive aquí',
         pie: 'Renta bruta media por persona, 2024',
         valores: {
@@ -1394,13 +1394,14 @@ window.DATOS = (function () {
           majadahonda: 35059
         },
         fuenteId: 'rentaAdrh',
-        masFuentes: [['renta', 'Media de la Comunidad, 2023: ']],
-        nota: 'Parla tiene la renta más baja de los {N} municipios comparados. En 2023, el último año con media de la Comunidad de Madrid, vivía con el 58,4\u00a0% de esa media.'
+        nota: 'Parla tiene la renta más baja de los {N} municipios comparados.'
       },
       {
         id: 'pobreza',
-        /* Sin media regional: el atlas da municipios, distritos y secciones, no
-           la Comunidad. El umbral es el mismo para todos: la mediana de España. */
+        /* El umbral es el mismo para todos: la mediana de España. La Comunidad y
+           España salen de las tablas nacionales del atlas (53694 y siguientes);
+           economia.html pinta esta pieza desde datos/economia.js
+           (herramientas/economia/pobreza.py), con las mismas cifras. */
         titulo: 'Quien vive en riesgo de pobreza',
         pie: 'De cada 100 vecinos, los que están en riesgo de pobreza (ingresos por debajo del 60\u00a0% de la mediana de España), 2024',
         unidad: '%',

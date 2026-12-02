@@ -187,13 +187,11 @@
     }));
     const p = posicion(t);
     const pos = $('vida-pos');
-    pos.textContent = (tiene ? '' : 'La fuente solo publica este dato para municipios de más de 100.000 habitantes. ') +
-      'Parla es ' + p.texto + ' de las ' + p.letra + ' con dato en esperanza de vida al nacer.';
+    pos.textContent = 'Parla es ' + p.texto + ' de las ' + p.letra + ' con dato en esperanza de vida al nacer.';
     const s = V.parla;
-    $('vida-notas').textContent = (tiene ? 'La fuente solo publica este dato para municipios de más de 100.000 habitantes. ' : '') +
-      'Es el dato de un solo año y cambia de un año a otro: en Parla, desde ' + s.desde + ', ha estado entre ' +
+    $('vida-notas').textContent = 'Es el dato de un solo año y cambia de un año a otro: en Parla, desde ' + s.desde + ', ha estado entre ' +
       num(s.min[1], 2) + ' años (' + s.min[0] + ') y ' + num(s.max[1], 2) + ' (' + s.max[0] + '). ' +
-      'La fuente no publica cómo lo calcula.';
+      'Lo calcula el INE en sus Indicadores Demográficos Básicos, con las defunciones y la población de cada municipio.';
     pie($('vida-pie'), 'Cifras de ' + V.anio + '.', [V.fuente]);
     cartel('vida-botones', 'vida', 'La esperanza de vida', function () {
       const fuente = { q: 'Fuente', v: fuenteLinea('Cifras de ' + V.anio + '.', [V.fuente]) };

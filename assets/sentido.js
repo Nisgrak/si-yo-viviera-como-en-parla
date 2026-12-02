@@ -33,6 +33,11 @@
     'estudios-eso': MENOS, 'pension-media': MAS,
     puestos: MAS, 'paro-registrado': MENOS, 'paro-mujeres': MENOS, 'paro-jovenes': MENOS, indefinidos: MAS,
     'renta-persona': MAS, 'renta-hogar': MAS, irpf: MAS, 'irpf-trabajo': MAS, gini: MENOS, empresas: MAS,
+    'pobreza-severa': MENOS, 'pobreza-7500': MENOS, 'pobreza-menores': MENOS, 'pobreza-adultos': MENOS,
+    'pobreza-mayores': MENOS, 'renta-mediana': MAS,
+    vulnerables: MENOS,
+    /* Sin línea: la jornada parcial (puede ser buscada) y los hogares con el
+       Ingreso Mínimo Vital (más puede ser más pobreza o más gente que lo pide). */
     /* Cuentas del ayuntamiento: lo que gasta e invierte por vecino, más;
        lo que debe y lo que tarda en pagar, menos. Lo que recauda, sin
        línea: más recaudación es también más impuestos. El gasto en servicios

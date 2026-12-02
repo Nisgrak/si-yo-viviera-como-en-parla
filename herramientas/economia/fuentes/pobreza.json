@@ -1,0 +1,1175 @@
+{
+ "_meta": {
+  "extraido": "2026-12-02",
+  "anio": 2024,
+  "fuentes": {
+   "umbrales": [
+    "INE · Atlas de Distribución de Renta de los Hogares 2024: población bajo umbrales relativos, Comunidad y España (tabla 53694)",
+    "https://www.ine.es/jaxiT3/Tabla.htm?t=53694"
+   ],
+   "umbralesMun": [
+    "INE · Atlas de Distribución de Renta de los Hogares 2024: población bajo umbrales relativos, municipios (tabla 31102)",
+    "https://www.ine.es/jaxiT3/Tabla.htm?t=31102"
+   ],
+   "edad": [
+    "INE · Atlas de Distribución de Renta de los Hogares 2024: umbrales relativos por edad (tablas 31103 y 53695)",
+    "https://www.ine.es/jaxiT3/Tabla.htm?t=53695"
+   ],
+   "nacionalidad": [
+    "INE · Atlas de Distribución de Renta de los Hogares 2024: umbrales relativos por nacionalidad (tablas 31104 y 53696)",
+    "https://www.ine.es/jaxiT3/Tabla.htm?t=53696"
+   ],
+   "fijo": [
+    "INE · Atlas de Distribución de Renta de los Hogares 2024: población bajo umbrales fijos (tablas 31099 y 53690)",
+    "https://www.ine.es/jaxiT3/Tabla.htm?t=53690"
+   ],
+   "demografia": [
+    "INE · Atlas de Distribución de Renta de los Hogares 2024: indicadores demográficos (tablas 31105 y 53776)",
+    "https://www.ine.es/jaxiT3/Tabla.htm?t=53776"
+   ],
+   "rentaCcaa": [
+    "INE · Atlas de Distribución de Renta de los Hogares 2024: renta media y mediana de la Comunidad y de España (tabla 53689)",
+    "https://www.ine.es/jaxiT3/Tabla.htm?t=53689"
+   ],
+   "giniCcaa": [
+    "INE · Atlas de Distribución de Renta de los Hogares 2024: Gini y P80/P20 de la Comunidad (tabla 53688)",
+    "https://www.ine.es/jaxiT3/Tabla.htm?t=53688"
+   ],
+   "barrios": [
+    "Ministerio de Vivienda y Agenda Urbana y Universidad Politécnica de Madrid (giau+s) · Catálogo de Barrios Vulnerables 2021, fichero resumen de la Comunidad de Madrid",
+    "https://doi.org/10.21950/UNXBWZ"
+   ],
+   "jornada": [
+    "Comunidad de Madrid · Afiliados a la Seguridad Social por lugar de residencia y tipo de jornada, municipios",
+    "https://datos.comunidad.madrid/dataset/afiliados_por_residencia_y_jornada"
+   ],
+   "irpfCcaa": [
+    "Agencia Tributaria · Estadística de los declarantes del IRPF 2024, Comunidad de Madrid",
+    "https://sede.agenciatributaria.gob.es/AEAT/Contenidos_Comunes/La_Agencia_Tributaria/Estadisticas/Publicaciones/sites/irpfmunicipios/2024/jrubik648cf9e94381eebe74ff6260521b644c87ba283c.html"
+   ],
+   "airef": [
+    "AIReF · 5.ª Opinión sobre el Ingreso Mínimo Vital, resumen ejecutivo (Opinión 2/26, julio de 2026), páginas 4 y 7",
+    "https://www.airef.es/wp-content/uploads/2026/07/IMV/IMV_Opinion5_Resumen_Ejecutivo.pdf"
+   ],
+   "imv": [
+    "elDiario.es, 17-8-2025, con datos de la Seguridad Social de junio de 2025 pedidos por transparencia: hogares con Ingreso Mínimo Vital por municipio",
+    "https://www.eldiario.es/economia/mapa-ingreso-minimo-vital-explica-combate-pobreza-municipio-municipio_1_12535873.html"
+   ]
+  },
+  "notas": [
+   "El umbral es el 60 % (o el 40 %) de la mediana de España de cada año, el mismo para todos desde el ADRH 2023.",
+   "Los porcentajes a tiempo parcial y el IMV de la Comunidad son cuentas propias."
+  ]
+ },
+ "ciudades": {
+  "parla": {
+   "bajo60": 25.8,
+   "bajo40": 11.4,
+   "menos7500": 10.1,
+   "pctExtranjera": 23.3,
+   "edad": {
+    "menores": [
+     34.3,
+     15.9
+    ],
+    "adultos": [
+     24.6,
+     11.3
+    ],
+    "mayores": [
+     18.4,
+     4.9
+    ]
+   },
+   "nacionalidad": {
+    "espanola": [
+     18.6,
+     7.3
+    ],
+    "extranjera": [
+     49.3,
+     24.9
+    ]
+   }
+  },
+  "getafe": {
+   "bajo60": 14.9,
+   "bajo40": 6.2,
+   "menos7500": 5.5,
+   "pctExtranjera": 14.8,
+   "edad": {
+    "menores": [
+     19.8,
+     9.0
+    ],
+    "adultos": [
+     14.2,
+     6.4
+    ],
+    "mayores": [
+     12.7,
+     2.9
+    ]
+   },
+   "nacionalidad": {
+    "espanola": [
+     10.4,
+     3.7
+    ],
+    "extranjera": [
+     41.3,
+     20.7
+    ]
+   }
+  },
+  "leganes": {
+   "bajo60": 17.6,
+   "bajo40": 7.3,
+   "menos7500": 6.3,
+   "pctExtranjera": 13.7,
+   "edad": {
+    "menores": [
+     24.1,
+     11.3
+    ],
+    "adultos": [
+     17.1,
+     7.7
+    ],
+    "mayores": [
+     14.2,
+     3.2
+    ]
+   },
+   "nacionalidad": {
+    "espanola": [
+     12.9,
+     4.7
+    ],
+    "extranjera": [
+     46.9,
+     23.5
+    ]
+   }
+  },
+  "fuenlabrada": {
+   "bajo60": 16.3,
+   "bajo40": 6.5,
+   "menos7500": 5.6,
+   "pctExtranjera": 11.2,
+   "edad": {
+    "menores": [
+     24.8,
+     11.1
+    ],
+    "adultos": [
+     15.1,
+     6.4
+    ],
+    "mayores": [
+     13.2,
+     2.8
+    ]
+   },
+   "nacionalidad": {
+    "espanola": [
+     12.3,
+     4.3
+    ],
+    "extranjera": [
+     48.1,
+     24.0
+    ]
+   }
+  },
+  "mostoles": {
+   "bajo60": 17.2,
+   "bajo40": 7.2,
+   "menos7500": 6.3,
+   "pctExtranjera": 13.3,
+   "edad": {
+    "menores": [
+     24.4,
+     11.4
+    ],
+    "adultos": [
+     17.2,
+     7.6
+    ],
+    "mayores": [
+     12.5,
+     3.2
+    ]
+   },
+   "nacionalidad": {
+    "espanola": [
+     12.6,
+     4.7
+    ],
+    "extranjera": [
+     46.6,
+     23.1
+    ]
+   }
+  },
+  "alcorcon": {
+   "bajo60": 15.0,
+   "bajo40": 6.1,
+   "menos7500": 5.4,
+   "pctExtranjera": 12.6,
+   "edad": {
+    "menores": [
+     20.0,
+     8.9
+    ],
+    "adultos": [
+     14.7,
+     6.5
+    ],
+    "mayores": [
+     12.3,
+     3.1
+    ]
+   },
+   "nacionalidad": {
+    "espanola": [
+     10.8,
+     3.9
+    ],
+    "extranjera": [
+     43.5,
+     21.4
+    ]
+   }
+  },
+  "alcobendas": {
+   "bajo60": 14.5,
+   "bajo40": 6.6,
+   "menos7500": 5.9,
+   "pctExtranjera": 16.9,
+   "edad": {
+    "menores": [
+     18.7,
+     9.4
+    ],
+    "adultos": [
+     14.4,
+     6.8
+    ],
+    "mayores": [
+     10.2,
+     3.0
+    ]
+   },
+   "nacionalidad": {
+    "espanola": [
+     9.8,
+     3.9
+    ],
+    "extranjera": [
+     38.9,
+     20.6
+    ]
+   }
+  },
+  "pinto": {
+   "bajo60": 13.9,
+   "bajo40": 5.6,
+   "menos7500": 5.0,
+   "pctExtranjera": 12.2,
+   "edad": {
+    "menores": [
+     17.6,
+     7.5
+    ],
+    "adultos": [
+     13.3,
+     5.6
+    ],
+    "mayores": [
+     12.0,
+     3.1
+    ]
+   },
+   "nacionalidad": {
+    "espanola": [
+     10.2,
+     3.7
+    ],
+    "extranjera": [
+     40.4,
+     19.2
+    ]
+   }
+  },
+  "torrejon": {
+   "bajo60": 16.0,
+   "bajo40": 6.6,
+   "menos7500": 5.7,
+   "pctExtranjera": 18.3,
+   "edad": {
+    "menores": [
+     21.6,
+     9.5
+    ],
+    "adultos": [
+     15.3,
+     6.5
+    ],
+    "mayores": [
+     12.5,
+     3.4
+    ]
+   },
+   "nacionalidad": {
+    "espanola": [
+     11.4,
+     4.3
+    ],
+    "extranjera": [
+     36.6,
+     16.9
+    ]
+   }
+  },
+  "pozuelo": {
+   "bajo60": 7.8,
+   "bajo40": 4.2,
+   "menos7500": 3.8,
+   "pctExtranjera": 10.0,
+   "edad": {
+    "menores": [
+     9.6,
+     5.5
+    ],
+    "adultos": [
+     8.0,
+     4.4
+    ],
+    "mayores": [
+     5.5,
+     2.1
+    ]
+   },
+   "nacionalidad": {
+    "espanola": [
+     5.7,
+     2.9
+    ],
+    "extranjera": [
+     28.5,
+     17.0
+    ]
+   }
+  },
+  "majadahonda": {
+   "bajo60": 10.9,
+   "bajo40": 5.0,
+   "menos7500": 4.5,
+   "pctExtranjera": 11.5,
+   "edad": {
+    "menores": [
+     13.2,
+     6.3
+    ],
+    "adultos": [
+     11.4,
+     5.4
+    ],
+    "mayores": [
+     7.0,
+     2.6
+    ]
+   },
+   "nacionalidad": {
+    "espanola": [
+     7.8,
+     3.5
+    ],
+    "extranjera": [
+     35.5,
+     17.3
+    ]
+   }
+  }
+ },
+ "comunidad": {
+  "bajo60": 16.2,
+  "bajo40": 7.5,
+  "menos7500": 6.6,
+  "pctExtranjera": 16.1,
+  "edad": {
+   "menores": [
+    21.8,
+    10.6
+   ],
+   "adultos": [
+    16.1,
+    7.8
+   ],
+   "mayores": [
+    11.5,
+    3.5
+   ]
+  },
+  "nacionalidad": {
+   "espanola": [
+    11.4,
+    4.8
+   ],
+   "extranjera": [
+    41.8,
+    21.9
+   ]
+  },
+  "mediana": 23450.0,
+  "rentaBruta": 24786.0,
+  "gini": 35.0,
+  "p80p20": 2.9
+ },
+ "espana": {
+  "bajo60": 20.2,
+  "bajo40": 8.9,
+  "menos7500": 7.9,
+  "pctExtranjera": 13.6,
+  "edad": {
+   "menores": [
+    28.3,
+    13.4
+   ],
+   "adultos": [
+    20.0,
+    9.4
+   ],
+   "mayores": [
+    14.5,
+    3.9
+   ]
+  },
+  "nacionalidad": {
+   "espanola": [
+    16.3,
+    6.5
+   ],
+   "extranjera": [
+    46.8,
+    25.6
+   ]
+  },
+  "mediana": 19950.0,
+  "rentaBruta": 19716.0,
+  "gini": 31.9,
+  "p80p20": 2.6
+ },
+ "barrios": {
+  "alcobendas": {
+   "anios": [
+    1991,
+    2001,
+    2011,
+    2021
+   ],
+   "n": [
+    0,
+    0,
+    3,
+    1
+   ],
+   "pob": [
+    0,
+    0,
+    19245,
+    8586
+   ],
+   "analizada": [
+    78725,
+    110351,
+    110351,
+    116895
+   ],
+   "pct": [
+    0.0,
+    0.0,
+    17.44,
+    7.35
+   ]
+  },
+  "alcorcon": {
+   "anios": [
+    1991,
+    2001,
+    2011,
+    2021
+   ],
+   "n": [
+    0,
+    2,
+    5,
+    6
+   ],
+   "pob": [
+    0,
+    14637,
+    29865,
+    52468
+   ],
+   "analizada": [
+    139662,
+    153100,
+    167217,
+    171576
+   ],
+   "pct": [
+    0.0,
+    9.56,
+    17.86,
+    30.58
+   ]
+  },
+  "fuenlabrada": {
+   "anios": [
+    1991,
+    2001,
+    2011,
+    2021
+   ],
+   "n": [
+    0,
+    1,
+    3,
+    7
+   ],
+   "pob": [
+    0,
+    11231,
+    18460,
+    58764
+   ],
+   "analizada": [
+    144723,
+    182705,
+    196986,
+    192612
+   ],
+   "pct": [
+    0.0,
+    6.15,
+    9.37,
+    30.51
+   ]
+  },
+  "getafe": {
+   "anios": [
+    1991,
+    2001,
+    2011,
+    2021
+   ],
+   "n": [
+    0,
+    2,
+    5,
+    3
+   ],
+   "pob": [
+    0,
+    8521,
+    33625,
+    21406
+   ],
+   "analizada": [
+    139190,
+    151479,
+    168642,
+    183873
+   ],
+   "pct": [
+    0.0,
+    5.63,
+    19.94,
+    11.64
+   ]
+  },
+  "leganes": {
+   "anios": [
+    1991,
+    2001,
+    2011,
+    2021
+   ],
+   "n": [
+    0,
+    6,
+    10,
+    7
+   ],
+   "pob": [
+    0,
+    50115,
+    86640,
+    60046
+   ],
+   "analizada": [
+    171589,
+    173584,
+    185758,
+    188688
+   ],
+   "pct": [
+    0.0,
+    28.87,
+    46.64,
+    31.82
+   ]
+  },
+  "majadahonda": {
+   "anios": [
+    1991,
+    2001,
+    2011,
+    2021
+   ],
+   "n": [
+    null,
+    0,
+    0,
+    1
+   ],
+   "pob": [
+    null,
+    0,
+    0,
+    4197
+   ],
+   "analizada": [
+    null,
+    50683,
+    69587,
+    72174
+   ],
+   "pct": [
+    null,
+    0.0,
+    0.0,
+    5.82
+   ]
+  },
+  "mostoles": {
+   "anios": [
+    1991,
+    2001,
+    2011,
+    2021
+   ],
+   "n": [
+    0,
+    4,
+    5,
+    2
+   ],
+   "pob": [
+    0,
+    27193,
+    37120,
+    9554
+   ],
+   "analizada": [
+    192018,
+    196524,
+    203493,
+    208632
+   ],
+   "pct": [
+    0.0,
+    13.84,
+    18.24,
+    4.58
+   ]
+  },
+  "parla": {
+   "anios": [
+    1991,
+    2001,
+    2011,
+    2021
+   ],
+   "n": [
+    0,
+    2,
+    4,
+    6
+   ],
+   "pob": [
+    0,
+    11214,
+    31425,
+    63398
+   ],
+   "analizada": [
+    69907,
+    79213,
+    122045,
+    130551
+   ],
+   "pct": [
+    0.0,
+    14.16,
+    25.75,
+    48.56
+   ]
+  },
+  "pinto": {
+   "anios": [
+    1991,
+    2001,
+    2011,
+    2021
+   ],
+   "n": [
+    null,
+    null,
+    null,
+    0
+   ],
+   "pob": [
+    null,
+    null,
+    null,
+    0
+   ],
+   "analizada": [
+    null,
+    null,
+    null,
+    53625
+   ],
+   "pct": [
+    null,
+    null,
+    null,
+    0.0
+   ]
+  },
+  "pozuelo": {
+   "anios": [
+    1991,
+    2001,
+    2011,
+    2021
+   ],
+   "n": [
+    null,
+    1,
+    1,
+    1
+   ],
+   "pob": [
+    null,
+    4109,
+    3745,
+    3412
+   ],
+   "analizada": [
+    null,
+    68214,
+    83371,
+    87081
+   ],
+   "pct": [
+    null,
+    6.02,
+    4.49,
+    3.92
+   ]
+  },
+  "torrejon": {
+   "anios": [
+    1991,
+    2001,
+    2011,
+    2021
+   ],
+   "n": [
+    0,
+    1,
+    3,
+    3
+   ],
+   "pob": [
+    0,
+    6183,
+    17960,
+    19063
+   ],
+   "analizada": [
+    82238,
+    97887,
+    123213,
+    133377
+   ],
+   "pct": [
+    0.0,
+    6.32,
+    14.58,
+    14.29
+   ]
+  },
+  "total": {
+   "anios": [
+    1991,
+    2001,
+    2011,
+    2021
+   ],
+   "n": [
+    24,
+    100,
+    140,
+    157
+   ],
+   "pob": [
+    187431,
+    748083,
+    1068030,
+    1391537
+   ],
+   "analizada": [
+    4315472,
+    4664793,
+    5403367,
+    5743185
+   ],
+   "pct": [
+    4.34,
+    16.04,
+    19.77,
+    24.23
+   ],
+   "municipios": 23
+  }
+ },
+ "parcial": {
+  "anios": [
+   2014,
+   2026
+  ],
+  "parla": {
+   "pct": [
+    28.59,
+    29.02,
+    29.11,
+    29.39,
+    29.15,
+    28.81,
+    28.08,
+    26.48,
+    26.79,
+    25.16,
+    24.72,
+    24.69,
+    24.4
+   ],
+   "parcial": 12800,
+   "conJornada": 52467,
+   "noConsta": 6329,
+   "total": 58796
+  },
+  "getafe": {
+   "pct": [
+    23.03,
+    23.32,
+    23.39,
+    23.36,
+    23.14,
+    22.88,
+    22.53,
+    21.02,
+    21.41,
+    19.54,
+    19.5,
+    19.39,
+    19.1
+   ],
+   "parcial": 14984,
+   "conJornada": 78433,
+   "noConsta": 9277,
+   "total": 87710
+  },
+  "leganes": {
+   "pct": [
+    23.5,
+    23.94,
+    24.15,
+    24.1,
+    24.0,
+    23.43,
+    23.21,
+    21.66,
+    22.13,
+    20.98,
+    20.79,
+    20.81,
+    20.9
+   ],
+   "parcial": 16283,
+   "conJornada": 77892,
+   "noConsta": 8664,
+   "total": 86556
+  },
+  "fuenlabrada": {
+   "pct": [
+    26.05,
+    26.51,
+    26.65,
+    26.74,
+    26.44,
+    26.03,
+    25.24,
+    23.77,
+    23.99,
+    22.15,
+    21.79,
+    21.79,
+    21.44
+   ],
+   "parcial": 17731,
+   "conJornada": 82684,
+   "noConsta": 9071,
+   "total": 91755
+  },
+  "mostoles": {
+   "pct": [
+    26.02,
+    26.6,
+    26.85,
+    26.65,
+    26.34,
+    25.95,
+    25.29,
+    23.67,
+    24.12,
+    22.86,
+    22.36,
+    22.28,
+    21.88
+   ],
+   "parcial": 18683,
+   "conJornada": 85384,
+   "noConsta": 9460,
+   "total": 94844
+  },
+  "alcorcon": {
+   "pct": [
+    22.95,
+    23.22,
+    23.72,
+    23.96,
+    23.9,
+    23.6,
+    23.4,
+    21.84,
+    22.37,
+    20.88,
+    20.59,
+    20.94,
+    20.73
+   ],
+   "parcial": 15032,
+   "conJornada": 72507,
+   "noConsta": 8195,
+   "total": 80702
+  },
+  "alcobendas": {
+   "pct": [
+    22.93,
+    23.52,
+    23.82,
+    23.82,
+    23.94,
+    23.68,
+    23.34,
+    21.97,
+    22.54,
+    21.07,
+    20.73,
+    20.6,
+    20.5
+   ],
+   "parcial": 10438,
+   "conJornada": 50906,
+   "noConsta": 7726,
+   "total": 58632
+  },
+  "pinto": {
+   "pct": [
+    21.9,
+    22.3,
+    22.56,
+    22.18,
+    22.64,
+    22.95,
+    22.35,
+    20.83,
+    21.26,
+    19.82,
+    19.39,
+    19.5,
+    19.37
+   ],
+   "parcial": 4223,
+   "conJornada": 21797,
+   "noConsta": 2880,
+   "total": 24677
+  },
+  "torrejon": {
+   "pct": [
+    25.68,
+    26.13,
+    25.93,
+    25.95,
+    25.52,
+    24.91,
+    24.62,
+    23.28,
+    23.83,
+    22.16,
+    21.68,
+    21.56,
+    21.0
+   ],
+   "parcial": 12456,
+   "conJornada": 59314,
+   "noConsta": 6619,
+   "total": 65933
+  },
+  "pozuelo": {
+   "pct": [
+    17.99,
+    18.38,
+    18.17,
+    18.51,
+    18.29,
+    18.26,
+    18.27,
+    17.3,
+    17.56,
+    16.32,
+    16.08,
+    16.42,
+    16.07
+   ],
+   "parcial": 5111,
+   "conJornada": 31807,
+   "noConsta": 8555,
+   "total": 40362
+  },
+  "majadahonda": {
+   "pct": [
+    24.16,
+    24.13,
+    24.26,
+    24.8,
+    24.57,
+    24.2,
+    24.39,
+    22.9,
+    23.49,
+    21.95,
+    21.81,
+    21.59,
+    20.94
+   ],
+   "parcial": 5817,
+   "conJornada": 27785,
+   "noConsta": 5756,
+   "total": 33541
+  },
+  "comunidad": {
+   "pct": [
+    22.45,
+    22.82,
+    22.99,
+    23.16,
+    23.11,
+    22.72,
+    22.29,
+    20.89,
+    21.14,
+    19.43,
+    19.09,
+    19.04,
+    18.79
+   ],
+   "parcial": 646618,
+   "conJornada": 3441840,
+   "noConsta": 441017,
+   "total": 3882857
+  }
+ },
+ "irpfComunidad": {
+  "trabajoNetoDeclaraciones": 3403438,
+  "trabajoNeto": 33239,
+  "trabajoIntegros": 35821
+ },
+ "imv": {
+  "alcobendas": {
+   "por10000": 58.58,
+   "hogares": 711
+  },
+  "alcorcon": {
+   "por10000": 71.99,
+   "hogares": 1250
+  },
+  "fuenlabrada": {
+   "por10000": 109.54,
+   "hogares": 2090
+  },
+  "getafe": {
+   "por10000": 84.62,
+   "hogares": 1607
+  },
+  "leganes": {
+   "por10000": 96.04,
+   "hogares": 1864
+  },
+  "majadahonda": {
+   "por10000": 22.9,
+   "hogares": 168
+  },
+  "mostoles": {
+   "por10000": 95.46,
+   "hogares": 2043
+  },
+  "parla": {
+   "por10000": 177.33,
+   "hogares": 2391
+  },
+  "pinto": {
+   "por10000": 72.67,
+   "hogares": 407
+  },
+  "pozuelo": {
+   "por10000": 15.44,
+   "hogares": 138
+  },
+  "torrejon": {
+   "por10000": 95.22,
+   "hogares": 1339
+  },
+  "comunidad": {
+   "por10000": 84.96,
+   "hogares": 59483,
+   "municipios": 173,
+   "poblacion": 7001000
+  }
+ },
+ "airef": {
+  "anio": 2025,
+  "potenciales": 1031442,
+  "cobran": 455401,
+  "cobertura": 44.2,
+  "noLoPiden": 52,
+  "noPidenCapi": 71,
+  "coberturaCapi": 27.9
+ }
+}

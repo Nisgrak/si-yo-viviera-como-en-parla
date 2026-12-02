@@ -3,9 +3,12 @@
 
     estudios     INE, Indicadores Urbanos: población de 25 a 64 años con la ESO
                  como máximo, 2024 (educacion.html)
-    esperanza    Instituto de Estadística de la Comunidad de Madrid: esperanza
-                 de vida al nacer, total y por sexo, 2024; solo para municipios
-                 de más de 100.000 habitantes (sanidad.html)
+    esperanza    INE, Indicadores Demográficos Básicos: esperanza de vida al
+                 nacer por municipio, total y por sexo, 2024 (tabla 30687; las
+                 once tienen dato). Hasta diciembre de 2026 se usaba la del
+                 Instituto de Estadística de la Comunidad de Madrid, que solo
+                 la publica para municipios de más de 100.000 habitantes
+                 (sanidad.html)
     pension      Instituto de Estadística de la Comunidad de Madrid, a partir
                  del INSS: pensión contributiva media por pensionista, a 1 de
                  enero de 2025 (economia.html)
@@ -37,7 +40,7 @@ UA = {'User-Agent': 'Mozilla/5.0'}
 
 IECM = 'https://datos.comunidad.madrid/dataset/'
 DESCARGAS = {
-    'esperanza.csv': IECM + '1da2283b-19c3-4f3f-b567-35bdd30ddb34/resource/1b5b713e-259f-43f3-8adc-7f7869a0d6b9/download/esperanza-de-vida-al-nacer-por-sexo-y-por-municipios-mayores-de-100.000-habitantes.csv',
+    'ine30687.json': 'https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/30687?nult=20',
     'pensiones.csv': IECM + '7d5b5938-e902-47bf-ae17-5b4e5daaf509/resource/827d76a0-9f30-4dc6-a4c9-5a392af05102/download/pensiones-contributivas-por-sexo.-municipios.csv',
     'antiguedad.csv': IECM + '665126a2-53a7-4de0-9b32-90c10e3c835e/resource/da932446-e4e2-4035-acdb-543db0b07526/download/transporte-por-carretera.-parque-de-vehiculos-por-antiguedad.-municipios.csv',
     'tipo.csv': IECM + 'e241373e-685b-48c0-8f43-15aa549218dc/resource/3ee4e302-1def-496a-96bf-e4574302c7f6/download/transporte-por-carretera.-parque-de-vehiculos-por-tipo-de-vehiculo.-municipios.csv',
@@ -48,8 +51,8 @@ DESCARGAS = {
 FUENTES = {
     'estudios': ['INE, Indicadores Urbanos: población de 25 a 64 años por nivel de estudios, 2024',
                  'https://www.ine.es/jaxiT3/Tabla.htm?t=69332'],
-    'esperanza': ['Instituto de Estadística de la Comunidad de Madrid: esperanza de vida al nacer por sexo, municipios de más de 100.000 habitantes',
-                  IECM + 'esperanza_vida_municipios_mayores_100000_hab_por_sexo'],
+    'esperanza': ['INE, Indicadores Demográficos Básicos: esperanza de vida al nacimiento por municipio, según sexo',
+                  'https://www.ine.es/jaxiT3/Tabla.htm?t=30687'],
     'pension': ['Instituto de Estadística de la Comunidad de Madrid, a partir del Registro de Prestaciones Sociales Públicas (INSS): pensiones contributivas por sexo, municipios',
                 IECM + 'pensiones_contributivas_por_sexo'],
     'coches': ['Dirección General de Tráfico, publicado por el Instituto de Estadística de la Comunidad de Madrid: parque de vehículos por antigüedad, municipios',
@@ -124,21 +127,26 @@ def estudios():
 
 
 def esperanza():
+    d = json.loads((CACHE / 'ine30687.json').read_text(encoding='utf-8'))
     out = {'total': {}, 'hombres': {}, 'mujeres': {}}
     parla = {}
-    for r in filas('esperanza.csv'):
-        cn = r['Concepto']
-        if ' en el municipio de ' not in cn:
+    sexo = {'Ambos sexos': 'total', 'Hombres': 'hombres', 'Mujeres': 'mujeres'}
+    for s in d:
+        partes = [x.strip() for x in s['Nombre'].split('.')]
+        # «Parla. Mortalidad. Esperanza de vida. Ambos sexos. 0 años. Dato base.»
+        if len(partes) < 5 or partes[2] != 'Esperanza de vida' or partes[4] != '0 años':
             continue
-        i = idde(cn.split(' en el municipio de ')[1])
+        i = idde(partes[0])
         if not i:
             continue
-        k = 'total' if 'ambos sexos' in cn else 'mujeres' if 'las mujeres' in cn else 'hombres'
-        v = num(r['Valor'])
-        if r['Año'] == '2024' and v is not None:
-            out[k][i] = v
-        if i == 'parla' and k == 'total' and v is not None:
-            parla[int(r['Año'])] = v
+        k = sexo[partes[3]]
+        for x in s['Data']:
+            if x['Valor'] is None:
+                continue
+            if x['Anyo'] == 2024:
+                out[k][i] = x['Valor']
+            if i == 'parla' and k == 'total':
+                parla[x['Anyo']] = x['Valor']
     lo = min(parla, key=lambda a: parla[a])
     hi = max(parla, key=lambda a: parla[a])
     out['parla'] = {'desde': min(parla), 'min': [lo, parla[lo]], 'max': [hi, parla[hi]]}
@@ -183,7 +191,7 @@ if __name__ == '__main__':
     for k, v in salida.items():
         for sub in ('valores', 'total', 'anios'):
             if sub in v:
-                assert len(v[sub]) == (8 if k == 'esperanza' else 11), (k, sub, len(v[sub]))
+                assert len(v[sub]) == 11, (k, sub, len(v[sub]))
     destino = RAIZ / 'datos/contexto.js'
     destino.write_text(
         '/* Escrito por herramientas/contexto.py. No editar a mano. */\n'

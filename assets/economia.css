@@ -69,3 +69,7 @@
   background: color-mix(in srgb, currentColor var(--k, 100%), var(--bg));
 }
 @media (max-width: 30rem) { .reparto__tabla td { width: 4.75rem; } }
+
+/* La pobreza por edad (economia.js, pobreza()): la rejilla de la espera de
+   sanidad, con la línea de la Comunidad bajo cada grupo, a todo lo ancho. */
+.pobreza-edad__com { grid-column: 1 / -1; margin-top: .45rem; font-size: .8125rem; line-height: 1.4; color: var(--ink-3); }

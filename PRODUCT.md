@@ -121,8 +121,9 @@ Además del recuento, seis páginas por ciudad, cada una con su resumen en la po
 
 - **Vivienda**: comprar, alquilar, de quién son las casas, barrios, vivienda pública,
   desahucios y cómo son las casas.
-- **Economía**: dónde se trabaja, el paro, lo que entra en casa, lo que se produce y las cuentas
-  del ayuntamiento.
+- **Economía**: dónde se trabaja, el paro, lo que entra en casa, quién vive en riesgo de pobreza
+  (el 60 % y el 40 % de la mediana con el mismo peso, por edad, con la Comunidad
+  y España), los barrios vulnerables, lo que se produce y las cuentas del ayuntamiento.
 - **Infraestructuras**: en coche (por dónde sale la gente) y en transporte público (el tren a
   mano, cuánto se tarda hasta el centro y lo que cuesta el abono).
 

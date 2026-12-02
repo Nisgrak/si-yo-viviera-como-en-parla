@@ -1132,6 +1132,8 @@
     }
     filas.push({ q: NOMBRE_REF, v: s.valores[REF], quien: 'referencia' });
     filas.push({ q: NOMBRE[AQUI], v: s.valores[AQUI], quien: 'aqui' });
+    /* De mayor a menor; con empate, en el orden de arriba (sort es estable). */
+    filas.sort(function (a, b) { return b.v - a.v; });
     const tope = filas.reduce(function (t, f) { return Math.max(t, f.v); }, 0);
 
     const ul = el('ul', 'mun');

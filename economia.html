@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>El dinero de Parla · Parla, a la cola</title>
-<meta name="description" content="Dónde se trabaja, quién no encuentra trabajo, lo que entra en casa, lo que se produce y las cuentas del ayuntamiento, en Parla y en las ciudades de alrededor. Con datos oficiales.">
+<meta name="description" content="Dónde se trabaja, quién no encuentra trabajo, lo que entra en casa, quién vive en riesgo de pobreza, los barrios vulnerables, lo que se produce y las cuentas del ayuntamiento, en Parla y en las ciudades de alrededor. Con datos oficiales.">
 <meta name="theme-color" content="#ffffff">
 <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
 
@@ -162,6 +162,38 @@
       así que su media por declaración probablemente sale más alta de lo que sería con todos. Son
       euros de cada año, sin descontar la inflación.
     </p>
+  </div>
+</section>
+
+<!-- ── La pobreza ────────────────────────────────────────────────────────
+     INE, Atlas de renta 2024 (herramientas/economia/pobreza.py). -->
+<section class="bloque" id="pobreza" data-indice="Quien vive en riesgo de pobreza">
+  <div class="env">
+    <h2 class="bloque__h">Quien vive en riesgo de pobreza</h2>
+    <p class="bloque__intro" id="pobreza-intro"></p>
+    <div class="dinero dinero--contexto" id="pobreza-fichas"></div>
+    <h3 class="bloque__h3" id="pobreza-edad">Por edad</h3>
+    <p class="bloque__intro" id="pobreza-edad-txt"></p>
+    <div class="tp-cifras espera-tres" id="pobreza-edad-cifras" data-sentido="menos"></div>
+    <p class="tp-nota" id="pobreza-edad-pos"></p>
+    <p class="colas__pie" id="pobreza-edad-pie"></p>
+    <div class="seccion__botones" id="edad-botones"></div>
+    <div class="dinero dinero--contexto" id="pobreza-mas"></div>
+    <p class="cautela" id="pobreza-cautela"></p>
+  </div>
+</section>
+
+<!-- ── Los barrios vulnerables ───────────────────────────────────────────
+     Catálogo de Barrios Vulnerables 2021 (herramientas/economia/pobreza.py). -->
+<section class="bloque" id="vulnerables" data-indice="Los barrios vulnerables">
+  <div class="env">
+    <h2 class="bloque__h">Los barrios vulnerables</h2>
+    <p class="bloque__intro" id="vulnerables-txt"></p>
+    <div class="tp-cifras" id="vulnerables-cifras" data-sentido="menos"></div>
+    <p class="tp-nota" id="vulnerables-pos"></p>
+    <p class="cautela" id="vulnerables-notas"></p>
+    <p class="colas__pie" id="vulnerables-pie"></p>
+    <div class="seccion__botones" id="vulnerables-botones"></div>
   </div>
 </section>
 

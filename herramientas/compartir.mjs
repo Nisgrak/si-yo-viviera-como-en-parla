@@ -348,6 +348,17 @@ function serieEco(clave, idSerie, desc) {
   };
 }
 
+/* La pobreza, con la misma cifra que la ficha y el cartel de economia.html. */
+function pobrezaEco(k, titulo, desc) {
+  return {
+    titulo, seccion: 'Economía', unidad: ' %',
+    v: (id) => numG(E.ciudades[id].pobreza[k], 1),
+    pos: () => puestoEco((id) => E.ciudades[id].pobreza[k]),
+    pie: `INE, Atlas de Distribución de Renta de los Hogares, ${E.pobreza.anio}. Comunidad de Madrid, ${numG(E.pobreza.comunidad[k], 1)}; España, ${numG(E.pobreza.espana[k], 1)}.`,
+    desc
+  };
+}
+
 /* ── Las piezas de infraestructuras, vivienda, economía y la espera con dos botones ──
    Las mismas cuentas que hacen assets/infraestructura-tp.js, infraestructura.js,
    vivienda.js, economia.js y servicios.js, con su redondeo. El puesto de Parla se
@@ -446,6 +457,38 @@ function imagenEspera(m) {
       </div>`).join('')}
     </div>
     <div style="font-size:22px;line-height:1.2;color:#525252">Servicio Madrileño de Salud, listas de espera por hospital, ${esc(SA.mes)}.</div>
+  </div>`;
+}
+
+/* La pobreza por edad: los tres grupos, una fila cada uno, con Parla y la otra ciudad en dos columnas
+   (assets/economia.js, pobreza()). El rojo, en la cifra de Parla cuando es más alta. */
+const EDADES_POB = [['menores', 'Menores de 18'], ['adultos', 'De 18 a 64'], ['mayores', '65 o más']];
+const edadPob = (id, k) => E.ciudades[id].pobreza.edad[k][0];
+function imagenEdad(m) {
+  const R = D.REFERENCIA;
+  const col = (quien, color) => `<div style="display:flex;width:300px"><span style="font-size:32px;font-weight:800;font-stretch:75%;text-transform:uppercase;color:${color}">${esc(quien)}</span></div>`;
+  const celda = (t, color) => `<span style="display:flex;width:300px;font-size:76px;font-weight:800;font-stretch:62%;line-height:.9;color:${color}">${esc(t)}<span style="font-size:36px;margin-left:10px;align-self:flex-end">%</span></span>`;
+  return `<div style="${LIENZO}">
+    ${fondoBallena(400, 30)}
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:center;gap:18px">
+        <img src="${ballena('#161616', '#8c8c8c')}" style="width:${Math.round(40 * PROPORCION)}px;height:40px">
+        <span style="font-size:28px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#161616">${esc(D.NOMBRE_WEB)}</span>
+        <span style="font-size:28px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#717171">· Economía</span>
+      </div>
+      <span style="font-size:38px;font-weight:700;font-stretch:80%;line-height:1.08;color:#161616">De cada 100 vecinos de cada edad, los que viven en riesgo de pobreza (bajo el 60 % de la mediana), ${E.pobreza.anio}</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex"><div style="display:flex;width:420px"></div>${col('Parla', '#1a67c2')}${col(m.nombre, '#161616')}</div>
+      ${EDADES_POB.map(([k, q]) => {
+    const a = numG(edadPob(R, k), 1), b = numG(edadPob(m.id, k), 1);
+    return `<div style="display:flex;align-items:flex-end;border-top:2px solid #d4d4d4;padding-top:6px">
+        <span style="display:flex;width:420px;font-size:28px;font-weight:700;line-height:1.1;color:#161616;padding-bottom:8px">${esc(q)}</span>
+        ${celda(a, a !== b && edadPob(R, k) > edadPob(m.id, k) ? '#c02719' : '#1a67c2')}${celda(b, '#161616')}
+      </div>`;
+  }).join('')}
+    </div>
+    <div style="font-size:22px;line-height:1.2;color:#525252">INE, Atlas de Distribución de Renta de los Hogares, ${E.pobreza.anio}. Comunidad de Madrid: ${EDADES_POB.map(([k, q]) => q.toLowerCase() + ', ' + numG(E.pobreza.comunidad.edad[k][0], 1)).join('; ')}.</div>
   </div>`;
 }
 
@@ -609,7 +652,7 @@ const CIFRAS = {
     /* Sin dato de la otra ciudad (Pinto, Pozuelo de Alarcón, Majadahonda). */
     sola: (n) => {
       const p = puesto(CX.esperanza.total);
-      return `Parla es ${p.texto} de las ${p.letra} con dato. La fuente no publica el de ${n}: solo lo da para municipios de más de 100.000 habitantes.`;
+      return `Parla es ${p.texto} de las ${p.letra} con dato. La fuente no publica el de ${n}.`;
     },
     descSola: (n, a) => {
       const p = puesto(CX.esperanza.total);
@@ -698,6 +741,29 @@ const CIFRAS = {
   /* ── Economía ── */
   paro: serieEco('paro', 'paro', (s, n, a, b) => `${s.pie}: el ${a} % en Parla y el ${b} % en ${n}. Con datos oficiales.`),
   renta: serieEco('renta', 'renta', (s, n, a, b) => `${s.pie}: ${a} euros en Parla y ${b} en ${n}. Con datos oficiales.`),
+  /* La pobreza: el 60 % y el 40 % con el mismo peso (assets/economia.js, pobreza()). */
+  pobreza: pobrezaEco('bajo60', 'De cada 100 vecinos, los que viven bajo el 60 % de la mediana de España (riesgo de pobreza)',
+    (n, a, b) => `De cada 100 vecinos, ${a} viven en riesgo de pobreza en Parla y ${b} en ${n} (bajo el 60 % de la mediana de España, ${E.pobreza.anio}). En la Comunidad de Madrid, ${numG(E.pobreza.comunidad.bajo60, 1)}. Con datos oficiales.`),
+  severa: pobrezaEco('bajo40', 'De cada 100 vecinos, los que viven bajo el 40 % de la mediana de España (pobreza severa)',
+    (n, a, b) => `De cada 100 vecinos, ${a} viven en pobreza severa en Parla y ${b} en ${n} (bajo el 40 % de la mediana de España, ${E.pobreza.anio}). En la Comunidad de Madrid, ${numG(E.pobreza.comunidad.bajo40, 1)}. Con datos oficiales.`),
+  edad: {
+    titulo: 'De cada 100 vecinos de cada edad, los que viven en riesgo de pobreza',
+    seccion: 'Economía', unidad: ' %',
+    v: (id) => numG(edadPob(id, 'menores'), 1),
+    pintar: (m) => imagenEdad(m),
+    pie: 'INE, Atlas de Distribución de Renta de los Hogares, ' + E.pobreza.anio + '.',
+    desc: (n, a, b, id) => 'De cada 100 vecinos en riesgo de pobreza (bajo el 60 % de la mediana de España), por edad, en Parla y en ' + n + ': ' +
+      EDADES_POB.map(([k, q]) => q.toLowerCase() + ', ' + numG(edadPob(D.REFERENCIA, k), 1) + ' y ' + numG(edadPob(id, k), 1)).join('; ') +
+      `. ${E.pobreza.anio}, con datos oficiales.`
+  },
+  vulnerables: {
+    titulo: 'De cada 100 vecinos, los que viven en un barrio vulnerable, ' + ultimo(E.pobreza.barrios.anios),
+    seccion: 'Economía', unidad: ' %',
+    v: (id) => numG(ultimo(E.ciudades[id].pobreza.barrios.pct), 1),
+    pos: () => puestoEco((id) => ultimo(E.ciudades[id].pobreza.barrios.pct)),
+    pie: 'Ministerio de Vivienda y Agenda Urbana y Universidad Politécnica de Madrid, Catálogo de Barrios Vulnerables ' + ultimo(E.pobreza.barrios.anios) + '.',
+    desc: (n, a, b) => `De cada 100 vecinos, ${a} viven en un barrio vulnerable en Parla y ${b} en ${n}, según el Catálogo de Barrios Vulnerables ${ultimo(E.pobreza.barrios.anios)}. Con datos oficiales.`
+  },
   produce: serieEco('produce', 'pib', (s, n, a, b) => `${s.pie}: ${a} euros en Parla y ${b} en ${n}. Con datos oficiales.`),
   inversion: Object.assign(serieEco('inversion', 'inversion', (s, n, a, b, id) =>
     `Parla invierte ${a} euros por vecino al año; ${n}, ${b}. ${fraseAnual(s, id, n)}`), {
@@ -1203,6 +1269,10 @@ for (const m of D.MUNICIPIOS) {
     ['trabajo', `../economia/?ir=trabajo`, 'Dónde se trabaja en Parla y en ' + m.nombre],
     ['paro', `../economia/?ir=dinero-paro`, 'El paro en Parla y en ' + m.nombre],
     ['renta', `../economia/?ir=dinero-renta`, 'Lo que gana quien vive en Parla y en ' + m.nombre],
+    ['pobreza', `../economia/?ir=dinero-pobreza`, 'El riesgo de pobreza en Parla y en ' + m.nombre],
+    ['severa', `../economia/?ir=pobreza-severa`, 'La pobreza severa en Parla y en ' + m.nombre],
+    ['edad', `../economia/?ir=pobreza-edad`, 'La pobreza por edad en Parla y en ' + m.nombre],
+    ['vulnerables', `../economia/?ir=vulnerables`, 'Los barrios vulnerables de Parla y de ' + m.nombre],
     ['produce', `../economia/?ir=dinero-pib`, 'Lo que se produce en Parla y en ' + m.nombre],
     ['inversion', `../economia/?ir=dinero-inversion`, 'Lo que construye el ayuntamiento en Parla y en ' + m.nombre],
     ['gasto', `../economia/?ir=dinero-gasto`, 'Lo que gasta el ayuntamiento en Parla y en ' + m.nombre],

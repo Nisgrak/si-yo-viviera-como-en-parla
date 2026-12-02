@@ -32,6 +32,7 @@ export const PAREJAS_EN_DOS_COLUMNAS = [
   'mental-cifras:tp-cifra',
   'ocupacional-cifras:tp-cifra',
   'pensiones-cifras:tp-cifra',
+  'pobreza-edad-cifras:tp-cifra',
   'personas-cifras:tp-cifra',
   'plazas-cifras:tp-cifra',
   'ppme-cifras:tp-cifra',
@@ -42,7 +43,8 @@ export const PAREJAS_EN_DOS_COLUMNAS = [
   'temprana-cifras:tp-cifra',
   'trabajo-cifras:cifra',
   'vida-cifras:tp-cifra',
-  'vivienda-hogares:hogm'
+  'vivienda-hogares:hogm',
+  'vulnerables-cifras:tp-cifra'
 ];
 
 /* Las que se apilan en el móvil POR DECISIÓN DEL DUEÑO, con el motivo. Clave: la misma que arriba. */

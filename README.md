@@ -555,12 +555,11 @@ cifra de su ficha: los puestos de trabajo por cada 100 vecinos que trabajan (deb
 vecinos que trabajan hay puesto), el plazo de pago a proveedores (debajo, «La ley pide 30») y la
 deuda por vecino (debajo, la deuda total de cada ayuntamiento). Las cuatro piezas de `assets/contexto.js` (nivel de estudios, esperanza de vida,
 pensión media y edad de los coches) llevan también el suyo, con Parla y la otra ciudad
-frente a frente; sin dato de la otra ciudad (esperanza de vida en Pinto, Pozuelo y Majadahonda; coches
+frente a frente; sin dato de la otra ciudad (coches
 en Alcobendas y Majadahonda) el cartel enseña solo a Parla, con su puesto entre las que tienen dato y
 por qué no hay comparación. Las cuatro llevan además «Compartir esta sección»,
 con su vista previa por ciudad (`/<ciudad>/estudios/`, `/vida/`, `/pensiones/` y `/coches/`, con imagen `<ciudad>-<clave>.png`,
-que escribe `herramientas/compartir.mjs` desde `datos/contexto.js`; en las tres ciudades sin dato de
-esperanza de vida y en Alcobendas y Majadahonda para los coches, la imagen enseña solo a Parla, con su
+que escribe `herramientas/compartir.mjs` desde `datos/contexto.js`; en Alcobendas y Majadahonda para los coches, la imagen enseña solo a Parla, con su
 puesto y el motivo). Los monta `assets/cartel.js` con la misma maqueta, los mismos fondos y
 el mismo QR que el de la portada; cada página le pasa la frase de entrada, la cifra, lo que mide y
 las cajas, calculados al pulsar con la ciudad elegida. El cartel de inversión y gasto de la portada
@@ -583,7 +582,7 @@ dos botones además de las de arriba:
 | Página | Claves | Qué enseña |
 |---|---|---|
 | `vivienda.html` | `casas`, `comprar`, `alquilar`, `publica`, `desahucios` | viviendas nuevas por cada 100 vecinos nuevos; valor de la vivienda media; alquiler mediano al mes; viviendas de la Agencia de Vivienda Social por 1.000 habitantes; demandas de alquiler por 100.000 habitantes |
-| `economia.html` | `trabajo`, `paro`, `renta`, `produce`, `inversion`, `gasto`, `deuda`, `pmp` | puestos por cada 100 vecinos que trabajan; tasa de paro; renta bruta por persona; PIB por habitante; inversión y gasto del ayuntamiento por vecino; deuda viva por vecino; días de pago a proveedores |
+| `economia.html` | `trabajo`, `paro`, `renta`, `severa`, `pobreza`, `edad`, `vulnerables`, `produce`, `inversion`, `gasto`, `deuda`, `pmp` | puestos por cada 100 vecinos que trabajan; tasa de paro; renta bruta por persona; de cada 100 vecinos, bajo el 40 % y bajo el 60 % de la mediana de España; la pobreza por edad (tres grupos en una pieza); de cada 100 vecinos, los que viven en un barrio vulnerable; PIB por habitante; inversión y gasto del ayuntamiento por vecino; deuda viva por vecino; días de pago a proveedores |
 | `sanidad.html` | `pediatras` | tarjetas de 0 a 13 años por plaza de pediatra |
 | `inclusion.html` | `personas` | personas con discapacidad reconocida por 1.000 vecinos |
 | `index.html` (dinero) | `inversion`, `gasto` | los mismos del dinero de economía, con las mismas claves y la misma vista previa |
@@ -605,7 +604,7 @@ Cómo se monta una pieza nueva:
    la fecha, descripción) y la línea de la lista de secciones con su destino (`?ir=` lleva al elemento con
    ese id de la página). Se calcula desde `datos/*.js`, con las mismas cuentas que el navegador. Si a
    una ciudad le falta el dato (`v` devuelve `null`) y la entrada tiene `sola`, la imagen enseña solo a
-   Parla con el motivo, como en la esperanza de vida: pasa en `casas` con Fuenlabrada, que perdió
+   Parla con el motivo, como en la edad de los coches: pasa en `casas` con Fuenlabrada, que perdió
    vecinos, y en `hospital` con Alcobendas, cuyo hospital (el Infanta Sofía) no tiene camas en el catálogo. Con `omitir`, no hay vista previa: lo usan `inversion` y `gasto` cuando Parla se quedaría
    prácticamente igual (menos de un 1 %), el mismo caso en que la web no ofrece cartel.
 4. La prueba exige los dos botones sola: deriva las piezas de la página (ver «Las comprobaciones»). Solo hay
@@ -793,9 +792,11 @@ después:
 
 | Sección | Qué enseña | Fuente |
 |---|---|---|
-| Dónde se trabaja | Puestos de trabajo (afiliaciones por centro de trabajo, 31-12) por cada 100 vecinos afiliados (1-1 siguiente), 2013-2025; % de ocupados que trabaja en su municipio (2023); en qué trabajan los vecinos: de cada 100 con trabajo, los de cada tipo de ocupación (los nueve grandes grupos del INE juntados en cinco, 2023) | Comunidad de Madrid (Seguridad Social), por ubicación y por residencia; INE, Censo anual (tabla 69986) |
+| Dónde se trabaja | Puestos de trabajo (afiliaciones por centro de trabajo, 31-12) por cada 100 vecinos afiliados (1-1 siguiente), 2013-2025; % de ocupados que trabaja en su municipio (2023); % de vecinos afiliados con jornada que trabajan a tiempo parcial (1-1-2026, cuenta nuestra, con la Comunidad); en qué trabajan los vecinos: de cada 100 con trabajo, los de cada tipo de ocupación (los nueve grandes grupos del INE juntados en cinco, 2023) | Comunidad de Madrid (Seguridad Social), por ubicación y por residencia; INE, Censo anual (tabla 69986) |
 | Quien no encuentra trabajo | Tasa de paro (la de siempre); parados registrados por 100 hab. de 16-64, 2015-2025, con mujeres y menores de 25 en la nota; % de contratos indefinidos 2025 | INE Indicadores Urbanos; SEPE (paro y contratos); INE, Censo anual y padrón por edad |
-| Lo que entra en casa | Renta bruta por persona 2024 (la serie `renta` de `datos.js`, que antes era el indicador de la Comunidad de 2023: coincide al euro con el ADRH; la Comunidad no ha publicado 2024, así que su media va solo en la nota, con su año); renta neta por persona 2015-2024; por hogar; renta bruta por declaración, con el rendimiento del trabajo en la nota; pobreza (la de siempre); Gini y P80/P20; de cada 100 € de renta, de dónde salen | INE, ADRH 2024 (tablas 31097, 31098, 37727); Agencia Tributaria, IRPF por municipios 2024 |
+| Lo que entra en casa | Renta bruta por persona 2024 (la serie `renta` de `datos.js`), con la fila de la Comunidad de Madrid del propio atlas (tabla nacional 53689); renta neta por persona 2015-2024; por hogar; renta bruta por declaración, con el rendimiento del trabajo en la nota (y el de la Comunidad, de la Agencia Tributaria); Gini y P80/P20, con la Comunidad; de cada 100 € de renta, de dónde salen | INE, ADRH 2024 (tablas 31097, 31098, 37727, 53688, 53689); Agencia Tributaria, IRPF por municipios 2024 y por comunidades |
+| Quien vive en riesgo de pobreza | Entradilla con la mediana de España y la de cada ciudad (la base del umbral); pobreza severa (bajo el 40 %) y riesgo de pobreza (bajo el 60 %), en ese orden y con el mismo peso (misma ficha, cartel cada una), con la Comunidad y España, y bajo 7.500 € en la nota de la severa; por edad, una sola pieza con los tres grupos (como la espera de sanidad), con cartel; hogares con Ingreso Mínimo Vital por cada 100 vecinos en pobreza severa (cuenta nuestra) | INE, ADRH 2024 (tablas 31099, 31102, 31103 y las nacionales 53690, 53694, 53695); elDiario.es con datos de la Seguridad Social |
+| Los barrios vulnerables | De cada 100 vecinos, los que viven en un barrio vulnerable (Censo 2021), con el total de los 23 municipios analizados de la Comunidad y, en la nota, los catálogos de 1991, 2001 y 2011 | Ministerio de Vivienda y UPM, Catálogo de Barrios Vulnerables 2021 |
 | Lo que se produce | PIB por habitante (el de siempre); empresas por 1.000 hab.; peso de la construcción en el PIB y en el empleo; de cada 100 empresas, de qué sector | INE, DIRCE 2025 (tabla 4721); Comunidad de Madrid, PIB por rama y afiliados por rama |
 | Las cuentas del ayuntamiento | Las cinco series municipales de siempre, y además: intereses + amortización (cap. 3 + 9 de gasto) y su peso en el gasto, con los intereses y la demora en la nota; ingresos propios (cap. 1-3); transferencias del Estado (art. 42); periodo medio de pago; remanente de tesorería ajustado a 31-12-2024 | CONPREL 2021-2024, con el mismo método que gasto e inversión; Hacienda, PMP mensual |
 
@@ -804,6 +805,7 @@ después:
 ```
 python3 herramientas/economia/cuentas_extraer.py   # CONPREL y PMP → fuentes/cuentas.json (la primera vez, ~20 min)
 python3 herramientas/economia/ocupacion.py         # INE, tabla 69986 → fuentes/ocupacion.json
+python3 -I herramientas/economia/pobreza.py        # ADRH, barrios vulnerables, jornada, IMV → fuentes/pobreza.json
 python3 herramientas/economia.py                   # lee herramientas/economia/fuentes/*.json, escribe datos/economia.js
 ```
 
@@ -897,7 +899,9 @@ dice que se quedaría prácticamente igual —es el caso del gasto de Leganés�
 PIB y paro no se dicen así: describen a los vecinos, no lo que decide el ayuntamiento.
 
 Las series comparan como el resto de la web, Parla contra la ciudad elegida, con una fila más
-arriba cuando hay una media de referencia comparable. La **tasa de paro** (INE Indicadores
+cuando hay una media de referencia comparable. Desde diciembre de 2026 las filas van **de mayor a
+menor** (`ficha()` de `economia.js` y `filasDinero()` de `app.js`), con las medias de referencia
+dentro del orden. La **tasa de paro** (INE Indicadores
 Urbanos, 2024) no lleva esa fila: la fuente da la tasa por ciudad y no publica una media de la
 Comunidad comparable, y la de la EPA es otra encuesta. No es el paro registrado: mide a quien
 busca trabajo y no lo encuentra sobre la población activa.
@@ -949,32 +953,70 @@ falta, entre otros datos, intereses y amortizaciones de las liquidaciones.
 
 ### Pobreza: el Atlas de Distribución de Renta de los Hogares del INE
 
-En `economia.html`, en «Lo que entra en casa». Porcentaje de población con ingresos
-por unidad de consumo por debajo del 60 % de la mediana, 2024. Desde la edición de 2023 la
-mediana es la de **toda España** (antes, solo territorio fiscal común), así que el umbral es el
-mismo para las once y se pueden comparar sin más. No hay fila de media: el atlas publica
-municipios, distritos y secciones, no la Comunidad.
+En `economia.html`, sección propia, «Quien vive en riesgo de pobreza» (`#pobreza`), tras «Lo que
+entra en casa». Porcentaje de población con ingresos por unidad de consumo por debajo del 60 % y
+del 40 % de la mediana, 2024. Desde la edición de 2023 la mediana es la de **toda España** (antes,
+solo territorio fiscal común), así que el umbral es el mismo para las once, la Comunidad y España:
+19.950 € de mediana, 11.970 € el 60 % y 7.980 € el 40 % (las dos últimas, cuenta nuestra, que la
+página enseña). **Sí hay media de la Comunidad**: no está en las tablas de la provincia (31097-31105),
+sino en las nacionales (53687-53776), que dan comunidades y España.
 
-| | bajo el 60 % | bajo el 40 % | menores de 18, bajo el 60 % |
-|---|---:|---:|---:|
-| Parla | 25,8 | 11,4 | 34,3 |
-| Leganés | 17,6 | 7,3 | 24,1 |
-| Móstoles | 17,2 | 7,2 | 24,4 |
-| Fuenlabrada | 16,3 | 6,5 | 24,8 |
-| Torrejón de Ardoz | 16,0 | 6,6 | 21,6 |
-| Alcorcón | 15,0 | 6,1 | 20,0 |
-| Getafe | 14,9 | 6,2 | 19,8 |
-| Alcobendas | 14,5 | 6,6 | 18,7 |
-| Pinto | 13,9 | 5,6 | 17,6 |
-| Majadahonda | 10,9 | 5,0 | 13,2 |
-| Pozuelo de Alarcón | 7,8 | 4,2 | 9,6 |
+Lo escribe `python3 -I herramientas/economia/pobreza.py` en `herramientas/economia/fuentes/pobreza.json`
+(lo pasa a `datos/economia.js` `herramientas/economia.py`). Descarga a `herramientas/.cache/pobreza/`; las
+tablas 31103 y 31104 son de cientos de megas y se leen en flujo, guardando solo las filas de las once.
+El resumen del catálogo de barrios se baja a mano (no tiene enlace directo estable) y se lee con `pdftotext`.
 
-Los de 2023, que estaban antes en la web, coinciden con los que da hoy el INE: la edición de 2024
-(publicada el 19-10-2026) no los revisó.
+| | bajo el 60 % | bajo el 40 % | menores, 60 % | 18-64, 60 % | 65 o más, 60 % | < 7.500 € |
+|---|---:|---:|---:|---:|---:|---:|
+| Parla | 25,8 | 11,4 | 34,3 | 24,6 | 18,4 | 10,1 |
+| Getafe | 14,9 | 6,2 | 19,8 | 14,2 | 12,7 | 5,5 |
+| Comunidad de Madrid | 16,2 | 7,5 | 21,8 | 16,1 | 11,5 | 6,6 |
+| España | 20,2 | 8,9 | 28,3 | 20,0 | 14,5 | 7,9 |
 
-Las barras son el 60 %; el 40 % y los menores van en la nota (`extra` en `datos.js`). Las
-tablas son de la provincia de Madrid: el INE las numera por provincia y el nombre no lo dice
-(la 31111, por ejemplo, es Málaga). La serie llega a 2015 si algún día se quiere la evolución.
+Parla tiene la cifra más alta de las once en todas las columnas. Las frases de la página lo calculan
+de los datos.
+
+- **Las dos medidas, con el mismo peso**: la pobreza severa (40 %, `#pobreza-severa`, cartel `severa`)
+  y el riesgo de pobreza (60 %, `#dinero-pobreza`, cartel `pobreza`), en ese orden, van en la misma
+  ficha, lado a lado, cada una con la Comunidad y España y con su cartel y su vista previa. El umbral
+  fijo de 7.500 € va en la nota de la severa: dice casi lo mismo. La renta mediana por unidad de
+  consumo va en la entradilla, como base del umbral («la de Parla, 17.850 €, es la única de las once
+  por debajo de la de España», calculado), y no como ficha: repetía lo que ya dicen las otras rentas.
+- **Por edad**: una sola pieza (`#pobreza-edad-cifras`, cartel `edad` con una fila por grupo) con la
+  rejilla de la espera de sanidad: Parla y la ciudad elegida en dos columnas, el 60 % grande, el 40 %
+  debajo y la Comunidad en una línea bajo cada grupo. La serie
+  `pobreza` de `datos.js` (la de «Todos los datos») tiene las mismas cifras; la ficha se pinta desde
+  `datos/economia.js`.
+- **Por nacionalidad: no está en la web**, por decisión del autor (va solo en la presentación).
+  `pobreza.py` sigue leyendo las tablas 31104, 31105, 53696 y 53776 y lo deja en `pobreza.json`, pero
+  `economia.py` no lo pasa a `datos/economia.js`.
+- **Ingreso Mínimo Vital**, frente a la pobreza severa: hogares que lo cobran por cada 100 vecinos bajo el
+  40 % = (hogares con IMV por 10.000 habitantes) / (pobreza severa, %). Cuenta nuestra y así lo dice la
+  ficha, con la cuenta de Parla y de la otra ciudad en la nota. Mezcla hogares (junio de 2025, dato de
+  prensa: elDiario.es con datos de la Seguridad Social por transparencia; la Administración lo publica
+  solo por provincia) y personas (atlas de 2024): sirve para comparar ciudades y no es un porcentaje
+  de cobertura. Las cifras: Fuenlabrada 16,8, Parla 15,6, Torrejón 14,4, Getafe 13,6, Móstoles 13,3,
+  Leganés 13,2, Pinto 13,0, Alcorcón 11,8, Alcobendas 8,9, Majadahonda 4,6, Pozuelo 3,7; Comunidad
+  11,3 (sus 173 municipios en la tabla). Sin línea de «cuanto más, mejor» ni cartel. Ojo: los hogares
+  de Parla son de los más grandes (3,0 personas de media en el atlas, 2,6 en Getafe), así que por
+  cada hogar hay más vecinos y la cifra de Parla sale algo más baja de lo que saldría por personas.
+  La nota añade el contexto de España de la AIReF (5.ª Opinión sobre el IMV, resumen ejecutivo, julio de
+  2026, páginas 4 y 7; territorio fiscal común): 455.401 hogares lo recibían en diciembre de 2025 de
+  1.031.442 que podían, el 44,2 %, y el 52 % de los hogares con derecho no lo pide. Va a mano en
+  `AIREF` de `pobreza.py` (comprobado en el PDF), porque el servidor de la AIReF no deja bajarlo con un script.
+- **Cautelas que dice la página**: ingresos que constan en Hacienda y la Seguridad Social; sin el
+  alquiler imputado; no es la tasa de la Encuesta de Condiciones de Vida (12,7 % para la Comunidad
+  con la renta de 2024, otro método); los años anteriores a 2023 usaban otra mediana.
+
+**Los barrios vulnerables** (`#vulnerables`, cartel `vulnerables`): Catálogo de Barrios Vulnerables
+2021 (Ministerio de Vivienda y Agenda Urbana y UPM, [conjunto de datos de la Comunidad de
+Madrid](https://doi.org/10.21950/UNXBWZ)), tabla «Recuento de Barrios Vulnerables de los Catálogos de
+1991, 2001, 2011 y 2021» del resumen autonómico. Parla 48,6 %, Leganés 31,8, Alcorcón 30,6, Fuenlabrada
+30,5, Torrejón 14,3, Getafe 11,6, Alcobendas 7,4, Majadahonda 5,8, Móstoles 4,6, Pozuelo 3,9 y Pinto 0
+(se analiza por primera vez en 2021); 24,2 en los 23 municipios analizados de la Comunidad, Madrid
+capital incluida. La evolución (Parla: 0 en 1991, 14,2 en 2001, 25,8 en 2011) va en la nota y no en un
+gráfico: en 2021 el catálogo añadió los ingresos del atlas del INE como indicador y cada año analiza
+municipios distintos, así que la serie no se compara sin más.
 
 ### Servicios sociales y lo que pone la Comunidad
 
@@ -1050,12 +1092,15 @@ DGT; el enlace de cada pie va a la página de su conjunto.
   2024: población de 25 a 64 años con la ESO como máximo (en la fuente, nivel de educación ISCED
   0, 1 o 2), porcentaje, total de ambos sexos. Las once ciudades tienen dato (los códigos
   de serie, como `UA119509` para Parla, van en `datos/contexto.js`). Cuanto menos, mejor.
-- **Esperanza de vida** (`#vida` de `sanidad.html`). Instituto de Estadística de la Comunidad de
-  Madrid, 2024: ambos sexos, hombres y mujeres. La fuente solo la publica para municipios de más
-  de 100.000 habitantes: **Pinto, Pozuelo de Alarcón y Majadahonda no tienen dato**, y si el lector
-  elige una, la pieza lo dice y enseña Parla sola. Es un dato de un solo año y oscila (Parla,
-  desde 2010, de 81,56 en 2011 a 84,31 en 2023: los extremos salen de la serie al ejecutar el
-  script). La fuente no publica el método. Cuanto más, mejor.
+- **Esperanza de vida** (`#vida` de `sanidad.html`). INE, Indicadores Demográficos Básicos,
+  [tabla 30687](https://www.ine.es/jaxiT3/Tabla.htm?t=30687), 2024: ambos sexos, hombres y mujeres.
+  Las once tienen dato. Hasta diciembre de 2026 se usaba la del Instituto de Estadística de la
+  Comunidad de Madrid, que solo la publica para municipios de más de 100.000 habitantes (Pinto,
+  Pozuelo y Majadahonda se quedaban sin dato) y no publica el método; las dos fuentes no dan la misma
+  cifra (Parla, 83,70 en la de la Comunidad y 83,64 en el INE; Alcorcón, 86,54 y 85,68). Parla es
+  la más baja de las once con las dos. Es un dato de un solo año y oscila (Parla, desde 2014, de 82,05
+  a 83,64: los extremos salen de la serie al ejecutar el script). El caso «Parla sola» sigue en el
+  código por si una ciudad se queda sin dato. Cuanto más, mejor.
 - **Pensión contributiva media** (`#pensiones` de `economia.html`). Instituto de Estadística de la
   Comunidad de Madrid a partir del Registro de Prestaciones Sociales Públicas (INSS), a 1 de
   enero de 2025: importe medio mensual por pensionista, total, mujeres y hombres, en euros
@@ -1075,8 +1120,8 @@ DGT; el enlace de cada pie va a la página de su conjunto.
   Parla tiene la cifra más alta de las nueve comparables, por una décima sobre Móstoles
   (12,33 y 12,22), y el texto no dice más que eso.
 
-En «Todos los datos» están los cuatro (`CONTEXTO` en `assets/consulta.js`), con «sin dato» donde
-la fuente no lo publica y en Alcobendas y Majadahonda para la edad de los coches. Las líneas de
+En «Todos los datos» están los cuatro (`CONTEXTO` en `assets/consulta.js`), con «sin dato» en
+Alcobendas y Majadahonda para la edad de los coches. Las líneas de
 «cuanto más, mejor» están en `assets/sentido.js`.
 
 ### El médico de cabecera y la escuela infantil

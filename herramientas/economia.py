@@ -19,6 +19,10 @@ cautelas y lo que no se pudo conseguir):
                      municipal por rama
     cuentas.json     Ministerio de Hacienda, CONPREL: liquidaciones de 2021 a
                      2024; periodo medio de pago a proveedores
+    pobreza.json     INE, Atlas de renta: la pobreza (por edad, por
+                     nacionalidad, umbral fijo) de las once, la Comunidad y
+                     España; barrios vulnerables; vecinos a tiempo parcial;
+                     IMV (lo escribe economia/pobreza.py)
 
 y se queda con lo que pinta la web. Las cuentas que hace aquí son las que
 cita la página, y nada más.
@@ -160,8 +164,27 @@ def cuentas(c):
     }
 
 
+def pobreza(po, i, r):
+    c = po['ciudades'][i]
+    b = po['barrios'][i]
+    pa = po['parcial'][i]
+    return {
+        'bajo60': c['bajo60'], 'bajo40': c['bajo40'], 'menos7500': c['menos7500'],
+        'mediana': r['adrh']['mediana_renta_unidad_consumo'][str(RENTA_HASTA)],
+        'edad': c['edad'],
+        'barrios': {'pct': b['pct'], 'n': b['n'], 'pob': b['pob'], 'analizada': b['analizada']},
+        'parcial': {'pct': pa['pct'], 'n': pa['parcial'], 'conJornada': pa['conJornada']},
+        'imv': po['imv'][i],
+        'irpfIntegros': r['irpf_2024']['rto_trabajo_ingresos_integros_media'],
+    }
+
+
+def sin_nacionalidad(r):
+    return {k: v for k, v in r.items() if k not in ('nacionalidad', 'pctExtranjera')}
+
+
 def main():
-    tr, re, em, cu, oc = (leer(n) for n in ('trabajo', 'renta', 'empresas', 'cuentas', 'ocupacion'))
+    tr, re, em, cu, oc, po = (leer(n) for n in ('trabajo', 'renta', 'empresas', 'cuentas', 'ocupacion', 'pobreza'))
 
     ciudades = {}
     for i in IDS:
@@ -173,6 +196,8 @@ def main():
         }
         if cu and i in cu:
             c['cuentas'] = cuentas(cu[i])
+        if po:
+            c['pobreza'] = pobreza(po, i, re[i])
         ciudades[i] = c
 
     # Las fuentes que cita la página, con el enlace de cada .json.
@@ -206,6 +231,10 @@ def main():
         fuentes['pmp'] = ['Ministerio de Hacienda · Periodo medio de pago a proveedores de las entidades locales, '
                           'septiembre de 2025 a agosto de 2026', cu['_meta']['fuentes']['pmp_consulta']]
 
+    if po:
+        for k, (txt, url) in po['_meta']['fuentes'].items():
+            if k != 'nacionalidad':
+                fuentes['pob' + k[0].upper() + k[1:]] = [txt, url]
     salida = {
         'fuentes': fuentes,
         'anios': {
@@ -219,6 +248,18 @@ def main():
         salida['media'] = {k: {c: cu['media'][k]['media_2021_2024'][c]
                                for c in ('g3_intereses', 'deuda_3_mas_9', 'i123_propios', 'i4_art42_estado')}
                            for k in ('con_capital', 'sin_capital')}
+
+    if po:
+        salida['pobreza'] = {
+            'anio': po['_meta']['anio'],
+            # La pobreza por nacionalidad se queda en pobreza.json: la web no la enseña.
+            'comunidad': sin_nacionalidad(po['comunidad']), 'espana': sin_nacionalidad(po['espana']),
+            'barrios': po['barrios']['total'],
+            'parcial': {'anios': po['parcial']['anios'], 'comunidad': po['parcial']['comunidad']},
+            'imv': po['imv']['comunidad'],
+            'irpf': po['irpfComunidad'],
+            'airef': po['airef'],
+        }
 
     js = ('/* GENERADO por herramientas/economia.py. No se edita a mano.\n'
           '   El trabajo, la renta, las empresas y las cuentas del ayuntamiento de\n'
