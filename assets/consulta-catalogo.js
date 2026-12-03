@@ -66,6 +66,8 @@
 
   /* El dinero de siempre: las series de la portada y de economía. */
   D.contexto.dinero.forEach(function (s) {
+    /* El riesgo de pobreza va más abajo, junto a la pobreza severa (economía, datos/economia.js). */
+    if (s.id === 'pobreza' && E) return;
     const vecinos = ['paro', 'renta', 'pobreza', 'pib'].indexOf(s.id) >= 0;
     dato({ id: 'dinero-' + s.id, grupo: vecinos ? 'Vecinos y economía' : 'Cuentas del ayuntamiento',
       titulo: s.titulo, unidad: s.pie, sim: s.unidad === '%' ? '%' : '€',
@@ -100,15 +102,16 @@
       ['salario', G, 'Lo que sale del salario', 'de cada 100 € de renta bruta, 2024', '%', 1, function (id) { return r(id).fuentes[0]; }, 'adrhFuentes', 'economia.html#renta'],
       ['pensiones', G, 'Lo que sale de las pensiones', 'de cada 100 € de renta bruta, 2024', '%', 1, function (id) { return r(id).fuentes[1]; }, 'adrhFuentes', 'economia.html#renta'],
       ['gini', G, 'Índice de Gini', 'de la renta por unidad de consumo, 2024 (0, todos igual; 100, uno lo tiene todo)', '', 1, function (id) { return r(id).gini; }, 'adrhGini', 'economia.html#renta'],
-      ['renta-mediana', G, 'Renta mediana por unidad de consumo', '2024', '€', 0, function (id) { return po(id).mediana; }, 'adrh', 'economia.html#pobreza'],
-      ['pobreza-severa', G, 'Quien vive en pobreza severa', 'de cada 100 vecinos, bajo el 40 % de la mediana de España, 2024', '%', 1, function (id) { return po(id).bajo40; }, 'pobUmbralesMun', 'economia.html#pobreza'],
-      ['pobreza-7500', G, 'Quien vive con menos de 7.500 €', 'de cada 100 vecinos, al año por unidad de consumo, 2024', '%', 1, function (id) { return po(id).menos7500; }, 'pobFijo', 'economia.html#pobreza'],
-      ['pobreza-menores', G, 'Menores en riesgo de pobreza', 'de cada 100 menores de 18 años, bajo el 60 % de la mediana, 2024', '%', 1, function (id) { return po(id).edad.menores[0]; }, 'pobEdad', 'economia.html#pobreza'],
-      ['pobreza-adultos', G, 'De 18 a 64 años en riesgo de pobreza', 'de cada 100 vecinos de 18 a 64 años, bajo el 60 % de la mediana, 2024', '%', 1, function (id) { return po(id).edad.adultos[0]; }, 'pobEdad', 'economia.html#pobreza'],
-      ['pobreza-mayores', G, 'Mayores de 65 en riesgo de pobreza', 'de cada 100 vecinos de 65 años o más, bajo el 60 % de la mediana, 2024', '%', 1, function (id) { return po(id).edad.mayores[0]; }, 'pobEdad', 'economia.html#pobreza'],
-      ['pobreza-imv', G, 'Hogares con Ingreso Mínimo Vital por cada 100 vecinos en pobreza severa', 'hogares con el ingreso en junio de 2025 (dato de prensa) entre vecinos bajo el 40 % de la mediana en 2024; cuenta nuestra', '', 1, function (id) { return po(id).imv.por10000 / po(id).bajo40; }, 'pobImv', 'economia.html#pobreza'],
-      ['vulnerables', G, 'Vecinos en barrios vulnerables', 'de cada 100 vecinos, Censo de 2021', '%', 1, function (id) { return ultimo(po(id).barrios.pct); }, 'pobBarrios', 'economia.html#vulnerables'],
-      ['parcial', G, 'Quien trabaja a tiempo parcial', 'de cada 100 vecinos afiliados con tipo de jornada, 1 de enero de 2026', '%', 1, function (id) { return ultimo(po(id).parcial.pct); }, 'pobJornada', 'economia.html#trabajo'],
+      ['renta-mediana', G, 'Renta mediana por unidad de consumo', 'euros al año por unidad de consumo, 2024', '€', 0, function (id) { return po(id).mediana; }, 'adrh', 'economia.html#pobreza'],
+      ['dinero-pobreza', G, 'Quien vive en riesgo de pobreza', '% de los vecinos, bajo el 60 % de la mediana de España, 2024', '%', 1, function (id) { return po(id).bajo60; }, 'pobUmbralesMun', 'economia.html#dinero-pobreza'],
+      ['pobreza-severa', G, 'Quien vive en pobreza severa', '% de los vecinos, bajo el 40 % de la mediana de España, 2024', '%', 1, function (id) { return po(id).bajo40; }, 'pobUmbralesMun', 'economia.html#pobreza-severa'],
+      ['pobreza-7500', G, 'Quien vive con menos de 7.500 €', '% de los vecinos, con menos de 7.500 € al año por unidad de consumo, 2024', '%', 1, function (id) { return po(id).menos7500; }, 'pobFijo', 'economia.html#pobreza'],
+      ['pobreza-menores', G, 'Menores en riesgo de pobreza', '% de los menores de 18 años, bajo el 60 % de la mediana de España, 2024', '%', 1, function (id) { return po(id).edad.menores[0]; }, 'pobEdad', 'economia.html#pobreza-edad'],
+      ['pobreza-adultos', G, 'De 18 a 64 años en riesgo de pobreza', '% de los vecinos de 18 a 64 años, bajo el 60 % de la mediana de España, 2024', '%', 1, function (id) { return po(id).edad.adultos[0]; }, 'pobEdad', 'economia.html#pobreza-edad'],
+      ['pobreza-mayores', G, 'De 65 años o más en riesgo de pobreza', '% de los vecinos de 65 años o más, bajo el 60 % de la mediana de España, 2024', '%', 1, function (id) { return po(id).edad.mayores[0]; }, 'pobEdad', 'economia.html#pobreza-edad'],
+      ['pobreza-imv', G, 'Hogares con Ingreso Mínimo Vital por cada 100 vecinos en pobreza severa', 'hogares con el ingreso (junio de 2025, dato de prensa) por cada 100 vecinos en pobreza severa (2024); cuenta nuestra', '', 1, function (id) { return po(id).imv.por10000 / po(id).bajo40; }, 'pobImv', 'economia.html#pobreza-imv'],
+      ['vulnerables', G, 'Vecinos en barrios vulnerables', '% de los vecinos, Censo de 2021', '%', 1, function (id) { return ultimo(po(id).barrios.pct); }, 'pobBarrios', 'economia.html#vulnerables'],
+      ['parcial', G, 'Quien trabaja a tiempo parcial', '% de los vecinos afiliados con contrato de trabajo, 1 de enero de 2026', '%', 1, function (id) { return ultimo(po(id).parcial.pct); }, 'pobJornada', 'economia.html#parcial'],
       ['empresas', G, 'Empresas activas', 'con sede en la ciudad, por cada 1.000 habitantes, 2025', '', 1, function (id) { return e(id).por1000; }, 'dirce', 'economia.html#produce'],
       ['pib-construccion', G, 'Peso de la construcción en el PIB', 'de cada 100 € del PIB municipal, 2023', '%', 1, function (id) { return e(id).pibRamas[1]; }, 'pibRamas', 'economia.html#produce'],
       ['pib-industria', G, 'Peso de la industria en el PIB', 'de cada 100 € del PIB municipal, 2023', '%', 1, function (id) { return e(id).pibRamas[0]; }, 'pibRamas', 'economia.html#produce'],
@@ -328,7 +331,7 @@
       unidad: 'de cada 100 de 25 a 64 años, ' + CX.estudios.anio, sim: '%', dec: 1, v: ci('estudios'),
       fuente: CX.estudios.fuente, pagina: 'educacion.html#estudios' });
     dato({ id: 'esperanza-vida', grupo: 'Sanidad', titulo: 'Esperanza de vida al nacer',
-      unidad: 'años, ' + CX.esperanza.anio, sim: 'años', dec: 2,
+      unidad: 'años, ' + CX.esperanza.anio, sim: 'años', dec: 1,
       v: function (id) { return CX.esperanza.total[id] != null ? CX.esperanza.total[id] : null; },
       fuente: CX.esperanza.fuente, pagina: 'sanidad.html#vida' });
     dato({ id: 'pension-media', grupo: 'Vecinos y economía', titulo: 'Pensión contributiva media por pensionista',

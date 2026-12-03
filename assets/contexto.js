@@ -172,44 +172,29 @@
   function vida() {
     if (!$('vida-cifras')) return;
     const id = aqui(), V = C.esperanza, t = V.total;
-    const tiene = t[id] != null;
     const lineas = function (i) {
       return ['años de esperanza de vida al nacer, ' + V.anio,
         'Hombres ' + num(V.hombres[i], 1) + ' · Mujeres ' + num(V.mujeres[i], 1)];
     };
-    $('vida-txt').textContent = tiene
-      ? 'La esperanza de vida al nacer en ' + V.anio + ' es de ' + num(t[REF], 1) + ' años en Parla y de ' +
-        num(t[id], 1) + ' en ' + NOMBRE[id] + '.'
-      : 'La esperanza de vida al nacer en ' + V.anio + ' es de ' + num(t[REF], 1) + ' años en Parla. ' +
-        NOMBRE[id] + ' no tiene dato.';
-    cifras($('vida-cifras'), columnas(id, t, { v: function (i) { return num(t[i], 1); }, lineas: lineas }, {
-      queSin: function () { return 'La fuente no lo publica para esta ciudad'; }
-    }));
+    $('vida-txt').textContent = 'La esperanza de vida al nacer en ' + V.anio + ' es de ' + num(t[REF], 1) + ' años en Parla y de ' +
+      num(t[id], 1) + ' en ' + NOMBRE[id] + '.';
+    cifras($('vida-cifras'), columnas(id, t, { v: function (i) { return num(t[i], 1); }, lineas: lineas }));
     const p = posicion(t);
-    const pos = $('vida-pos');
-    pos.textContent = 'Parla es ' + p.texto + ' de las ' + p.letra + ' con dato en esperanza de vida al nacer.';
+    const frase = 'Parla es ' + p.texto + ' de las ' + p.letra + ' en esperanza de vida al nacer.';
+    $('vida-pos').textContent = frase;
     const s = V.parla;
     $('vida-notas').textContent = 'Es el dato de un solo año y cambia de un año a otro: en Parla, desde ' + s.desde + ', ha estado entre ' +
-      num(s.min[1], 2) + ' años (' + s.min[0] + ') y ' + num(s.max[1], 2) + ' (' + s.max[0] + '). ' +
+      num(s.min[1], 1) + ' años (' + s.min[0] + ') y ' + num(s.max[1], 1) + ' (' + s.max[0] + '). ' +
       'Lo calcula el INE en sus Indicadores Demográficos Básicos, con las defunciones y la población de cada municipio.';
     pie($('vida-pie'), 'Cifras de ' + V.anio + '.', [V.fuente]);
     cartel('vida-botones', 'vida', 'La esperanza de vida', function () {
       const fuente = { q: 'Fuente', v: fuenteLinea('Cifras de ' + V.anio + '.', [V.fuente]) };
       const hm = function (i) { return 'Hombres ' + num(V.hombres[i], 1) + ' · Mujeres ' + num(V.mujeres[i], 1); };
-      if (!tiene) {
-        /* Sin dato de la otra ciudad: Parla sola, con su puesto entre las que lo tienen. */
-        return {
-          pre: pre('La esperanza de vida'),
-          antes: 'Esperanza de vida al nacer en Parla', cifra: num(t[REF], 1), que: 'años',
-          sub: 'Parla es ' + p.texto + ' de las ' + p.letra + ' con dato. La fuente no publica el de ' + NOMBRE[id] + '.',
-          cajas: [{ q: 'Parla', v: hm(REF), ref: true }, fuente]
-        };
-      }
       return {
         pre: pre('La esperanza de vida'),
         antes: 'Esperanza de vida al nacer',
         dos: frente(id, function (i) { return num(t[i], 1); }, t[REF] < t[id]), que: 'años',
-        sub: 'Parla es ' + p.texto + ' de las ' + p.letra + ' con dato en esperanza de vida al nacer.',
+        sub: frase,
         cajas: [{ q: 'Parla', v: hm(REF), ref: true }, { q: NOMBRE[id], v: hm(id) }, fuente]
       };
     }, function (n) { return 'La esperanza de vida en Parla y en ' + n; });

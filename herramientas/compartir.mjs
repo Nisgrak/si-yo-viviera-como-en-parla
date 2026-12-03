@@ -351,10 +351,10 @@ function serieEco(clave, idSerie, desc) {
 /* La pobreza, con la misma cifra que la ficha y el cartel de economia.html. */
 function pobrezaEco(k, titulo, desc) {
   return {
-    titulo, seccion: 'Economía', unidad: ' %',
+    titulo, seccion: 'Economía', unidad: '\u00a0%',
     v: (id) => numG(E.ciudades[id].pobreza[k], 1),
     pos: () => puestoEco((id) => E.ciudades[id].pobreza[k]),
-    pie: `INE, Atlas de Distribución de Renta de los Hogares, ${E.pobreza.anio}. Comunidad de Madrid, ${numG(E.pobreza.comunidad[k], 1)}; España, ${numG(E.pobreza.espana[k], 1)}.`,
+    pie: `INE, Atlas de Distribución de Renta de los Hogares, ${E.pobreza.anio}. Comunidad de Madrid, ${numG(E.pobreza.comunidad[k], 1)}\u00a0%; España, ${numG(E.pobreza.espana[k], 1)}\u00a0%.`,
     desc
   };
 }
@@ -476,7 +476,7 @@ function imagenEdad(m) {
         <span style="font-size:28px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#161616">${esc(D.NOMBRE_WEB)}</span>
         <span style="font-size:28px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#717171">· Economía</span>
       </div>
-      <span style="font-size:38px;font-weight:700;font-stretch:80%;line-height:1.08;color:#161616">De cada 100 vecinos de cada edad, los que viven en riesgo de pobreza (bajo el 60 % de la mediana), ${E.pobreza.anio}</span>
+      <span style="font-size:38px;font-weight:700;font-stretch:80%;line-height:1.08;color:#161616">Vecinos en riesgo de pobreza (bajo el 60\u00a0% de la mediana) en cada grupo de edad, ${E.pobreza.anio}</span>
     </div>
     <div style="display:flex;flex-direction:column;gap:6px">
       <div style="display:flex"><div style="display:flex;width:420px"></div>${col('Parla', '#1a67c2')}${col(m.nombre, '#161616')}</div>
@@ -488,7 +488,7 @@ function imagenEdad(m) {
       </div>`;
   }).join('')}
     </div>
-    <div style="font-size:22px;line-height:1.2;color:#525252">INE, Atlas de Distribución de Renta de los Hogares, ${E.pobreza.anio}. Comunidad de Madrid: ${EDADES_POB.map(([k, q]) => q.toLowerCase() + ', ' + numG(E.pobreza.comunidad.edad[k][0], 1)).join('; ')}.</div>
+    <div style="font-size:22px;line-height:1.2;color:#525252">INE, Atlas de Distribución de Renta de los Hogares, ${E.pobreza.anio}. Comunidad de Madrid: ${EDADES_POB.map(([k, q]) => q.toLowerCase() + ', ' + numG(E.pobreza.comunidad.edad[k][0], 1) + '\u00a0%').join('; ')}.</div>
   </div>`;
 }
 
@@ -648,16 +648,7 @@ const CIFRAS = {
     seccion: 'Sanidad', unidad: ' años',
     v: (id) => CX.esperanza.total[id] != null ? num(CX.esperanza.total[id], 1) : null,
     pie: 'Cifras de ' + CX.esperanza.anio + '. ' + CX.esperanza.fuente[0] + '.',
-    desc: (n, a, b) => `La esperanza de vida al nacer en ${CX.esperanza.anio} es de ${a} años en Parla y de ${b} en ${n}. Con datos oficiales.`,
-    /* Sin dato de la otra ciudad (Pinto, Pozuelo de Alarcón, Majadahonda). */
-    sola: (n) => {
-      const p = puesto(CX.esperanza.total);
-      return `Parla es ${p.texto} de las ${p.letra} con dato. La fuente no publica el de ${n}.`;
-    },
-    descSola: (n, a) => {
-      const p = puesto(CX.esperanza.total);
-      return `La esperanza de vida al nacer en ${CX.esperanza.anio} es de ${a} años en Parla, ${p.texto} de las ${p.letra} con dato. La fuente no publica el de ${n}.`;
-    }
+    desc: (n, a, b) => `La esperanza de vida al nacer en ${CX.esperanza.anio} es de ${a} años en Parla y de ${b} en ${n}. Con datos oficiales.`
   },
   pensiones: {
     titulo: 'Pensión contributiva media por pensionista, euros al mes, a ' + CX.pension.fecha,
@@ -742,27 +733,28 @@ const CIFRAS = {
   paro: serieEco('paro', 'paro', (s, n, a, b) => `${s.pie}: el ${a} % en Parla y el ${b} % en ${n}. Con datos oficiales.`),
   renta: serieEco('renta', 'renta', (s, n, a, b) => `${s.pie}: ${a} euros en Parla y ${b} en ${n}. Con datos oficiales.`),
   /* La pobreza: el 60 % y el 40 % con el mismo peso (assets/economia.js, pobreza()). */
-  pobreza: pobrezaEco('bajo60', 'De cada 100 vecinos, los que viven bajo el 60 % de la mediana de España (riesgo de pobreza)',
-    (n, a, b) => `De cada 100 vecinos, ${a} viven en riesgo de pobreza en Parla y ${b} en ${n} (bajo el 60 % de la mediana de España, ${E.pobreza.anio}). En la Comunidad de Madrid, ${numG(E.pobreza.comunidad.bajo60, 1)}. Con datos oficiales.`),
-  severa: pobrezaEco('bajo40', 'De cada 100 vecinos, los que viven bajo el 40 % de la mediana de España (pobreza severa)',
-    (n, a, b) => `De cada 100 vecinos, ${a} viven en pobreza severa en Parla y ${b} en ${n} (bajo el 40 % de la mediana de España, ${E.pobreza.anio}). En la Comunidad de Madrid, ${numG(E.pobreza.comunidad.bajo40, 1)}. Con datos oficiales.`),
+  pobreza: pobrezaEco('bajo60', 'Vecinos que viven bajo el 60\u00a0% de la mediana de España (riesgo de pobreza), ' + E.pobreza.anio,
+    (n, a, b) => `El ${a}\u00a0% de los vecinos de Parla vive en riesgo de pobreza, y el ${b}\u00a0% de los de ${n} (bajo el 60\u00a0% de la mediana de España, ${E.pobreza.anio}). En la Comunidad de Madrid, el ${numG(E.pobreza.comunidad.bajo60, 1)}\u00a0%. Con datos oficiales.`),
+  severa: pobrezaEco('bajo40', 'Vecinos que viven bajo el 40\u00a0% de la mediana de España (pobreza severa), ' + E.pobreza.anio,
+    (n, a, b) => `El ${a}\u00a0% de los vecinos de Parla vive en pobreza severa, y el ${b}\u00a0% de los de ${n} (bajo el 40\u00a0% de la mediana de España, ${E.pobreza.anio}). En la Comunidad de Madrid, el ${numG(E.pobreza.comunidad.bajo40, 1)}\u00a0%. Con datos oficiales.`),
   edad: {
-    titulo: 'De cada 100 vecinos de cada edad, los que viven en riesgo de pobreza',
-    seccion: 'Economía', unidad: ' %',
+    titulo: 'Vecinos en riesgo de pobreza en cada grupo de edad, ' + E.pobreza.anio,
+    seccion: 'Economía', unidad: '\u00a0%',
     v: (id) => numG(edadPob(id, 'menores'), 1),
     pintar: (m) => imagenEdad(m),
     pie: 'INE, Atlas de Distribución de Renta de los Hogares, ' + E.pobreza.anio + '.',
-    desc: (n, a, b, id) => 'De cada 100 vecinos en riesgo de pobreza (bajo el 60 % de la mediana de España), por edad, en Parla y en ' + n + ': ' +
-      EDADES_POB.map(([k, q]) => q.toLowerCase() + ', ' + numG(edadPob(D.REFERENCIA, k), 1) + ' y ' + numG(edadPob(id, k), 1)).join('; ') +
-      `. ${E.pobreza.anio}, con datos oficiales.`
+    desc: (n, a, b, id) => `Vecinos en riesgo de pobreza (bajo el 60\u00a0% de la mediana de España) en cada grupo de edad, ${E.pobreza.anio}. ` +
+      EDADES_POB.map(([k, q], i) => (i ? q.toLowerCase() : q) + ': el ' + numG(edadPob(D.REFERENCIA, k), 1) + '\u00a0% en Parla y el ' +
+        numG(edadPob(id, k), 1) + '\u00a0% en ' + n).join('; ') + '. Con datos oficiales.'
   },
   vulnerables: {
-    titulo: 'De cada 100 vecinos, los que viven en un barrio vulnerable, ' + ultimo(E.pobreza.barrios.anios),
-    seccion: 'Economía', unidad: ' %',
-    v: (id) => numG(ultimo(E.ciudades[id].pobreza.barrios.pct), 1),
+    titulo: 'Vecinos que viven en un barrio vulnerable, ' + ultimo(E.pobreza.barrios.anios),
+    seccion: 'Economía', unidad: '\u00a0%',
+    v: (id) => { const x = ultimo(E.ciudades[id].pobreza.barrios.pct); return numG(x, x ? 1 : 0); },
     pos: () => puestoEco((id) => ultimo(E.ciudades[id].pobreza.barrios.pct)),
     pie: 'Ministerio de Vivienda y Agenda Urbana y Universidad Politécnica de Madrid, Catálogo de Barrios Vulnerables ' + ultimo(E.pobreza.barrios.anios) + '.',
-    desc: (n, a, b) => `De cada 100 vecinos, ${a} viven en un barrio vulnerable en Parla y ${b} en ${n}, según el Catálogo de Barrios Vulnerables ${ultimo(E.pobreza.barrios.anios)}. Con datos oficiales.`
+    desc: (n, a, b) => `El ${a}\u00a0% de los vecinos de Parla vive en un barrio vulnerable, ` + (b === '0' ? `y ninguno en ${n}` : `y el ${b}\u00a0% de los de ${n}`) +
+      `, según el Catálogo de Barrios Vulnerables ${ultimo(E.pobreza.barrios.anios)}. Con datos oficiales.`
   },
   produce: serieEco('produce', 'pib', (s, n, a, b) => `${s.pie}: ${a} euros en Parla y ${b} en ${n}. Con datos oficiales.`),
   inversion: Object.assign(serieEco('inversion', 'inversion', (s, n, a, b, id) =>

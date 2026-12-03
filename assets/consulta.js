@@ -911,7 +911,10 @@
     ['Puestos de trabajo (afiliados por centro de trabajo)', 'Finales de 2025', 'Cada trimestre'],
     ['Dónde trabajan los vecinos (Censo anual, INE)', '2023', 'Cada año'],
     ['Tasa de paro municipal (INE, Indicadores Urbanos)', '2024', 'Cada año'],
-    ['Renta, Gini y fuentes de ingreso (Atlas de renta, INE)', '2024', 'Cada año, con dos de retraso'],
+    ['Renta, pobreza, Gini y fuentes de ingreso (Atlas de renta, INE)', '2024', 'Cada año, con dos de retraso'],
+    ['Barrios vulnerables (Catálogo de Barrios Vulnerables, Ministerio de Vivienda)', '2021', 'Cada diez años'],
+    ['Afiliados por tipo de jornada (Comunidad de Madrid)', '1 de enero de 2026', 'Cada año'],
+    ['Hogares con Ingreso Mínimo Vital (dato de prensa, elDiario.es)', 'Junio de 2025', 'Sin fecha fija'],
     ['IRPF por municipios (Agencia Tributaria)', '2024', 'Cada año, con dos de retraso'],
     ['Empresas activas (DIRCE, INE)', '2025', 'Cada año'],
     ['PIB municipal (Comunidad de Madrid)', '2023', 'Cada año'],
@@ -930,7 +933,7 @@
     ['Horarios del transporte público (Consorcio Regional de Transportes)', 'Los de octubre de 2026', 'Cuando cambian los horarios'],
     ['Precio del abono (BOCM)', '2026', 'Cada año'],
     ['Nivel de estudios (Indicadores Urbanos, INE)', '2024', 'Cada año'],
-    ['Esperanza de vida (Instituto de Estadística de la Comunidad de Madrid)', '2024', 'Cada año'],
+    ['Esperanza de vida (Indicadores Demográficos Básicos, INE)', '2024', 'Cada año'],
     ['Pensiones contributivas (Instituto de Estadística de la Comunidad de Madrid, a partir del INSS)', '1 de enero de 2025', 'Cada año'],
     ['Antigüedad de los turismos (DGT, vía Instituto de Estadística)', '31 de diciembre de 2025', 'Cada año']
   ];

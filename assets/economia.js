@@ -30,8 +30,8 @@
   function eurHab(v) { return num(v, Math.abs(v) >= 10 || v === 0 ? 0 : 2); }
 
   function entero(n) { return num(Math.round(n), 0); }
-  function euros(n) { return entero(n) + ' €'; }
-  function pct(n, dec) { return num(n, dec == null ? 1 : dec) + ' %'; }
+  function euros(n) { return entero(n) + '\u00a0€'; }
+  function pct(n, dec) { return num(n, dec == null ? 1 : dec) + '\u00a0%'; }
   const LETRA = ['cero', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis',
     'siete', 'ocho', 'nueve', 'diez', 'once', 'doce'];
   const N = LETRA[IDS.length] || String(IDS.length);
@@ -534,15 +534,14 @@
     const pp = pa(REF).pct;
     const siempre = pp.every(function (v, i) { return IDS.every(function (id) { return pa(id).pct[i] <= v; }); });
     return { id: 'parcial', titulo: 'Quien trabaja a tiempo parcial',
-      pie: 'De cada 100 vecinos afiliados a la Seguridad Social con tipo de jornada, los que trabajan a tiempo parcial, 1 de enero de ' + hasta,
+      pie: 'De los vecinos afiliados con contrato de trabajo (los que tienen tipo de jornada), los que trabajan a tiempo parcial, 1 de enero de ' + hasta,
       medias: [['Comunidad de Madrid', ultimo(com.pct)]],
       v: function (id) { return ultimo(pa(id).pct); }, fmt: function (v) { return pct(v); },
       nota: (siempre ? 'Parla tiene la cifra más alta de las ' + N + ' todos los años desde ' + desde + '. '
         : puesto(function (id) { return ultimo(pa(id).pct); }) + ' ') +
-        'En ' + desde + ', ' + num(pp[0], 1) + ' de cada 100 en Parla, ' + num(pa(AQUI).pct[0], 1) + ' en ' + NOMBRE[AQUI] +
-        ' y ' + num(com.pct[0], 1) + ' en la Comunidad. En Parla son ' + entero(pa(REF).n) + ' vecinos de ' +
-        entero(pa(REF).conJornada) + '. La cuenta es nuestra: los que trabajan a tiempo parcial entre los que tienen jornada ' +
-        'completa, parcial o de fijo discontinuo. Se quedan fuera los afiliados sin jornada, sobre todo autónomos.',
+        'En ' + desde + ', el ' + pct(pp[0]) + ' en Parla, el ' + pct(pa(AQUI).pct[0]) + ' en ' + NOMBRE[AQUI] +
+        ' y el ' + pct(com.pct[0]) + ' en la Comunidad. En Parla son ' + entero(pa(REF).n) + ' vecinos de ' +
+        entero(pa(REF).conJornada) + '. Cuenta nuestra, sin los afiliados que no tienen contrato ni jornada, como los autónomos.',
       fuentes: ['pobJornada'] };
   }
 
@@ -668,8 +667,10 @@
     const P = E.pobreza, po = function (id) { return C[id].pobreza; };
     const fRenta = desdeDinero('renta');
     fRenta.medias = [['Comunidad de Madrid', P.comunidad.rentaBruta]];
-    fRenta.nota = puesto(fRenta.v) + ' La de Parla es el ' + num(fRenta.v(REF) / P.comunidad.rentaBruta * 100, 1) +
-      ' % de la de la Comunidad de Madrid, y la de ' + NOMBRE[AQUI] + ', el ' + num(fRenta.v(AQUI) / P.comunidad.rentaBruta * 100, 1) + ' %.';
+    /* Frente a la Comunidad: en porcentaje si es menos; en «veces» si es más (Pozuelo: 1,9 veces). */
+    const rpar = fRenta.v(REF) / P.comunidad.rentaBruta, raq = fRenta.v(AQUI) / P.comunidad.rentaBruta;
+    fRenta.nota = puesto(fRenta.v) + ' La renta de Parla es ' + (rpar < 1 ? 'el ' + pct(rpar * 100, 1) + ' de la' : num(rpar, 1) + ' veces la') +
+      ' de la Comunidad de Madrid, y la de ' + NOMBRE[AQUI] + ', ' + (raq < 1 ? 'el ' + pct(raq * 100, 1) : num(raq, 1) + ' veces la de la Comunidad') + '.';
     fRenta.fuentes = ['rentaAdrh', 'pobRentaCcaa'];
     fichas('#renta-fichas', [
       cartelSerie(fRenta, { clave: 'renta', seccion: 'Lo que entra en casa', que: 'euros por persona',
@@ -716,15 +717,15 @@
     const med = function (id) { return po(id).mediana; };
     const debajoEsp = IDS.filter(function (id) { return med(id) < esp.mediana; });
     const mediana = (debajoEsp.length === 1 && debajoEsp[0] === REF
-      ? 'La de Parla, ' + euros(med(REF)) + ', es la única de las ' + N + ' por debajo de la de España; '
-      : 'La de Parla es de ' + euros(med(REF)) + '; ') +
-      'la de ' + NOMBRE[AQUI] + ', ' + euros(med(AQUI)) + ', y la de la Comunidad, ' + euros(com.mediana) + '.';
-    $('#pobreza-intro').textContent = 'Se mide con la renta mediana de España, la del vecino que queda en medio si se ordena ' +
-      'a todos por sus ingresos: ' + euros(esp.mediana) + ' al año en ' + P.anio + '. ' + mediana + ' Los ingresos de cada hogar ' +
-      'se reparten según cuántos viven en él: el primer adulto cuenta 1, cada persona de 14 años o más, 0,5 y cada menor ' +
-      'de 14 años, 0,3 (ingresos por unidad de consumo). Está en pobreza severa quien vive con menos del 40 % de esa ' +
-      'mediana, ' + umbral40 + ' al año por unidad de consumo, y en riesgo de pobreza quien vive con menos del 60 %, ' +
-      umbral60 + '. El umbral es el mismo para las ' + N + ', la Comunidad y España.';
+      ? 'La mediana de Parla, ' + euros(med(REF)) + ', es la única de las ' + N + ' por debajo de la de España; '
+      : 'La mediana de Parla es de ' + euros(med(REF)) + '; ') +
+      'la de ' + NOMBRE[AQUI] + ' es de ' + euros(med(AQUI)) + ' y la de la Comunidad, ' + euros(com.mediana) + '.';
+    $('#pobreza-intro').textContent = 'El umbral sale de la renta mediana de España: si se ordena a todos por sus ingresos, ' +
+      'la del que queda en medio, ' + euros(esp.mediana) + ' al año por unidad de consumo en ' + P.anio + '. Vive en pobreza ' +
+      'severa quien tiene menos del 40\u00a0% (' + umbral40 + ') y en riesgo de pobreza quien tiene menos del 60\u00a0% (' +
+      umbral60 + '). El umbral es el mismo para las ' + N + ', la Comunidad y España.';
+    $('#pobreza-intro2').textContent = 'Los ingresos del hogar se dividen según quién vive en él (unidades de consumo): ' +
+      'el primer adulto cuenta 1, cada otra persona de 14 años o más, 0,5, y cada menor de 14, 0,3. ' + mediana;
 
     /* Las dos medidas, con el mismo peso: misma ficha, mismas filas, cartel cada una. */
     function medida(o) {
@@ -734,7 +735,7 @@
         id: o.id, titulo: o.titulo, sentido: 'menos', pie: o.pie,
         medias: [['Comunidad de Madrid', com[o.k]], ['España', esp[o.k]]],
         v: v, fmt: function (x) { return pct(x, 1); },
-        nota: puesto(v) + ' La de Parla es ' + num(v(REF) / com[o.k], 1) + ' veces la de la Comunidad de Madrid.' +
+        nota: puesto(v) + ' La cifra de Parla es ' + num(v(REF) / com[o.k], 1) + ' veces la de la Comunidad de Madrid.' +
           (o.mas ? ' ' + o.mas : ''),
         fuentes: o.fuentes
       };
@@ -744,27 +745,27 @@
           antes: o.antes,
           dos: window.CARTEL.frente(NOMBRE, REF, AQUI, function (id) { return fmt(v(id)); },
             fmt(v(REF)) !== fmt(v(AQUI)) && v(REF) > v(AQUI)),
-          que: 'de cada 100 vecinos',
+          que: '% de los vecinos',
           sub: puesto(v),
-          cajas: [{ q: 'Comunidad de Madrid', v: fmt(com[o.k]) + ' de cada 100' }, { q: 'España', v: fmt(esp[o.k]) + ' de cada 100' },
+          cajas: [{ q: 'Comunidad de Madrid', v: pct(com[o.k], 1) }, { q: 'España', v: pct(esp[o.k], 1) },
             { q: 'Fuente', v: 'INE, Atlas de Distribución de Renta de los Hogares, ' + P.anio + '.' }]
         };
       } };
       return f;
     }
-    const fijo = function (id) { return num(po(id).menos7500, 1); };
+    const fijo = function (id) { return pct(po(id).menos7500, 1); };
     fichas('#pobreza-fichas', [
-      medida({ id: 'pobreza-severa', k: 'bajo40', clave: 'severa', titulo: 'Pobreza severa (bajo el 40 % de la mediana)',
-        pie: 'De cada 100 vecinos, los que viven con menos de ' + umbral40 + ' al año por unidad de consumo, ' + P.anio,
-        seccion: 'Pobreza severa', antes: 'De cada 100 vecinos, con ingresos por debajo del 40 % de la mediana de España',
-        mas: 'Con un umbral fijo, que no depende de la mediana, menos de 7.500 € al año por unidad de consumo (625 € al mes ' +
-          'para una persona sola): ' + fijo(REF) + ' de cada 100 en Parla, ' + fijo(AQUI) + ' en ' + NOMBRE[AQUI] + ' y ' +
-          num(com.menos7500, 1) + ' en la Comunidad.',
+      medida({ id: 'pobreza-severa', k: 'bajo40', clave: 'severa', titulo: 'Pobreza severa (bajo el 40\u00a0% de la mediana)',
+        pie: 'Vecinos que viven con menos de ' + umbral40 + ' al año por unidad de consumo, ' + P.anio,
+        seccion: 'Pobreza severa', antes: 'Vecinos con ingresos por debajo del 40\u00a0% de la mediana de España, ' + P.anio,
+        mas: 'Con un umbral fijo, que no depende de la mediana, menos de 7.500\u00a0€ al año por unidad de consumo (625\u00a0€ al mes ' +
+          'para una persona sola): el ' + fijo(REF) + ' en Parla, el ' + fijo(AQUI) + ' en ' + NOMBRE[AQUI] + ' y el ' +
+          pct(com.menos7500, 1) + ' en la Comunidad.',
         fuentes: ['pobUmbralesMun', 'pobUmbrales', 'pobFijo'],
         enlace: function (n) { return 'La pobreza severa en Parla y en ' + n; } }),
-      medida({ id: 'dinero-pobreza', k: 'bajo60', clave: 'pobreza', titulo: 'Riesgo de pobreza (bajo el 60 % de la mediana)',
-        pie: 'De cada 100 vecinos, los que viven con menos de ' + umbral60 + ' al año por unidad de consumo, ' + P.anio,
-        seccion: 'Riesgo de pobreza', antes: 'De cada 100 vecinos, con ingresos por debajo del 60 % de la mediana de España',
+      medida({ id: 'dinero-pobreza', k: 'bajo60', clave: 'pobreza', titulo: 'Riesgo de pobreza (bajo el 60\u00a0% de la mediana)',
+        pie: 'Vecinos que viven con menos de ' + umbral60 + ' al año por unidad de consumo, ' + P.anio,
+        seccion: 'Riesgo de pobreza', antes: 'Vecinos con ingresos por debajo del 60\u00a0% de la mediana de España, ' + P.anio,
         fuentes: ['pobUmbralesMun', 'pobUmbrales', 'pobRentaCcaa'],
         enlace: function (n) { return 'El riesgo de pobreza en Parla y en ' + n; } })
     ]);
@@ -792,25 +793,23 @@
         d.dataset.quien = g[1];
         const v = el('p', 'espera-tres__ahora');
         v.appendChild(el('span', 'tp-cifra__v', num(ed(g[0], e[0], 0), 1)));
-        v.appendChild(el('span', 'tp-cifra__que', 'de cada 100'));
+        v.appendChild(el('span', 'tp-cifra__que', '%'));
         d.appendChild(v);
-        d.appendChild(el('p', 'tp-cifra__que', 'bajo el 40 %: ' + num(ed(g[0], e[0], 1), 1)));
+        d.appendChild(el('p', 'tp-cifra__que', pct(ed(g[0], e[0], 1), 1) + ' en pobreza severa'));
         cif.appendChild(d);
       });
-      cif.appendChild(el('p', 'pobreza-edad__com', 'Comunidad de Madrid: ' + num(com.edad[e[0]][0], 1) +
-        ' de cada 100; bajo el 40 %, ' + num(com.edad[e[0]][1], 1) + '.'));
+      cif.appendChild(el('p', 'pobreza-edad__com', 'Comunidad de Madrid: ' + pct(com.edad[e[0]][0], 1) +
+        '; en pobreza severa, ' + pct(com.edad[e[0]][1], 1) + '.'));
     });
     const primera = EDADES.filter(function (e) {
       return IDS.every(function (id) { return ed(id, e[0], 0) <= ed(REF, e[0], 0); });
     });
     const fraseEdad = primera.length === EDADES.length
       ? 'Parla tiene la cifra más alta de las ' + N + ' en los tres grupos.'
-      : EDADES.map(function (e) { return e[1] + ': ' + puesto(function (id) { return ed(id, e[0], 0); }).toLowerCase(); }).join(' ');
-    $('#pobreza-edad-txt').textContent = 'De cada 100 vecinos de cada edad, los que viven en riesgo de pobreza (bajo el 60 %) ' +
-      'y, debajo, en pobreza severa (bajo el 40 %).';
-    $('#pobreza-edad-pos').textContent = fraseEdad + ' En Parla, ' + num(ed(REF, 'menores', 0), 1) +
-      ' de cada 100 menores de 18 años viven en riesgo de pobreza; en ' + NOMBRE[AQUI] + ', ' + num(ed(AQUI, 'menores', 0), 1) +
-      ', y en la Comunidad, ' + num(com.edad.menores[0], 1) + '.';
+      : EDADES.map(function (e) { return e[1] + ': ' + puesto(function (id) { return ed(id, e[0], 0); }); }).join(' ');
+    $('#pobreza-edad-txt').textContent = 'En cada grupo de edad, el porcentaje de vecinos en riesgo de pobreza (bajo el 60\u00a0%) ' +
+      'y, debajo, en pobreza severa (bajo el 40\u00a0%).';
+    $('#pobreza-edad-pos').textContent = fraseEdad;
     const fe = fuente('pobEdad');
     const pieE = $('#pobreza-edad-pie');
     vaciar(pieE);
@@ -825,7 +824,7 @@
       bot.appendChild(cartel('edad', 'La pobreza por edad', function () {
         return {
           pre: 'Parla frente a ' + NOMBRE[AQUI] + ' · La pobreza por edad',
-          antes: 'De cada 100 vecinos de cada edad, en riesgo de pobreza (bajo el 60 % de la mediana)',
+          antes: 'Vecinos en riesgo de pobreza (bajo el 60\u00a0% de la mediana) en cada grupo de edad, ' + P.anio + ' (%)',
           filas: {
             quien: [NOMBRE[REF], NOMBRE[AQUI]],
             filas: EDADES.map(function (e) {
@@ -834,7 +833,7 @@
             })
           },
           sub: fraseEdad,
-          cajas: [{ q: 'Comunidad de Madrid', v: EDADES.map(function (e) { return e[2] + ', ' + num(com.edad[e[0]][0], 1); }).join(' · ') },
+          cajas: [{ q: 'Comunidad de Madrid', v: EDADES.map(function (e) { return e[2] + ', ' + pct(com.edad[e[0]][0], 1); }).join(' · ') },
             { q: 'Fuente', v: 'INE, Atlas de Distribución de Renta de los Hogares, ' + P.anio + '.' }]
         };
       }));
@@ -854,18 +853,12 @@
         pie: 'Hogares que cobran el Ingreso Mínimo Vital por cada 100 vecinos en pobreza severa (cuenta nuestra)',
         medias: [['Comunidad de Madrid', relCom]],
         v: rel, fmt: function (x) { return num(x, 1); },
-        nota: 'La cuenta es nuestra: los hogares con el ingreso por cada 10.000 habitantes, entre los vecinos en pobreza severa ' +
-          'por cada 100. En Parla, ' + num(imvPor(REF), 1) + ' hogares por cada 10.000 habitantes y ' + num(po(REF).bajo40, 1) +
-          ' de cada 100 vecinos bajo el 40 %: ' + num(rel(REF), 1) + '. En ' + NOMBRE[AQUI] + ', ' + num(imvPor(AQUI), 1) + ' y ' +
-          num(po(AQUI).bajo40, 1) + ': ' + num(rel(AQUI), 1) + '. Mezcla hogares (los que cobraban el ingreso en junio de 2025, ' +
-          'dato de prensa: elDiario.es lo pidió a la Seguridad Social por transparencia, porque solo se publica por provincia) ' +
-          'y personas (el atlas de renta de ' + P.anio + '), y en un hogar cabe más de un vecino pobre: sirve para comparar ' +
-          'unas ciudades con otras, y no es un porcentaje de cobertura. ' + puesto(rel) + ' La cifra de la Comunidad sale de ' +
-          'sumar los hogares y los habitantes de sus ' + entero(P.imv.municipios) + ' municipios en la tabla. ' +
-          'En España, sin País Vasco ni Navarra, lo cobran ' + Math.round(P.airef.cobertura) + ' de cada 100 hogares con derecho: ' +
-          'en diciembre de ' + P.airef.anio + ' lo recibían ' + entero(P.airef.cobran) + ' de los ' + entero(P.airef.potenciales) +
-          ' que podían recibirlo ese año. El ' + P.airef.noLoPiden + ' % de los hogares con derecho no lo pide. Es una ' +
-          'estimación de la AIReF, la Autoridad Independiente de Responsabilidad Fiscal, que no la da por municipio.',
+        nota: puesto(rel) + ' Cuenta nuestra: los hogares que cobraban el ingreso en junio de 2025, por cada 100 vecinos ' +
+          'en pobreza severa en ' + P.anio + '. El número de hogares es un dato de prensa: elDiario.es lo pidió a la Seguridad ' +
+          'Social por transparencia. Sirve para comparar ciudades: en un hogar puede haber varios vecinos pobres, así que no ' +
+          'dice qué parte de ellos lo cobra. La de la Comunidad suma los ' + entero(P.imv.municipios) + ' municipios (de 179) ' +
+          'que trae la tabla. En España, sin País Vasco ni Navarra, lo cobra el ' + pct(P.airef.cobertura, 0) +
+          ' de los hogares con derecho (estimación de la AIReF para ' + P.airef.anio + ', que no la da por municipio).',
         fuentes: ['pobImv', 'pobUmbralesMun', 'pobAiref'] }
     ]);
     $('#pobreza-cautela').textContent = 'El atlas cuenta los ingresos que constan en Hacienda y en la Seguridad Social; ' +
@@ -882,16 +875,19 @@
   function vulnerables() {
     const P = E.pobreza, b = function (id) { return C[id].pobreza.barrios; };
     const u = function (id) { return ultimo(b(id).pct); };
-    const fmt = function (x) { return num(x, 1); };
+    /* Sin barrios vulnerables (Pinto), «0 %», sin decimales. */
+    const fmt = function (x) { return num(x, x ? 1 : 0); };
     const tot = P.barrios;
     const enBarrio = function (id) {
       const n = ultimo(b(id).n);
       return n ? entero(ultimo(b(id).pob)) + ' vecinos en ' + (n === 1 ? 'un barrio' : n + ' barrios') : 'ningún barrio vulnerable';
     };
-    $('#vulnerables-txt').textContent = 'El catálogo del Ministerio de Vivienda y la Universidad Politécnica de Madrid ' +
-      'marca los barrios en los que la gente vive bastante peor que la media de España: muchos vecinos sin estudios, ' +
-      'muchos con ingresos bajo el 60 % de la mediana, mucho paro o viviendas de poca calidad según el Catastro. Aquí, de cada 100 vecinos, ' +
-      'los que viven en uno de esos barrios, con el Censo de ' + ultimo(tot.anios) + '.';
+    $('#vulnerables-txt').textContent = 'El catálogo del Ministerio de Vivienda y la Universidad Politécnica de Madrid agrupa ' +
+      'secciones censales en barrios que delimita para el propio catálogo, y que no coinciden con los del ayuntamiento. Marca ' +
+      'como vulnerables los que pasan un valor de referencia en alguno de estos datos: vecinos sin estudios, paro, ingresos ' +
+      'bajo el 60\u00a0% de la mediana o viviendas de poca calidad según el Catastro. El valor de referencia es el mismo para ' +
+      'todas las ciudades que analiza en España (las de más de 50.000 habitantes y las capitales de provincia). Aquí, el ' +
+      'porcentaje de vecinos que vive en uno de esos barrios, con el Censo de ' + ultimo(tot.anios) + '.';
     const cont = $('#vulnerables-cifras');
     vaciar(cont);
     [[REF, 'referencia'], [AQUI, 'aqui']].forEach(function (g) {
@@ -904,16 +900,18 @@
       cont.appendChild(d);
     });
     $('#vulnerables-pos').textContent = puesto(u) + ' En los ' + entero(tot.municipios) +
-      ' municipios de la Comunidad que analiza el catálogo, Madrid capital incluida, ' + fmt(ultimo(tot.pct)) + ' de cada 100.';
+      ' municipios de la Comunidad que analiza el catálogo de ' + ultimo(tot.anios) + ', Madrid capital incluida, el ' +
+      pct(ultimo(tot.pct), 1) + '.';
     /* La serie de los catálogos anteriores, de las dos ciudades que se analizaron. */
     const serie = function (id) {
       const s = b(id), partes = [];
       tot.anios.forEach(function (a, i) { if (s.pct[i] != null && i < tot.anios.length - 1) partes.push(pct(s.pct[i], s.pct[i] ? 1 : 0) + ' en ' + a); });
       return partes.length ? NOMBRE[id] + ', ' + partes.slice(0, -1).join(', ') + (partes.length > 1 ? ' y ' : '') + ultimo(partes) : NOMBRE[id] + ' no se analizó antes de ' + ultimo(tot.anios);
     };
-    $('#vulnerables-notas').textContent = 'En los catálogos anteriores: ' + serie(REF) + '; ' + serie(AQUI) + '. ' +
-      'No se comparan sin más con ' + ultimo(tot.anios) + ': ese año el catálogo añadió los ingresos, del atlas de renta del INE, ' +
-      'a los estudios, el paro y la vivienda, y cada catálogo analiza los municipios que pasaban de 50.000 habitantes ese año.';
+    $('#vulnerables-notas').textContent = 'En los catálogos anteriores, hechos con otro método: ' + serie(REF) + '; ' + serie(AQUI) + '. ' +
+      'Desde ' + ultimo(tot.anios) + ' el catálogo cuenta también los ingresos, y cada edición analiza solo los municipios que ' +
+      'pasaban de 50.000 habitantes ese año, así que el conjunto analizado cambia de una edición a otra. Por eso las cifras ' +
+      'de un catálogo y otro no se comparan directamente.';
     const f = fuente('pobBarrios');
     vaciar($('#vulnerables-pie'));
     $('#vulnerables-pie').appendChild(document.createTextNode('Fuente: '));
@@ -927,9 +925,9 @@
     bot.appendChild(cartel('vulnerables', 'Los barrios vulnerables', function () {
       return {
         pre: 'Parla frente a ' + NOMBRE[AQUI] + ' · Los barrios vulnerables',
-        antes: 'De cada 100 vecinos, los que viven en un barrio vulnerable',
+        antes: 'Vecinos que viven en un barrio vulnerable, ' + ultimo(tot.anios),
         dos: window.CARTEL.frente(NOMBRE, REF, AQUI, function (id) { return fmt(u(id)); }, fmt(u(REF)) !== fmt(u(AQUI)) && u(REF) > u(AQUI)),
-        que: 'de cada 100 vecinos',
+        que: '% de los vecinos',
         sub: puesto(u),
         cajas: [{ q: NOMBRE[REF], v: enBarrio(REF), ref: true }, { q: NOMBRE[AQUI], v: enBarrio(AQUI) },
           { q: 'Fuente', v: 'Ministerio de Vivienda y Agenda Urbana y Universidad Politécnica de Madrid, Catálogo de Barrios Vulnerables ' + ultimo(tot.anios) + '.' }]

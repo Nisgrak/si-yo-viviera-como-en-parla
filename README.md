@@ -792,7 +792,7 @@ después:
 
 | Sección | Qué enseña | Fuente |
 |---|---|---|
-| Dónde se trabaja | Puestos de trabajo (afiliaciones por centro de trabajo, 31-12) por cada 100 vecinos afiliados (1-1 siguiente), 2013-2025; % de ocupados que trabaja en su municipio (2023); % de vecinos afiliados con jornada que trabajan a tiempo parcial (1-1-2026, cuenta nuestra, con la Comunidad); en qué trabajan los vecinos: de cada 100 con trabajo, los de cada tipo de ocupación (los nueve grandes grupos del INE juntados en cinco, 2023) | Comunidad de Madrid (Seguridad Social), por ubicación y por residencia; INE, Censo anual (tabla 69986) |
+| Dónde se trabaja | Puestos de trabajo (afiliaciones por centro de trabajo, 31-12) por cada 100 vecinos afiliados (1-1 siguiente), 2013-2025; % de ocupados que trabaja en su municipio (2023); % de vecinos afiliados con contrato de trabajo que trabajan a tiempo parcial (1-1-2026, cuenta nuestra, con la Comunidad; los afiliados con tipo de jornada son los mismos que tienen contrato: el «no consta» es igual en las dos tablas de la Comunidad, 6.329 en Parla); en qué trabajan los vecinos: de cada 100 con trabajo, los de cada tipo de ocupación (los nueve grandes grupos del INE juntados en cinco, 2023) | Comunidad de Madrid (Seguridad Social), por ubicación y por residencia; INE, Censo anual (tabla 69986) |
 | Quien no encuentra trabajo | Tasa de paro (la de siempre); parados registrados por 100 hab. de 16-64, 2015-2025, con mujeres y menores de 25 en la nota; % de contratos indefinidos 2025 | INE Indicadores Urbanos; SEPE (paro y contratos); INE, Censo anual y padrón por edad |
 | Lo que entra en casa | Renta bruta por persona 2024 (la serie `renta` de `datos.js`), con la fila de la Comunidad de Madrid del propio atlas (tabla nacional 53689); renta neta por persona 2015-2024; por hogar; renta bruta por declaración, con el rendimiento del trabajo en la nota (y el de la Comunidad, de la Agencia Tributaria); Gini y P80/P20, con la Comunidad; de cada 100 € de renta, de dónde salen | INE, ADRH 2024 (tablas 31097, 31098, 37727, 53688, 53689); Agencia Tributaria, IRPF por municipios 2024 y por comunidades |
 | Quien vive en riesgo de pobreza | Entradilla con la mediana de España y la de cada ciudad (la base del umbral); pobreza severa (bajo el 40 %) y riesgo de pobreza (bajo el 60 %), en ese orden y con el mismo peso (misma ficha, cartel cada una), con la Comunidad y España, y bajo 7.500 € en la nota de la severa; por edad, una sola pieza con los tres grupos (como la espera de sanidad), con cartel; hogares con Ingreso Mínimo Vital por cada 100 vecinos en pobreza severa (cuenta nuestra) | INE, ADRH 2024 (tablas 31099, 31102, 31103 y las nacionales 53690, 53694, 53695); elDiario.es con datos de la Seguridad Social |
@@ -1098,9 +1098,9 @@ DGT; el enlace de cada pie va a la página de su conjunto.
   Comunidad de Madrid, que solo la publica para municipios de más de 100.000 habitantes (Pinto,
   Pozuelo y Majadahonda se quedaban sin dato) y no publica el método; las dos fuentes no dan la misma
   cifra (Parla, 83,70 en la de la Comunidad y 83,64 en el INE; Alcorcón, 86,54 y 85,68). Parla es
-  la más baja de las once con las dos. Es un dato de un solo año y oscila (Parla, desde 2014, de 82,05
-  a 83,64: los extremos salen de la serie al ejecutar el script). El caso «Parla sola» sigue en el
-  código por si una ciudad se queda sin dato. Cuanto más, mejor.
+  la más baja de las once con las dos. Es un dato de un solo año y oscila (Parla, desde 2014, de 82,1
+  a 83,6: los extremos salen de la serie al ejecutar el script). Ya no hay caso «Parla sola» en esta
+  pieza: se quitó del código al tener las once dato. Cuanto más, mejor.
 - **Pensión contributiva media** (`#pensiones` de `economia.html`). Instituto de Estadística de la
   Comunidad de Madrid a partir del Registro de Prestaciones Sociales Públicas (INSS), a 1 de
   enero de 2025: importe medio mensual por pensionista, total, mujeres y hombres, en euros
