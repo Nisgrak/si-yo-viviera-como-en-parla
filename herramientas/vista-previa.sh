@@ -20,6 +20,11 @@ if [ "${1:-}" != "estado" ]; then
   rsync -a --delete --exclude 'herramientas' --exclude 'videos' \
     "$RAIZ"/*.html "$RAIZ/assets" "$RAIZ/datos" "$DEST/"
   rsync -a --delete "$RAIZ/herramientas/presentacion" "$DEST/herramientas/"
+  # Las páginas piden sus .js y .css con ?v=<hora>: así nadie (Cloudflare, el
+  # navegador) sirve una copia vieja después de refrescar.
+  V=$(date +%s)
+  find "$DEST" -name '*.html' -not -path "$DEST/revision/*" -print0 | xargs -0 sed -i -E \
+    "s#((src|href)=\"[^\":]+\.(js|css))(\?v=[0-9]+)?\"#\1?v=$V\"#g"
   for v in "$RAIZ"/herramientas/video/salida/*/*.mp4; do
     [ -e "$v" ] || continue
     [ "$(basename "$v")" = cuerpo.mp4 ] && continue
