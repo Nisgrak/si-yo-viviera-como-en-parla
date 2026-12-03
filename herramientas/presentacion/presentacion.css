@@ -1,0 +1,322 @@
+/* La pobreza en Parla · diapositivas para proyector (16:9, tema claro).
+   Todo se dibuja en un lienzo de 1920×1080 que se escala a la pantalla:
+   lo que mide 28 px aquí mide 28 px en un proyector Full HD. */
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 900;
+  font-stretch: 62% 125%;
+  src: url('../../assets/fuentes/archivo-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 900;
+  font-stretch: 62% 125%;
+  src: url('../../assets/fuentes/archivo-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0,
+    U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --rojo: #c02719;
+  --azul: #1a67c2;
+  --verde: #1d7635;
+  --tinta: #161616;
+  --gris: #8a8a8a;      /* las otras diez ciudades */
+  --gris-texto: #5a5a5a;
+  --linea: #d9d9d9;
+  --fondo: #ffffff;
+  --fondo-2: #f3f3f3;
+  --borrador: #f2b600;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #e6e6e6; overflow: hidden; }
+body {
+  font-family: 'Archivo', system-ui, sans-serif;
+  color: var(--tinta);
+  font-stretch: 100%;
+}
+
+/* ── El lienzo ─────────────────────────────────────────────────────── */
+#pase { position: fixed; inset: 0; display: grid; place-items: center; }
+.lienzo {
+  position: absolute; left: 50%; top: 50%;
+  width: 1920px; height: 1080px;
+  transform-origin: 0 0;
+  background: var(--fondo);
+}
+.dia {
+  position: absolute; inset: 0;
+  display: none;
+  padding: 72px 110px 120px;
+  flex-direction: column;
+}
+.dia.activa { display: flex; }
+
+/* Cabecera de cada diapositiva */
+.dia__antetitulo {
+  font-size: 28px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--gris-texto); margin-bottom: 14px;
+}
+.dia__titulo {
+  font-size: 76px; line-height: 1.02; font-weight: 800; font-stretch: 75%;
+  letter-spacing: -.005em; max-width: 1650px;
+}
+.dia__sub { font-size: 34px; line-height: 1.25; margin-top: 18px; max-width: 1500px; color: #333; }
+.dia__cuerpo { flex: 1; min-height: 0; display: flex; gap: 80px; margin-top: 48px; }
+
+/* Pie: fuente y número */
+.dia__pie {
+  position: absolute; left: 110px; right: 110px; bottom: 34px;
+  display: flex; align-items: flex-end; gap: 40px;
+  border-top: 2px solid var(--linea); padding-top: 14px;
+}
+.dia__fuente { flex: 1; font-size: 21px; line-height: 1.3; color: var(--gris-texto); }
+.dia__num { font-size: 24px; font-weight: 700; color: var(--gris-texto); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ── Cifras frente a frente ────────────────────────────────────────── */
+.frente { display: flex; gap: 56px; align-items: flex-start; }
+.cifra { display: flex; flex-direction: column; }
+.cifra__quien { font-size: 32px; font-weight: 700; margin-bottom: 4px; }
+.cifra__n {
+  font-size: 168px; line-height: .95; font-weight: 800; font-stretch: 75%;
+  font-variant-numeric: tabular-nums; letter-spacing: -.01em;
+}
+.cifra__n small { font-size: .45em; font-weight: 700; margin-left: 6px; }
+.cifra--parla .cifra__quien, .cifra--parla .cifra__n { color: var(--azul); }
+.cifra--ref .cifra__n { color: var(--tinta); }
+.cifra--peor .cifra__n { color: var(--rojo); }
+.cifra--mejor .cifra__n { color: var(--verde); }
+.cifra--media .cifra__n { font-size: 120px; }
+.cifra--peque .cifra__n { font-size: 96px; }
+.cifra--peque .cifra__quien { font-size: 28px; }
+.frente__ley { font-size: 32px; line-height: 1.3; margin-top: 22px; max-width: 760px; }
+.frente__ley b { font-weight: 800; }
+
+/* Separador vertical entre las dos columnas */
+.frente .cifra + .cifra { padding-left: 56px; border-left: 3px solid var(--linea); }
+
+/* ── Columnas generales ────────────────────────────────────────────── */
+.col { display: flex; flex-direction: column; min-width: 0; }
+.col--izq { width: 760px; flex: none; }
+.col--der { flex: 1; }
+.texto { font-size: 32px; line-height: 1.32; }
+.texto + .texto { margin-top: 18px; }
+.remate {
+  font-size: 46px; line-height: 1.15; font-weight: 800; font-stretch: 85%;
+  margin-top: auto; padding-top: 28px;
+}
+.remate .azul { color: var(--azul); }
+.marca-rojo { color: var(--rojo); }
+.marca-verde { color: var(--verde); }
+.marca-azul { color: var(--azul); }
+
+/* ── Gráficos ──────────────────────────────────────────────────────── */
+.graf { width: 100%; }
+.graf text { font-family: 'Archivo', system-ui, sans-serif; }
+.graf__titulo { font-size: 28px; font-weight: 700; margin-bottom: 10px; }
+.graf__titulo span { font-weight: 400; color: var(--gris-texto); }
+.leyenda { display: flex; gap: 36px; font-size: 26px; margin-top: 8px; flex-wrap: wrap; }
+.leyenda i { display: inline-block; width: 26px; height: 18px; border-radius: 3px; margin-right: 10px; vertical-align: -1px; }
+
+/* ── Fichas (varios datos en rejilla) ──────────────────────────────── */
+.fichas { display: grid; gap: 28px 44px; width: 100%; }
+.fichas--2 { grid-template-columns: 1fr 1fr; }
+.fichas--3 { grid-template-columns: 1fr 1fr 1fr; }
+.ficha { border-top: 6px solid var(--tinta); padding-top: 16px; }
+.ficha--peor { border-color: var(--rojo); }
+.ficha--mejor { border-color: var(--verde); }
+.ficha--igual { border-color: var(--gris); }
+.ficha__que { font-size: 29px; line-height: 1.2; font-weight: 700; }
+.ficha__pares { display: flex; gap: 40px; margin-top: 10px; align-items: baseline; }
+.ficha__n { font-size: 78px; font-weight: 800; font-stretch: 75%; line-height: 1; font-variant-numeric: tabular-nums; }
+.ficha__n small { font-size: .42em; font-weight: 700; margin-left: 4px; }
+.ficha__n--parla { color: var(--azul); }
+.ficha__quien { font-size: 26px; font-weight: 700; display: block; margin-top: 4px; }
+.ficha__quien--parla { color: var(--azul); }
+.ficha__nota { font-size: 28px; line-height: 1.25; margin-top: 10px; color: #333; }
+.ficha--peor .ficha__nota b { color: var(--rojo); }
+.ficha--mejor .ficha__nota b { color: var(--verde); }
+
+/* ── Listas ────────────────────────────────────────────────────────── */
+.lista { list-style: none; font-size: 32px; line-height: 1.25; }
+.lista li { padding: 14px 0; border-bottom: 2px solid var(--linea); display: flex; gap: 24px; align-items: baseline; }
+.lista li:first-child { border-top: 2px solid var(--linea); }
+.lista__n { margin-left: auto; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lista__d { color: var(--gris-texto); font-size: 28px; }
+.lista--puntos li { display: block; padding: 16px 0 16px 40px; position: relative; }
+.lista--puntos li::before { content: ''; position: absolute; left: 4px; top: 30px; width: 16px; height: 16px; background: var(--tinta); }
+.lista--puntos li b { font-weight: 800; }
+
+/* Lo que no se sabe: cuadrado vacío, como el hueco de la web */
+.lista--huecos { display: grid; grid-template-columns: 1fr 1fr; column-gap: 80px; }
+.lista--huecos li:nth-child(2) { border-top: 2px solid var(--linea); }
+.lista--huecos li { display: grid; grid-template-columns: 52px 1fr; gap: 8px 22px; padding: 16px 0; }
+.lista--huecos li::before {
+  content: ''; width: 34px; height: 34px; border: 4px solid var(--rojo); border-radius: 6px; margin-top: 3px;
+}
+.lista--huecos li span { grid-column: 2; font-size: 27px; color: var(--gris-texto); }
+
+/* ── Resumen ───────────────────────────────────────────────────────── */
+.resumen { list-style: none; counter-reset: r; font-size: 33px; line-height: 1.26; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto); grid-auto-flow: column; column-gap: 80px; align-content: start; }
+.resumen li { break-inside: avoid; padding: 0 0 26px 62px; position: relative; counter-increment: r; }
+.resumen li::before {
+  content: counter(r); position: absolute; left: 0; top: -2px;
+  font-weight: 800; font-size: 40px; font-stretch: 75%; color: var(--rojo);
+}
+.resumen b { font-weight: 800; }
+
+/* ── Borrador ──────────────────────────────────────────────────────── */
+.dia--borrador { background: repeating-linear-gradient(-45deg, #fff, #fff 26px, #fffbea 26px, #fffbea 52px); }
+.banda-borrador {
+  position: absolute; top: 0; right: 110px;
+  background: var(--borrador); color: var(--tinta);
+  font-size: 30px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  padding: 12px 26px 14px; border-radius: 0 0 8px 8px;
+}
+.ideas { list-style: none; display: grid; align-items: start; grid-template-columns: 1fr 1fr; gap: 30px 70px; }
+.ideas li { font-size: 31px; line-height: 1.28; padding-left: 26px; border-left: 6px solid var(--tinta); }
+.ideas li b { display: block; font-size: 34px; font-weight: 800; margin-bottom: 6px; }
+.quien { display: grid; grid-template-columns: repeat(3, 1fr); gap: 50px; width: 100%; }
+.quien__col h3 { font-size: 38px; font-weight: 800; font-stretch: 85%; border-bottom: 6px solid var(--tinta); padding-bottom: 10px; margin-bottom: 8px; }
+.quien__col h3 span { display: block; font-size: 25px; font-weight: 600; color: var(--gris-texto); font-stretch: 100%; margin-top: 4px; }
+.quien__col ul { list-style: none; }
+.quien__col li { font-size: 26px; line-height: 1.24; padding: 10px 0; border-bottom: 2px solid var(--linea); }
+.quien__col li b { font-weight: 800; }
+
+/* ── Pendiente ─────────────────────────────────────────────────────── */
+.pendiente {
+  border: 4px dashed var(--borrador); background: #fffbea; padding: 22px 28px;
+  font-size: 30px; line-height: 1.3; margin-top: auto;
+}
+.pendiente b { font-weight: 800; letter-spacing: .04em; }
+
+/* ── Portada y cierre ──────────────────────────────────────────────── */
+.dia--portada { justify-content: center; overflow: hidden; }
+.portada__marca { display: flex; align-items: center; gap: 18px; font-size: 34px; font-weight: 800; font-stretch: 85%; }
+.portada__marca svg { width: 84px; height: auto; }
+.portada__titulo { font-size: 170px; line-height: .92; font-weight: 800; font-stretch: 70%; margin-top: 60px; letter-spacing: -.01em; }
+.portada__sub { font-size: 64px; font-weight: 700; font-stretch: 80%; margin-top: 26px; color: var(--azul); }
+.portada__linea { font-size: 30px; line-height: 1.35; margin-top: 60px; color: #333; max-width: 1400px; }
+.portada__ballena { position: absolute; right: -40px; bottom: -30px; width: 900px; opacity: .08; pointer-events: none; }
+.cierre__web { font-size: 120px; font-weight: 800; font-stretch: 75%; color: var(--azul); margin-top: 50px; }
+.cierre__frase { font-size: 70px; line-height: 1.08; font-weight: 800; font-stretch: 80%; margin-top: 40px; }
+.ballena__sombra { fill: #161616; }
+.ballena__luz { fill: #6b6b6b; }
+
+/* ── Notas del orador (N) ──────────────────────────────────────────── */
+#notas {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  background: rgba(22, 22, 22, .94); color: #fff;
+  font-family: 'Archivo', system-ui, sans-serif;
+  font-size: 22px; line-height: 1.45; padding: 18px 32px 22px;
+  display: none; max-height: 42vh; overflow: auto;
+}
+body.con-notas #notas { display: block; }
+#notas h2 { font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: #bbb; margin-bottom: 6px; font-weight: 700; }
+#ayuda {
+  position: fixed; right: 12px; top: 10px; z-index: 11; font-size: 13px; color: #777;
+  font-family: 'Archivo', system-ui, sans-serif; opacity: 0; transition: opacity .3s;
+}
+body.ayuda #ayuda { opacity: 1; }
+@media print { #ayuda, #notas { display: none !important; } }
+
+/* Tabla de barrios */
+.lista--tabla li { display: grid; grid-template-columns: 1fr 230px 200px; gap: 24px; align-items: baseline; }
+.lista--tabla .lista__d { font-size: 32px; color: var(--tinta); text-align: right; font-variant-numeric: tabular-nums; }
+.lista--tabla .lista__n { text-align: right; }
+.lista__cab { font-size: 24px; font-weight: 700; color: var(--gris-texto); text-transform: uppercase; letter-spacing: .04em; }
+.lista__cab span:nth-child(n+2) { text-align: right; }
+.lista__tot { border-bottom: none !important; border-top: 4px solid var(--tinta) !important; }
+
+/* Cifras en columna, sin separador */
+.frente--col { flex-direction: column; gap: 30px; }
+.frente--col .cifra + .cifra { padding-left: 0; border-left: none; }
+
+/* Fichas más compactas */
+.fichas--prietas { gap: 22px 40px; }
+.fichas--prietas .ficha__n { font-size: 66px; }
+.fichas--prietas .ficha__que { font-size: 28px; }
+.fichas--prietas .ficha__nota { font-size: 27px; }
+
+/* Con quién se compara, en la portada */
+.portada__con { font-size: 28px; line-height: 1.3; margin-top: 18px; color: var(--gris-texto); max-width: 1400px; }
+
+/* ── Notas: guion corto y «Si preguntan» plegado ─────────────────── */
+.guion { list-style: none; }
+.guion li { position: relative; padding-left: 1.1em; margin: .15em 0; }
+.guion li::before { content: '–'; position: absolute; left: 0; }
+.preguntan { margin-top: .6em; font-size: .78em; opacity: .85; }
+.preguntan summary { cursor: pointer; font-weight: 700; }
+.preguntan p { margin-top: .4em; line-height: 1.45; }
+#notas .guion { font-size: 24px; }
+
+/* Botón discreto para abrir la vista del orador */
+#boton-orador {
+  position: fixed; right: 12px; bottom: 10px; z-index: 11;
+  font: 600 13px 'Archivo', system-ui, sans-serif; color: #777;
+  background: transparent; border: 1px solid #ccc; border-radius: 4px; padding: 3px 8px;
+  opacity: .35; cursor: pointer;
+}
+#boton-orador:hover, #boton-orador:focus-visible { opacity: 1; }
+body.con-notas #boton-orador { display: none; }
+
+/* ── Vista del orador (otra ventana) ──────────────────────────────── */
+body.modo-orador { background: #1d1d1d; color: #f2f2f2; overflow: hidden; }
+body.modo-orador #pase, body.modo-orador #notas, body.modo-orador #ayuda, body.modo-orador #boton-orador { display: none !important; }
+#orador {
+  position: fixed; inset: 0; padding: 14px;
+  display: grid; gap: 14px;
+  grid-template-columns: 62fr 38fr;
+  grid-template-rows: minmax(0, 58fr) minmax(0, 42fr);
+  font-family: 'Archivo', system-ui, sans-serif;
+}
+#orador[hidden] { display: none; }
+.orador__actual, .orador__siguiente { position: relative; overflow: hidden; background: #fff; border-radius: 4px; }
+.orador__actual { grid-column: 1; grid-row: 1; }
+.orador__lado { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.orador__barra { display: flex; align-items: center; gap: 14px; }
+.orador__num { font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.orador__reloj { margin-left: auto; font-size: 40px; font-weight: 800; font-stretch: 80%; font-variant-numeric: tabular-nums; color: #ffd257; }
+#orador button {
+  font: 600 16px 'Archivo', system-ui, sans-serif; color: #f2f2f2; background: #333;
+  border: 1px solid #555; border-radius: 6px; padding: 8px 14px; cursor: pointer;
+}
+#orador button:hover { background: #444; }
+.orador__etq { font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: #aaa; font-weight: 700; }
+.orador__siguiente { flex: 1; min-height: 0; opacity: .9; }
+.orador__fin { position: absolute; inset: 0; display: grid; place-items: center; background: #2a2a2a; color: #bbb; font-size: 28px; font-weight: 700; }
+.orador__fin[hidden] { display: none; }
+.orador__botones { display: flex; gap: 10px; }
+.orador__botones button { flex: 1; }
+.orador__notas {
+  grid-column: 1 / -1; grid-row: 2; overflow: auto;
+  background: #262626; border-radius: 4px; padding: 16px 22px;
+  font-size: 30px; line-height: 1.35;
+}
+.orador__titulo { font-size: 18px; color: #aaa; font-weight: 700; margin-bottom: 6px; }
+.orador__notas .guion li { margin: .2em 0; }
+.orador__notas .preguntan { font-size: 19px; color: #ccc; }
+
+/* Banda estrecha con un dato de contexto, a todo el ancho, sobre el pie */
+.banda-dato {
+  position: absolute; left: 110px; right: 110px; bottom: 118px;
+  background: var(--fondo-2); border-left: 8px solid var(--tinta);
+  padding: 10px 22px; font-size: 30px; line-height: 1.25;
+}
+.banda-dato b { font-weight: 800; }
+.banda-dato__n { font-weight: 800; font-size: 38px; font-stretch: 85%; color: var(--rojo); }
+.banda-dato__f { color: var(--gris-texto); font-size: 24px; }
+.lienzo { color: var(--tinta); }
+
+/* Lista de huecos más prieta cuando hay muchos */
+.lista--prieta { font-size: 29px; }
+.lista--prieta li { padding: 10px 0; }
+.lista--prieta li::before { width: 30px; height: 30px; }
+.lista--prieta li span { font-size: 24px; }
