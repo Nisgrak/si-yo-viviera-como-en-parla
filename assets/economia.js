@@ -309,16 +309,29 @@
   }
 
   /* De cada 100: una barra partida por ciudad y debajo la tabla con las
-     cifras de las dos, parte por parte. */
-  function reparto(sel, partes, v, fmt) {
+     cifras de las dos, parte por parte. Con `o.absoluto`, cada barra mide lo
+     que suman sus partes (la más grande de las dos, a todo lo ancho), con el
+     total junto al nombre; `o.media` ([nombre, valores, pie]) añade una
+     columna a la tabla y una marca en las barras con su total; `o.total`, la
+     fila de la suma; `o.detalle`, una segunda línea más pequeña en cada parte. */
+  function reparto(sel, partes, v, fmt, o) {
+    o = o || {};
     const cont = $(sel);
     vaciar(cont);
+    const suma = function (xs) { return xs.reduce(function (t, x) { return t + Math.max(0, x); }, 0); };
+    /* El total que se escribe: el de `o.totales` ([Parla, la otra, la media]) si lo hay, para que
+       diga lo mismo que la ficha de la misma cifra; si no, la suma de las partes. */
+    const escrito = function (k, xs) { return o.totales && o.totales[k] != null ? o.totales[k] : suma(xs); };
+    const tope = o.absoluto ? Math.max(suma(v(REF)), suma(v(AQUI)), o.media ? suma(o.media[1]) : 0) : 0;
     [[REF, 'referencia'], [AQUI, 'aqui']].forEach(function (g) {
       const fila = el('div', 'reparto__fila');
       fila.dataset.quien = g[1];
-      fila.appendChild(el('p', 'reparto__quien', NOMBRE[g[0]]));
-      const barra = el('div', 'reparto__barra');
       const xs = v(g[0]);
+      const quien = el('p', 'reparto__quien', NOMBRE[g[0]]);
+      if (o.absoluto) quien.appendChild(el('span', 'reparto__suma', fmt(escrito(g[0] === REF ? 0 : 1, xs))));
+      fila.appendChild(quien);
+      const barra = el('div', 'reparto__barra');
+      if (o.absoluto) barra.style.width = (suma(xs) / tope * 100).toFixed(1) + '%';
       barra.setAttribute('role', 'img');
       barra.setAttribute('aria-label', NOMBRE[g[0]] + ': ' + partes.map(function (p, i) {
         return p.toLowerCase() + ' ' + fmt(xs[i]);
@@ -329,14 +342,33 @@
         s.dataset.i = i;
         barra.appendChild(s);
       });
-      fila.appendChild(barra);
+      if (o.absoluto && o.media) {
+        /* La pista, a todo lo ancho, con la marca de la media encima de la barra. */
+        const pista = el('div', 'reparto__pista');
+        pista.appendChild(barra);
+        const marca = el('span', 'reparto__media');
+        marca.style.left = (suma(o.media[1]) / tope * 100).toFixed(1) + '%';
+        marca.title = o.media[0] + ': ' + fmt(escrito(2, o.media[1]));
+        pista.appendChild(marca);
+        fila.appendChild(pista);
+      } else fila.appendChild(barra);
       cont.appendChild(fila);
     });
-    const t = el('table', 'reparto__tabla');
+    if (o.absoluto && o.media) {
+      const ley = el('p', 'reparto__ley');
+      ley.appendChild(el('i', 'reparto__ley-marca'));
+      ley.appendChild(document.createTextNode(o.media[0] + ': ' + fmt(escrito(2, o.media[1]))));
+      cont.appendChild(ley);
+    }
+    const t = el('table', 'reparto__tabla' + (o.media ? ' reparto__tabla--tres' : ''));
     const cab = el('tr');
     cab.appendChild(el('th', null, ''));
     cab.appendChild(el('th', 'reparto__th--referencia', corto(REF)));
     cab.appendChild(el('th', null, corto(AQUI)));
+    if (o.media) {
+      const th = el('th', 'reparto__th--media', o.media[2] || o.media[0]);
+      cab.appendChild(th);
+    }
     const thead = el('thead');
     thead.appendChild(cab);
     t.appendChild(thead);
@@ -348,20 +380,32 @@
       th.scope = 'row';
       th.appendChild(el('i', 'reparto__marca reparto__s--' + i));
       th.appendChild(document.createTextNode(p));
+      if (o.detalle) th.appendChild(el('span', 'reparto__detalle', o.detalle[i]));
       tr.appendChild(th);
       tr.appendChild(el('td', 'reparto__td--referencia', fmt(vr[i])));
       tr.appendChild(el('td', null, fmt(va[i])));
+      if (o.media) tr.appendChild(el('td', 'reparto__td--media', fmt(o.media[1][i])));
       tb.appendChild(tr);
     });
+    if (o.total) {
+      const tr = el('tr', 'reparto__total');
+      const th = el('th', null, o.total);
+      th.scope = 'row';
+      tr.appendChild(th);
+      tr.appendChild(el('td', 'reparto__td--referencia', fmt(escrito(0, vr))));
+      tr.appendChild(el('td', null, fmt(escrito(1, va))));
+      if (o.media) tr.appendChild(el('td', 'reparto__td--media', fmt(escrito(2, o.media[1]))));
+      tb.appendChild(tr);
+    }
     t.appendChild(tb);
     cont.appendChild(t);
-    tipReparto(cont, partes, vr, va, fmt);
+    tipReparto(cont, partes, vr, va, fmt, o.media);
   }
 
   /* Al pasar el ratón o el dedo por una parte: el recuadro con esa parte en
      las dos ciudades, como el de los gráficos de líneas, y la misma parte
      marcada en las dos barras y en la tabla. */
-  function tipReparto(cont, partes, vr, va, fmt) {
+  function tipReparto(cont, partes, vr, va, fmt, media) {
     const tip = el('div', 'graf__tip reparto__tip');
     tip.hidden = true;
     tip.setAttribute('aria-hidden', 'true');
@@ -387,6 +431,12 @@
           p.appendChild(el('b', null, fmt(g[2][i])));
           tip.appendChild(p);
         });
+        if (media) {
+          const p = el('p', 'graf__tip-f reparto__tip-media');
+          p.appendChild(el('span', null, media[2] || media[0]));
+          p.appendChild(el('b', null, fmt(media[1][i])));
+          tip.appendChild(p);
+        }
         marcar(i);
       }
       tip.hidden = false;
@@ -969,33 +1019,35 @@
 
   /* ── Las cuentas del ayuntamiento ─────────────────────────────────── */
 
+  /* El cartel de una serie con «al año» (gasto, inversión): las dos ciudades y lo que
+     Parla tendría al ritmo de la otra. Sin cartel (undefined) si se quedaría igual. */
+  function cartelAnual(s, id, seccion, antes, enlace) {
+    if (anual(s).igual) return undefined;
+    return { id: id, enlace: enlace, datos: function () {
+      const cifra = cifraDe(s);
+      const medias = [];
+      if (s.mediaRegional != null) medias.push({ q: s.refNombre, v: cifra(s.mediaRegional) + '\u00a0€ por vecino' });
+      if (s.mediaSinCapital != null) medias.push({ q: 'Sin Madrid capital', v: cifra(s.mediaSinCapital) + '\u00a0€ por vecino' });
+      return {
+        pre: 'Parla frente a ' + NOMBRE[AQUI] + ' · ' + seccion,
+        antes: antes,
+        dos: window.CARTEL.frente(NOMBRE, REF, AQUI, function (id) { return cifra(s.valores[id]); }, anual(s).dif > 0),
+        que: 'euros por vecino al año',
+        sub: fraseAnual(s),
+        cajas: medias.concat([{ q: 'Fuente', v: ((s.pieCiudad && s.pieCiudad[AQUI]) || s.pie) + '. ' + fuenteLinea(s.fuenteId) }])
+      };
+    } };
+  }
+
   function ayuntamiento() {
-    const fs = ['inversion', 'gasto', 'servicios-sociales', 'comunidad', 'deuda'].map(desdeDinero);
+    /* La inversión (la serie «Lo que construye» de la portada) va más abajo, en las
+       huellas de la deuda, con su id y su cartel de siempre: una sola vez en la página. */
+    const fs = ['gasto', 'servicios-sociales', 'comunidad', 'deuda'].map(desdeDinero);
     const deuda = serieDinero('deuda');
-    /* Lo que construye y lo que gasta: como en la portada, sin cartel si
-       Parla se quedaría prácticamente igual. */
-    [[0, 'inversion', 'Lo que construye', 'Lo que invierte cada ayuntamiento',
-      function (n) { return 'Lo que construye el ayuntamiento en Parla y en ' + n; }],
-    [1, 'gasto', 'Lo que gasta', 'Lo que gasta cada ayuntamiento',
-      function (n) { return 'Lo que gasta el ayuntamiento en Parla y en ' + n; }]].forEach(function (x) {
-      const f = fs[x[0]], s = f.serie;
-      if (anual(s).igual) return;
-      f.cartel = { id: x[1], enlace: x[4], datos: function () {
-        const cifra = cifraDe(s);
-        const medias = [];
-        if (s.mediaRegional != null) medias.push({ q: s.refNombre, v: cifra(s.mediaRegional) + '\u00a0€ por vecino' });
-        if (s.mediaSinCapital != null) medias.push({ q: 'Sin Madrid capital', v: cifra(s.mediaSinCapital) + '\u00a0€ por vecino' });
-        return {
-          pre: 'Parla frente a ' + NOMBRE[AQUI] + ' · ' + x[2],
-          antes: x[3],
-          dos: window.CARTEL.frente(NOMBRE, REF, AQUI, function (id) { return cifra(s.valores[id]); }, anual(s).dif > 0),
-          que: 'euros por vecino al año',
-          sub: fraseAnual(s),
-          cajas: medias.concat([{ q: 'Fuente', v: ((s.pieCiudad && s.pieCiudad[AQUI]) || s.pie) + '. ' + fuenteLinea(s.fuenteId) }])
-        };
-      } };
-    });
-    fs[4].cartel = { id: 'deuda', enlace: function (n) { return 'La deuda del ayuntamiento de Parla y la del de ' + n; }, datos: function () {
+    /* Lo que gasta: como en la portada, sin cartel si Parla se quedaría prácticamente igual. */
+    fs[0].cartel = cartelAnual(fs[0].serie, 'gasto', 'Lo que gasta', 'Lo que gasta cada ayuntamiento',
+      function (n) { return 'Lo que gasta el ayuntamiento en Parla y en ' + n; });
+    fs[3].cartel = { id: 'deuda', enlace: function (n) { return 'La deuda del ayuntamiento de Parla y la del de ' + n; }, datos: function () {
       const total = function (id) { return { q: NOMBRE[id], v: enEuros(deuda.saldoEuros[id], false) + ' en total', ref: id === REF }; };
       return datosCuenta({
         seccion: 'La deuda del ayuntamiento', antes: 'Deuda viva de cada ayuntamiento', mejor: 'menos',
@@ -1008,7 +1060,7 @@
        línea de debajo lo que ya dice la nota de la ficha, contando también los
        fondos del Estado y de la Unión Europea. */
     {
-      const f = fs[3], s = f.serie;
+      const f = fs[2], s = f.serie;
       f.cartel = { id: 'comunidad', enlace: function (n) { return 'Lo que pone la Comunidad para invertir en Parla y en ' + n; },
         datos: function () {
           const cifra = cifraDe(s);
@@ -1028,6 +1080,7 @@
       impuestosAqui: entero(imp[AQUI]), impuestosRef: entero(imp[REF])
     });
     cuentas();
+    enQueGasta();
   }
 
   /* ── Lo que paga un vecino ───────────────────────────────────────────
@@ -1276,6 +1329,246 @@
           });
         }) }
     ]);
+  }
+
+  /* ── En qué gasta el ayuntamiento, por vecino ─────────────────────────
+     Las seis áreas de gasto de la clasificación por programas (Orden
+     EHA/3565/2008): cada barra mide el gasto total de su ciudad, partida por
+     áreas, y la raya marca la media de la Comunidad sin Madrid capital. Las
+     filas, de mayor a menor (media de las dos ciudades). Debajo, las huellas
+     de la deuda, todas con el mismo peso. */
+  const AREAS = [
+    ['Pagar la deuda', 'intereses y devolución de préstamos (área 0, deuda pública)'],
+    ['Servicios básicos', 'policía, calles, agua, basuras, limpieza, alumbrado, parques (área 1, servicios públicos básicos)'],
+    ['Servicios sociales y empleo', 'atención social, ayudas, empleo (área 2, protección y promoción social)'],
+    ['Educación, cultura y deporte', 'colegios, cultura, fiestas, deporte, salud (área 3, bienes públicos preferentes)'],
+    ['Transporte y economía', 'transporte público, comercio, industria (área 4, actuaciones de carácter económico)'],
+    ['Funcionamiento del ayuntamiento', 'gobierno, administración, cobro de impuestos, intereses por pagar tarde (área 9, actuaciones de carácter general)']
+  ];
+  /* «a, b y c». */
+  function yLista(xs) { return xs.length > 1 ? xs.slice(0, -1).join(', ') + ' y ' + xs[xs.length - 1] : xs[0]; }
+  /* La cifra de un año en los desgloses: entera de 10 para arriba y con un decimal por
+     debajo, la misma regla en todas las fichas; lo que no llega a 0,1, «menos de 0,1». */
+  function cifraAnio(v) {
+    if (v === 0) return '0';
+    const r = Math.round(v * 10) / 10;
+    if (Math.abs(r) >= 10) return entero(v);
+    return r === 0 ? 'menos de 0,1' : num(r, 1);
+  }
+  /* «Parla: 4,2 € en 2021, 80 en 2022 y 9,5 en 2024», el euro solo en la primera cifra. Con dos
+     años o más en cero, «0,8 € en 2022, 25 en 2025 y nada los demás años»; todo en cero, `nada`. */
+  function porAnios(nombre, obj, nada) {
+    const as = Object.keys(obj);
+    const cero = as.filter(function (a) { return obj[a] === 0; });
+    if (cero.length === as.length) return nombre + (nada || ': 0\u00a0€ todos los años');
+    const junta = cero.length >= 2;
+    const usar = junta ? as.filter(function (a) { return obj[a] !== 0; }) : as;
+    const partes = usar.map(function (a, i) { return cifraAnio(obj[a]) + (i === 0 ? ' €' : '') + ' en ' + a; });
+    return nombre + ': ' + (junta ? partes.join(', ') + ' y nada los demás años' : yLista(partes));
+  }
+  function enQueGasta() {
+    const caja = $('#en-que-gasta');
+    if (!C[REF].cuentas || !C[REF].cuentas.areas || !C[AQUI].cuentas || !E.media.sin_capital.areas) { caja.hidden = true; return; }
+    caja.hidden = false;
+    const k = function (id) { return C[id].cuentas; };
+    const sin = E.media.sin_capital, con = E.media.con_capital;
+    const eur = function (v) { return eurHab(v) + ' €'; };
+    const serie = serieDinero('gasto');
+    const total = function (id) { return serie && serie.valores[id] != null ? serie.valores[id] : k(id).gasto; };
+    const mediaTotal = serie && serie.mediaSinCapital != null ? serie.mediaSinCapital : sin.gasto_total;
+    const esPozuelo = AQUI === 'pozuelo';
+    /* De mayor a menor, por lo que gastan de media las dos ciudades. */
+    const orden = AREAS.map(function (x, i) { return i; }).sort(function (a, b) {
+      return (k(REF).areas[b] + k(AQUI).areas[b]) - (k(REF).areas[a] + k(AQUI).areas[a]);
+    });
+    const ord = function (xs) { return orden.map(function (i) { return xs[i]; }); };
+    const deuda = function (id) { return k(id).areas[0]; };
+
+    $('#en-que-gasta-txt').textContent = 'Cada barra es todo lo que gasta el ayuntamiento al año por vecino, partido en seis áreas (media de 2021 a 2024' +
+      (esPozuelo ? '; en Pozuelo de Alarcón, de 2021 y 2024' : '') + '). Para pagar la deuda, Parla pone ' + eur(deuda(REF)) + '; ' +
+      NOMBRE[AQUI] + ', ' + eur(deuda(AQUI)) + ', y la media de la Comunidad sin Madrid capital, ' + eur(sin.areas[0]) +
+      '. Lo que Parla paga por su deuda no se sale de lo normal; la deuda se nota en otras cuentas, las de más abajo.';
+
+    reparto('#en-que-gasta-reparto', ord(AREAS.map(function (x) { return x[0]; })),
+      function (id) { return ord(k(id).areas); }, eur, {
+        absoluto: true,
+        media: ['Media de la Comunidad sin Madrid capital', ord(sin.areas), 'Sin la capital'],
+        detalle: ord(AREAS.map(function (x) { return x[1]; })),
+        total: 'Todo el gasto',
+        totales: [total(REF), total(AQUI), mediaTotal]
+      });
+
+    /* La cautela: tres áreas dependen de dónde apunte cada uno el gasto. El transporte
+       público (política 44) de Parla es el tranvía (herramientas/economia/fuentes/transporte.md);
+       los años, en el método. */
+    const nota = $('#en-que-gasta-nota');
+    vaciar(nota);
+    const tp = function (id) { return k(id).transporte; };
+    let tranvia = '';
+    if (tp(REF) && tp(AQUI)) {
+      const otra = tp(AQUI).media === 0 ? NOMBRE[AQUI] + ', nada' : NOMBRE[AQUI] + ', ' + eur(tp(AQUI).media);
+      tranvia = 'En transporte público, Parla pone ' + eur(tp(REF).media) + ' por vecino: es el tranvía, que paga el ayuntamiento; ' +
+        otra + '. ' + (AQUI === 'pinto'
+        ? 'Pinto lleva a «Transporte y economía» sus calles, que otras ciudades apuntan en «Servicios básicos». '
+        : 'Otras ciudades apuntan en «Transporte y economía» cosas distintas: Pinto, por ejemplo, sus calles. ');
+    }
+    nota.appendChild(document.createTextNode(
+      'Cada ayuntamiento decide en qué área apunta cada gasto, así que «Servicios básicos», «Transporte y economía» y ' +
+      '«Funcionamiento del ayuntamiento» se comparan con cautela; el total sí se compara tal cual. ' + tranvia +
+      'Gasto hecho (obligaciones reconocidas) del ayuntamiento y sus organismos autónomos, por habitante a 1 de enero de 2025. '));
+    ['conprel', 'tranvia'].forEach(function (id, i) {
+      const f = fuente(id);
+      if (!f || (id === 'tranvia' && !tranvia)) return;
+      const a = el('a', null, (i ? '; ' : 'Fuentes: ') + f.t.replace(' · ', ', '));
+      a.href = f.url; a.target = '_blank'; a.rel = 'noopener';
+      nota.appendChild(a);
+    });
+    nota.appendChild(document.createTextNode('.'));
+
+    const bot = $('#en-que-gasta-botones');
+    vaciar(bot);
+    if (window.CARTEL) {
+      bot.appendChild(cartel('en-que-gasta', 'En qué gasta el ayuntamiento', function () {
+        return {
+          pre: 'Parla frente a ' + NOMBRE[AQUI] + ' · En qué gasta el ayuntamiento',
+          antes: 'Lo que gasta cada ayuntamiento por vecino',
+          filas: { quien: [NOMBRE[REF], NOMBRE[AQUI]], filas: [
+            { q: 'Todo el gasto', v: [eurHab(total(REF)), eurHab(total(AQUI))] },
+            { q: 'Pagar la deuda (intereses y devolución de préstamos)', v: [eurHab(deuda(REF)), eurHab(deuda(AQUI))] }] },
+          que: 'euros por vecino al año',
+          sub: 'Media de 2021 a 2024' + (esPozuelo ? ' (Pozuelo de Alarcón, de 2021 y 2024)' : '') +
+            '. Lo que Parla paga por su deuda no se sale de lo normal; la deuda se nota en otras cuentas.',
+          cajas: [{ q: 'Media de la Comunidad sin Madrid capital', v: eur(mediaTotal) + ' de gasto y ' + eur(sin.areas[0]) + ' para la deuda' },
+            { q: 'Fuente', v: fuenteLinea('conprel') }]
+        };
+      }));
+      bot.appendChild(window.CARTEL.enlace({
+        url: function () { return RUTAS ? RAIZ_WEB + AQUI + '/en-que-gasta/' : 'economia.html?ir=en-que-gasta#' + AQUI; },
+        titulo: function () { return 'En qué gasta el ayuntamiento de Parla y el de ' + NOMBRE[AQUI]; }
+      }));
+    }
+
+    huellas(k, sin, con, eur, esPozuelo);
+  }
+
+  /* Las huellas de la deuda: fichas de la casa, con las dos medias de la Comunidad. La
+     inversión lleva el id y el cartel de la serie «Lo que construye» (dinero-inversion,
+     /ciudad/inversion/), que antes iba también arriba: así sale una sola vez y los enlaces
+     ya compartidos siguen llegando. Las notas: el puesto entre las once (no se ve en las
+     barras), el desglose año a año de las dos ciudades y, si hace falta, una frase más. */
+  function huellas(k, sin, con, eur, esPozuelo) {
+    const medias = function (c) { return [['Media de la Comunidad', con[c]], ['Sin la capital', sin[c]]]; };
+    const media = esPozuelo ? ' (Pozuelo de Alarcón, media de 2021 y 2024)' : '';
+    const millones = function (e) { return num(e / 1e6, 1); };
+    /* Un campo de cada año, de las dos ciudades: «Año a año, Parla: …; Getafe: …». */
+    const anios = function (id, campo) {
+      const an = k(id).anios, o = {};
+      Object.keys(an).forEach(function (a) { o[a] = an[a][campo]; });
+      return o;
+    };
+    const desglose = function (campo, nada) {
+      return 'Año a año, ' + porAnios(NOMBRE[REF], anios(REF, campo), nada) + '; ' + porAnios(NOMBRE[AQUI], anios(AQUI, campo), nada) + '.';
+    };
+    const conCartel = function (id, enlace, seccion, antes, v, mejor, sub, pieTxt, mediaSin) {
+      return { id: id, enlace: function (n) { return enlace + n; }, datos: function () {
+        return datosCuenta({
+          seccion: seccion, antes: antes, mejor: mejor, v: v, sub: sub(),
+          cajas: (mediaSin != null ? [{ q: 'Sin Madrid capital', v: eurHab(mediaSin) + ' € por vecino' }] : [])
+            .concat([{ q: 'Fuente', v: pieTxt[0] + '. ' + fuenteLinea(pieTxt[1] || 'conprel') }])
+        });
+      } };
+    };
+    const demora = function (id) { return k(id).demora; };
+    const prest = function (id) { return k(id).prestamosSuma; };
+    const inv = function (id) { return k(id).inversion; };
+    const PIE_DEMORA = 'Intereses por pagar tarde facturas o sentencias y otros gastos financieros, por habitante (intereses de demora), media de 2021 a 2024' + media;
+    const PIE_PREST = 'Préstamos recibidos por habitante (pasivos financieros), suma de 2021 a 2024' + (esPozuelo ? ' (Pozuelo de Alarcón, solo 2021 y 2024)' : '');
+    const PIE_INV = 'Obra nueva, reformas y equipamiento, por habitante (inversión real), media de 2021 a 2024' + media;
+    const rem = k(REF).anios;
+    const sInv = serieDinero('inversion');
+    const aInv = sInv && sInv.alAnio ? anual(sInv) : null;
+    const fs = [
+      { id: 'huella-demora', titulo: 'Lo que paga por pagar tarde', sentido: 'menos',
+        pie: PIE_DEMORA, medias: medias('g3_art35_intereses_demora_otros'),
+        v: demora, fmt: eur,
+        nota: puesto(demora) + ' ' + desglose('demora') + ' Lo de Parla en 2022 son ' + millones(rem['2022'].demoraEuros) + ' millones de euros.',
+        fuentes: ['conprel'],
+        cartel: conCartel('demora', 'Lo que paga por pagar tarde el ayuntamiento de Parla y el de ', 'Lo que paga por pagar tarde',
+          'Intereses por pagar tarde', demora, 'menos', function () { return puesto(demora); }, [PIE_DEMORA],
+          sin.g3_art35_intereses_demora_otros) },
+      { id: 'huella-prestamos', titulo: 'Los préstamos que pide',
+        pie: PIE_PREST, medias: [['Media de la Comunidad', con.prestamosSuma], ['Sin la capital', sin.prestamosSuma]],
+        v: prest, fmt: eur,
+        nota: puesto(prest) + ' ' + desglose('prestamos', ' no pidió ninguno') +
+          ' Mientras, lo que le faltaba en caja a Parla bajó de ' + num(-rem['2021'].remanenteEuros / 1e6, 0) + ' a ' +
+          num(-rem['2023'].remanenteEuros / 1e6, 0) + ' millones de euros de 2021 a 2023: se deduce que buena parte de los préstamos ' +
+          'fue a pagar deudas atrasadas. La cuenta recoge también préstamos que sustituyen a otros (refinanciación).',
+        fuentes: ['conprel'],
+        cartel: conCartel('prestamos', 'Los préstamos que pide el ayuntamiento de Parla y el de ', 'Los préstamos que pide',
+          'Préstamos recibidos de 2021 a 2024', prest, null, function () {
+            return 'Sumados los cuatro años. Parla recibió ' + num(rem['2022'].prestamosEuros / 1e6, 0) + ' millones de euros en 2022 y ' +
+              num(rem['2023'].prestamosEuros / 1e6, 0) + ' en 2023.';
+          }, [PIE_PREST], sin.prestamosSuma) },
+      { id: 'dinero-inversion', titulo: 'Lo que invierte', sentido: 'mas',
+        pie: PIE_INV, medias: medias('g6_inversion'),
+        /* La frase de arriba, como la de «Lo que gasta cada ayuntamiento». */
+        titular: aInv ? (aInv.igual
+          ? 'Con ' + sInv.alAnio.con + ' de ' + NOMBRE[AQUI] + ', Parla se quedaría prácticamente igual.'
+          : 'Con ' + sInv.alAnio.con + ' de ' + NOMBRE[AQUI] + ', Parla ' + sInv.alAnio.verbo + ' <span class="cifra">' +
+            enEuros(Math.abs(aInv.dif)) + '</span> ' + (aInv.dif > 0 ? 'más' : 'menos') + ' al año.') : null,
+        v: inv, fmt: eur,
+        nota: puesto(inv) + ' ' + desglose('inversion'),
+        fuentes: ['conprel'],
+        cartel: sInv ? cartelAnual(sInv, 'inversion', 'Lo que invierte', 'Lo que invierte cada ayuntamiento',
+          function (n) { return 'Lo que invierte el ayuntamiento de Parla y el de ' + n; }) : undefined }
+    ];
+    /* Lo que el Estado se queda de la participación en sus tributos para cobrarse deudas
+       (compensación de deudas y otras retenciones de las entregas a cuenta): solo si hay
+       dato. Va aparte de «Pagar la deuda» (lo dice el método): puede estar ya en los capítulos 3 y 9. */
+    const ret = function (id) { return k(id).retenciones ? k(id).retenciones.media : null; };
+    if (ret(REF) != null && ret(AQUI) != null) {
+      const PIE_RET = 'Parte de los impuestos del Estado que le tocaban al ayuntamiento y no le llegaron, por habitante ' +
+        '(retenciones de la participación en los tributos del Estado), media de 2021 a 2024';
+      /* Los meses en que le retuvieron la mitad de cada pago: «todo 2021 y 2022, 9 meses de 2023 y 3 de 2025». */
+      const meses = function (id) {
+        const an = k(id).retenciones.anios;
+        const grupos = [];
+        Object.keys(an).filter(function (a) { return an[a].mitad; }).forEach(function (a) {
+          const g = grupos[grupos.length - 1];
+          if (g && g.n === an[a].mitad) g.as.push(a); else grupos.push({ n: an[a].mitad, as: [a] });
+        });
+        let primero = true;
+        return yLista(grupos.map(function (g) {
+          if (g.n === 12) return 'todo ' + yLista(g.as);
+          const t = g.n + (primero ? (g.n === 1 ? ' mes' : ' meses') : '') + ' de ' + yLista(g.as);
+          primero = false;
+          return t;
+        }));
+      };
+      /* Por vecino; lo que no llega a un céntimo por vecino pero no es cero, «menos de 0,1». */
+      const porVecino = function (id) {
+        const an = k(id).retenciones.anios, o = {};
+        Object.keys(an).forEach(function (a) { o[a] = an[a].hab || (an[a].euros > 0 ? 0.001 : 0); });
+        return o;
+      };
+      const mitadRef = meses(REF), mitadAqui = meses(AQUI);
+      const ultimo = Object.keys(k(REF).retenciones.anios).pop();
+      fs.push({ id: 'huella-pie', titulo: 'Lo que el Estado se queda para cobrarse deudas', sentido: 'menos',
+        pie: PIE_RET, v: ret, fmt: eur,
+        nota: puesto(ret) +
+          (mitadRef ? ' A Parla le retuvieron la mitad de cada pago mensual (el porcentaje que fija la ley por norma general): ' + mitadRef +
+            (mitadAqui ? '; a ' + NOMBRE[AQUI] + ', ' + mitadAqui : '') + '.' : '') +
+          ' Año a año, ' + porAnios(NOMBRE[REF], porVecino(REF)) + ' (' + ultimo + ' no entra en la media); ' +
+          porAnios(NOMBRE[AQUI], porVecino(AQUI)) + '. La fuente no dice a quién se debía (puede ser Hacienda, la Seguridad Social ' +
+          'o un préstamo del Estado), y no hay media de la Comunidad.',
+        fuentes: ['pie'],
+        cartel: conCartel('pie-retenida', 'Lo que el Estado le retiene al ayuntamiento de Parla y al de ',
+          'Lo que el Estado se queda para cobrarse deudas', 'Lo que el Estado retiene a cada ayuntamiento para cobrarse deudas',
+          ret, 'menos', function () { return puesto(ret) + ' Media de 2021 a 2024.'; },
+          ['Retenciones de la participación en los tributos del Estado, media de 2021 a 2024', 'pie'], null) });
+    }
+    $('#huellas-txt').textContent = 'Donde sí se nota la deuda: ' + LETRA[fs.length] + ' cuentas, con el mismo peso.';
+    fichas('#huellas-fichas', fs);
   }
 
   /* ── Las fuentes del método ───────────────────────────────────────── */

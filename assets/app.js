@@ -1225,7 +1225,7 @@
     const imp = D.contexto.impuestosDirectos;
     $('#dinero-cierre').textContent = texto(D.contexto.dineroNota, {
       impuestosAqui: entero(imp[AQUI]), impuestosRef: entero(imp[REF])
-    });
+    }) + ' ' + D.contexto.dineroNotaPortada;
     /* La cifra de impuestos también lleva su fuente. Se rehace en cada pintada. */
     const viejo = $('#dinero-cierre-fuente');
     if (viejo) viejo.parentNode.removeChild(viejo);

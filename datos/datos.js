@@ -1675,7 +1675,10 @@ window.DATOS = (function () {
       pozuelo: 733,
       majadahonda: 518
     },
-    dineroNota: 'En impuestos directos, sobre todo el IBI, {ref} ingresa {impuestosRef}\u00a0€ por habitante y {aqui}, {impuestosAqui}. Con menos ingresos propios hay menos margen para gastar e invertir. Estas cifras no dicen cuánto de la inversión que falta se debe a la financiación y cuánto al pago de la deuda.'
+    /* El cierre de las fichas del dinero, en la portada y en economia.html. La última frase
+       solo va en la portada: en economia.html la inversión y la deuda siguen más abajo. */
+    dineroNota: 'En impuestos directos, sobre todo el IBI, {ref} ingresa {impuestosRef}\u00a0€ por habitante y {aqui}, {impuestosAqui}. Con menos ingresos propios hay menos margen para gastar e invertir.',
+    dineroNotaPortada: 'Estas cifras no dicen cuánto de la inversión que falta se debe a la financiación y cuánto al pago de la deuda.'
   };
 
   /* La deuda es contexto económico y nunca entra en indicadores ni en el

@@ -1,0 +1,7037 @@
+{
+ "_meta": {
+  "extraido": "2026-12-03",
+  "campos_por_mes": [
+   "bruto",
+   "reintegros_liquidaciones",
+   "retencion_compensacion_deudas",
+   "otras_retenciones",
+   "retencion_art36",
+   "liquido"
+  ],
+  "fuentes": {
+   "pagina": "https://www.hacienda.gob.es/es-es/cdi/paginas/sistemasfinanciaciondeuda/informacioneells/datosfinanciacionel.aspx",
+   "ficheros_mensuales": {
+    "2021-01": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2021/entrega_a_cuenta_mensual_2021_01.xls",
+    "2021-02": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2021/entrega-a-cuenta-mensual-2021-02.xls",
+    "2021-03": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2021/entrega-a-cuenta-mensual-2021-03.xls",
+    "2021-04": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2021/entrega-a-cuenta-mensual-2021-04.xls",
+    "2021-05": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2021/entrega-a-cuenta-mensual-2021-05.xls",
+    "2021-06": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2021/entrega-a-cuenta-mensual-2021-06.xlsx",
+    "2021-07": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2021/entrega-a-cuenta-mensual-2021-07.xls",
+    "2021-08": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2021/entrega-a-cuenta-mensual-2021-08.xls",
+    "2021-09": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2021/entrega-a-cuenta-mensual-2021-09.xls",
+    "2021-10": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2021/entrega-a-cuenta-mensual-2021-10.xls",
+    "2021-11": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2021/entrega-a-cuenta-mensual-2021-11.xls",
+    "2021-12": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2021/entrega-a-cuenta-mensual-2021-12.xls",
+    "2022-01": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2022/entrega-a-cuenta-mensual-2022-01.xls",
+    "2022-02": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2022/entrega-a-cuenta-mensual-2022-02.xls",
+    "2022-03": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2022/entrega-a-cuenta-mensual-2022-03.xls",
+    "2022-04": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2022/entrega-a-cuenta-mensual-2022-04.xls",
+    "2022-05": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2022/entrega-a-cuenta-mensual-2022-05.xls",
+    "2022-06": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2022/entrega-a-cuenta-mensual-2022-06.xls",
+    "2022-07": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2022/entrega-a-cuenta-mensual-2022-07.xls",
+    "2022-08": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2022/entrega-a-cuenta-mensual-2022-08.xls",
+    "2022-09": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2022/entrega-a-cuenta-mensual-2022-09.xls",
+    "2022-10": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2022/entrega-a-cuenta-mensual-2022-10.xls",
+    "2022-11": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2022/entrega-a-cuenta-mensual-2022-11.xlsx",
+    "2022-12": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2022/entrega-a-cuenta-mensual-2022-12.xls",
+    "2023-01": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2023/entrega-a-cuenta-mensual-2023-01.xls",
+    "2023-02": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2023/entrega-a-cuenta-mensual-2023-02.xls",
+    "2023-03": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2023/entrega-a-cuenta-mensual-2023-03.xls",
+    "2023-04": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2023/entrega-a-cuenta-mensual-2023-04.xlsx",
+    "2023-05": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2023/entrega-a-cuenta-mensual-2023-05.xlsx",
+    "2023-06": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2023/entrega-a-cuenta-mensual-2023-06.xls",
+    "2023-07": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2023/entrega-a-cuenta-mensual-2023-07.xlsx",
+    "2023-08": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2023/entrega-a-cuenta-mensual-2023-08.xlsx",
+    "2023-09": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2023/entrega-a-cuenta-mensual-2023-09.xlsx",
+    "2023-10": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2023/entrega-a-cuenta-mensual-2023-10.xlsx",
+    "2023-11": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2023/entrega-a-cuenta-mensual-2023-11.xlsx",
+    "2023-12": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2023/entrega-a-cuenta-mensual-2023-12.xlsx",
+    "2024-01": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2024/entrega-a-cuenta-mensual-2024-01.xls",
+    "2024-02": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2024/entrega-a-cuenta-mensual-2024-02.xlsx",
+    "2024-03": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2024/entrega-a-cuenta-mensual-2024-03.xlsx",
+    "2024-04": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2024/entrega-a-cuenta-mensual-2024-04.xlsx",
+    "2024-05": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2024/entrega-a-cuenta-mensual-2024-05.xlsx",
+    "2024-06": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2024/entrega-a-cuenta-mensual-2024-06.xlsx",
+    "2024-07": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2024/entrega-a-cuenta-mensual-2024-07.xlsx",
+    "2024-08": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2024/entrega-a-cuenta-mensual-2024-08.xls",
+    "2024-09": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2024/entrega-a-cuenta-mensual-2024-09.xlsx",
+    "2024-10": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2024/entrega-a-cuenta-mensual-2024-10.xlsx",
+    "2024-11": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2024/entrega-a-cuenta-mensual-2024-11.xlsx",
+    "2024-12": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2024/entrega-a-cuenta-mensual-2024-12.xlsx",
+    "2025-01": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2025/entrega-a-cuenta-mensual-2025-01.xlsx",
+    "2025-02": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2025/entrega-a-cuenta-mensual-2025-02.xlsx",
+    "2025-03": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2025/entrega-a-cuenta-mensual-2025-03.xlsx",
+    "2025-04": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2025/entrega-a-cuenta-mensual-2025-04.xlsx",
+    "2025-05": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2025/entrega-a-cuenta-mensual-2025-05.xlsx",
+    "2025-06": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2025/entrega-a-cuenta-mensual-2025-06.xlsx",
+    "2025-07": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2025/entrega-a-cuenta-mensual-2025-07.xlsx",
+    "2025-08": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2025/entrega-a-cuenta-mensual-2025-08.xls",
+    "2025-09": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2025/entrega-a-cuenta-mensual-2025-09.xlsx",
+    "2025-10": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2025/entrega-a-cuenta-mensual-2025-10.xlsx",
+    "2025-11": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2025/entrega-a-cuenta-mensual-2025-11.xlsx",
+    "2025-12": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2025/entrega-a-cuenta-mensual-2025-12.xlsx"
+   },
+   "poblacion": "fuentes/cuentas.json, poblacion_ine_2025 (INE, Padrón a 1-1-2025)"
+  },
+  "controles": [
+   "majadahonda 2022-02: la columna «teórica» (102336.39) no es la suma de las entregas brutas (1529443.84); se usa la suma",
+   "pinto 2022-02: la columna «teórica» (200925.67) no es la suma de las entregas brutas (1160159.69); se usa la suma"
+  ],
+  "notas": [
+   "Fuente: ficheros mensuales «Entregas a cuenta participación en tributos del Estado» de la SGFAL (Hacienda). Cada mes: entrega teórica (bruto), reintegros, retención por compensación de deudas, otras retenciones, retención del art. 36 de la Ley 2/2011 y líquido pagado. Año = suma de los 12 meses.",
+   "Solo entregas a cuenta. No incluye la liquidación definitiva anual de la PIE (se paga o se cobra aparte, en otro momento) ni retenciones que Hacienda aplique sobre ella.",
+   "reintegros_liquidaciones NO es deuda nueva: es la devolución a plazos (hasta 240 meses) de lo que se cobró de más en liquidaciones definitivas negativas (2008, 2009, 2013 y, desde 2022, 2020). Se da aparte.",
+   "retencion_compensacion_deudas: la fuente no la desglosa. Es la compensación del art. 4 / DA 4.ª TRLRHL de deudas firmes con el Estado y sus organismos: Agencia Tributaria, Seguridad Social, préstamos del Fondo de Financiación a Entidades Locales / pago a proveedores no atendidos, reintegros de subvenciones… Para saber qué acreedor, hay que pedirlo (transparencia) o verlo en la aplicación de consulta con usuario de la entidad local.",
+   "Parla, enero 2021-junio 2023: la compensación de deudas es exactamente el 50 % del bruto cada mes, el tope de retención que fijan las leyes de presupuestos: la deuda pendiente era mayor que lo retenible. Se corta en julio-agosto de 2023 (0 € todo 2024) y vuelve en junio y octubre-diciembre de 2025 (50 % otra vez).",
+   "Ojo al sumar con cuentas.json: lo retenido paga deuda, pero no tiene por qué aparecer en los capítulos 3 y 9 de la liquidación (puede ir como operación no presupuestaria o como menor ingreso). No sumar a deuda_3_mas_9 sin comprobar cómo lo contabiliza cada ayuntamiento.",
+   "otras_retenciones: tampoco se desglosan en la fuente (embargos judiciales u otras retenciones acordadas).",
+   "retencion_art36: retención temporal por no enviar a Hacienda la liquidación del presupuesto (art. 36 Ley 2/2011). Se devuelve al cumplir. No entra en la fórmula del líquido del fichero; se da aparte y no se suma a retenciones.",
+   "retenciones_deuda = compensación de deudas + otras retenciones (lo que sí es deuda que se cobra el Estado o terceros). retenciones_totales = retenciones_deuda + reintegros.",
+   "Por habitante: población INE a 1-1-2025 (poblacion_ine_2025 de cuentas.json), la misma todos los años. media_2021_2024 = media simple de 2021-2024. 2025 se da aparte, sin entrar en la media.",
+   "Régimen: Pinto y Majadahonda están en el sistema general (variables), los otros nueve en el de cesión de impuestos. El bruto no se compara bien entre regímenes; las retenciones sí."
+  ]
+ },
+ "parla": {
+  "ine": "28106",
+  "regimen": "cesion",
+  "poblacion_ine_2025": 137471,
+  "anios_media": [
+   "2021",
+   "2022",
+   "2023",
+   "2024"
+  ],
+  "por_anio": {
+   "2021": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 12,
+    "euros": {
+     "bruto": 25614816.96,
+     "reintegros_liquidaciones": 752979.88,
+     "retencion_compensacion_deudas": 12807408.48,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 12054428.6,
+     "retenciones_deuda": 12807408.48,
+     "retenciones_totales": 13560388.36
+    },
+    "por_habitante": {
+     "bruto": 186.33,
+     "reintegros_liquidaciones": 5.48,
+     "retencion_compensacion_deudas": 93.16,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 87.69,
+     "retenciones_deuda": 93.16,
+     "retenciones_totales": 98.64
+    },
+    "pct_retenido_deuda": 50.0
+   },
+   "2022": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 12,
+    "euros": {
+     "bruto": 29169252.84,
+     "reintegros_liquidaciones": 1388849.91,
+     "retencion_compensacion_deudas": 14584626.48,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 13195776.45,
+     "retenciones_deuda": 14584626.48,
+     "retenciones_totales": 15973476.39
+    },
+    "por_habitante": {
+     "bruto": 212.18,
+     "reintegros_liquidaciones": 10.1,
+     "retencion_compensacion_deudas": 106.09,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 95.99,
+     "retenciones_deuda": 106.09,
+     "retenciones_totales": 116.2
+    },
+    "pct_retenido_deuda": 50.0
+   },
+   "2023": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 10,
+    "euros": {
+     "bruto": 29917798.2,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 12231829.93,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 17685968.27,
+     "retenciones_deuda": 12231829.93,
+     "retenciones_totales": 12231829.93
+    },
+    "por_habitante": {
+     "bruto": 217.63,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 88.98,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 128.65,
+     "retenciones_deuda": 88.98,
+     "retenciones_totales": 88.98
+    },
+    "pct_retenido_deuda": 40.88
+   },
+   "2024": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 31316144.52,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 31316144.52,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "por_habitante": {
+     "bruto": 227.8,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 227.8,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2025": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 4,
+    "euros": {
+     "bruto": 35840447.96,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 6415822.29,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 29424625.67,
+     "retenciones_deuda": 6415822.29,
+     "retenciones_totales": 6415822.29
+    },
+    "por_habitante": {
+     "bruto": 260.71,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 46.67,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 214.04,
+     "retenciones_deuda": 46.67,
+     "retenciones_totales": 46.67
+    },
+    "pct_retenido_deuda": 17.9
+   }
+  },
+  "media_2021_2024": {
+   "bruto": 210.99,
+   "reintegros_liquidaciones": 3.9,
+   "retencion_compensacion_deudas": 72.06,
+   "otras_retenciones": 0.0,
+   "retencion_art36": 0.0,
+   "liquido": 135.03,
+   "retenciones_deuda": 72.06,
+   "retenciones_totales": 75.95,
+   "pct_retenido_deuda": 35.22
+  },
+  "por_mes": {
+   "2021-01": [
+    2134568.08,
+    62748.22,
+    1067284.04,
+    0.0,
+    0.0,
+    1004535.82
+   ],
+   "2021-02": [
+    2134568.08,
+    62748.22,
+    1067284.04,
+    0.0,
+    0.0,
+    1004535.82
+   ],
+   "2021-03": [
+    2134568.08,
+    62748.22,
+    1067284.04,
+    0.0,
+    0.0,
+    1004535.82
+   ],
+   "2021-04": [
+    2134568.08,
+    62748.22,
+    1067284.04,
+    0.0,
+    0.0,
+    1004535.82
+   ],
+   "2021-05": [
+    2134568.08,
+    62748.22,
+    1067284.04,
+    0.0,
+    0.0,
+    1004535.82
+   ],
+   "2021-06": [
+    2134568.08,
+    62748.22,
+    1067284.04,
+    0.0,
+    0.0,
+    1004535.82
+   ],
+   "2021-07": [
+    2134568.08,
+    62748.22,
+    1067284.04,
+    0.0,
+    0.0,
+    1004535.82
+   ],
+   "2021-08": [
+    2134568.08,
+    62748.22,
+    1067284.04,
+    0.0,
+    0.0,
+    1004535.82
+   ],
+   "2021-09": [
+    2134568.08,
+    62748.22,
+    1067284.04,
+    0.0,
+    0.0,
+    1004535.82
+   ],
+   "2021-10": [
+    2134568.08,
+    62748.22,
+    1067284.04,
+    0.0,
+    0.0,
+    1004535.82
+   ],
+   "2021-11": [
+    2134568.08,
+    62748.22,
+    1067284.04,
+    0.0,
+    0.0,
+    1004535.82
+   ],
+   "2021-12": [
+    2134568.08,
+    62749.46,
+    1067284.04,
+    0.0,
+    0.0,
+    1004534.58
+   ],
+   "2022-01": [
+    2430771.07,
+    0.0,
+    1215385.54,
+    0.0,
+    0.0,
+    1215385.53
+   ],
+   "2022-02": [
+    2430771.07,
+    0.0,
+    1215385.54,
+    0.0,
+    0.0,
+    1215385.53
+   ],
+   "2022-03": [
+    2430771.07,
+    0.0,
+    1215385.54,
+    0.0,
+    0.0,
+    1215385.53
+   ],
+   "2022-04": [
+    2430771.07,
+    0.0,
+    1215385.54,
+    0.0,
+    0.0,
+    1215385.53
+   ],
+   "2022-05": [
+    2430771.07,
+    0.0,
+    1215385.54,
+    0.0,
+    0.0,
+    1215385.53
+   ],
+   "2022-06": [
+    2430771.07,
+    0.0,
+    1215385.54,
+    0.0,
+    0.0,
+    1215385.53
+   ],
+   "2022-07": [
+    2430771.07,
+    0.0,
+    1215385.54,
+    0.0,
+    0.0,
+    1215385.53
+   ],
+   "2022-08": [
+    2430771.07,
+    0.0,
+    1215385.54,
+    0.0,
+    0.0,
+    1215385.53
+   ],
+   "2022-09": [
+    2430771.07,
+    0.0,
+    1215385.54,
+    0.0,
+    0.0,
+    1215385.53
+   ],
+   "2022-10": [
+    2430771.07,
+    485392.92,
+    1215385.54,
+    0.0,
+    0.0,
+    729992.61
+   ],
+   "2022-11": [
+    2430771.07,
+    417112.45,
+    1215385.54,
+    0.0,
+    0.0,
+    798273.08
+   ],
+   "2022-12": [
+    2430771.07,
+    486344.54,
+    1215385.54,
+    0.0,
+    0.0,
+    729040.99
+   ],
+   "2023-01": [
+    2493149.85,
+    0.0,
+    1246574.93,
+    0.0,
+    0.0,
+    1246574.92
+   ],
+   "2023-02": [
+    2493149.85,
+    0.0,
+    1246574.93,
+    0.0,
+    0.0,
+    1246574.92
+   ],
+   "2023-03": [
+    2493149.85,
+    0.0,
+    1246574.93,
+    0.0,
+    0.0,
+    1246574.92
+   ],
+   "2023-04": [
+    2493149.85,
+    0.0,
+    1246574.93,
+    0.0,
+    0.0,
+    1246574.92
+   ],
+   "2023-05": [
+    2493149.85,
+    0.0,
+    1246574.93,
+    0.0,
+    0.0,
+    1246574.92
+   ],
+   "2023-06": [
+    2493149.85,
+    0.0,
+    1246574.93,
+    0.0,
+    0.0,
+    1246574.92
+   ],
+   "2023-07": [
+    2493149.85,
+    0.0,
+    1012655.56,
+    0.0,
+    0.0,
+    1480494.29
+   ],
+   "2023-08": [
+    2493149.85,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2493149.85
+   ],
+   "2023-09": [
+    2493149.85,
+    0.0,
+    1246574.93,
+    0.0,
+    0.0,
+    1246574.92
+   ],
+   "2023-10": [
+    2493149.85,
+    0.0,
+    1246574.93,
+    0.0,
+    0.0,
+    1246574.92
+   ],
+   "2023-11": [
+    2493149.85,
+    0.0,
+    1246574.93,
+    0.0,
+    0.0,
+    1246574.92
+   ],
+   "2023-12": [
+    2493149.85,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2493149.85
+   ],
+   "2024-01": [
+    2506115.07,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2506115.07
+   ],
+   "2024-02": [
+    2506115.07,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2506115.07
+   ],
+   "2024-03": [
+    2506115.07,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2506115.07
+   ],
+   "2024-04": [
+    2506115.07,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2506115.07
+   ],
+   "2024-05": [
+    2506115.07,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2506115.07
+   ],
+   "2024-06": [
+    2506115.07,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2506115.07
+   ],
+   "2024-07": [
+    2506115.07,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2506115.07
+   ],
+   "2024-08": [
+    2506115.07,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2506115.07
+   ],
+   "2024-09": [
+    2816805.99,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2816805.99
+   ],
+   "2024-10": [
+    2816805.99,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2816805.99
+   ],
+   "2024-11": [
+    2816805.99,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2816805.99
+   ],
+   "2024-12": [
+    2816805.99,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2816805.99
+   ],
+   "2025-01": [
+    2493149.85,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2493149.85
+   ],
+   "2025-02": [
+    2493149.85,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2493149.85
+   ],
+   "2025-03": [
+    2493149.85,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2493149.85
+   ],
+   "2025-04": [
+    2493149.85,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2493149.85
+   ],
+   "2025-05": [
+    2493149.85,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2493149.85
+   ],
+   "2025-06": [
+    2493149.85,
+    0.0,
+    455103.84,
+    0.0,
+    0.0,
+    2038046.01
+   ],
+   "2025-07": [
+    2493149.85,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2493149.85
+   ],
+   "2025-08": [
+    2493149.85,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2493149.85
+   ],
+   "2025-09": [
+    3973812.29,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3973812.29
+   ],
+   "2025-10": [
+    3973812.29,
+    0.0,
+    1986906.15,
+    0.0,
+    0.0,
+    1986906.14
+   ],
+   "2025-11": [
+    3973812.29,
+    0.0,
+    1986906.15,
+    0.0,
+    0.0,
+    1986906.14
+   ],
+   "2025-12": [
+    3973812.29,
+    0.0,
+    1986906.15,
+    0.0,
+    0.0,
+    1986906.14
+   ]
+  }
+ },
+ "getafe": {
+  "ine": "28065",
+  "regimen": "cesion",
+  "poblacion_ine_2025": 193238,
+  "anios_media": [
+   "2021",
+   "2022",
+   "2023",
+   "2024"
+  ],
+  "por_anio": {
+   "2021": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 52747843.08,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 52747843.08,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "por_habitante": {
+     "bruto": 272.97,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 272.97,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2022": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 1,
+    "euros": {
+     "bruto": 59954681.4,
+     "reintegros_liquidaciones": 2357854.73,
+     "retencion_compensacion_deudas": 793192.74,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 56803633.93,
+     "retenciones_deuda": 793192.74,
+     "retenciones_totales": 3151047.47
+    },
+    "por_habitante": {
+     "bruto": 310.26,
+     "reintegros_liquidaciones": 12.2,
+     "retencion_compensacion_deudas": 4.1,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 293.96,
+     "retenciones_deuda": 4.1,
+     "retenciones_totales": 16.31
+    },
+    "pct_retenido_deuda": 1.32
+   },
+   "2023": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 61647297.96,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 61647297.96,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "por_habitante": {
+     "bruto": 319.02,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 319.02,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2024": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 64874554.64,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 64874554.64,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "por_habitante": {
+     "bruto": 335.72,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 335.72,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2025": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 73869264.84,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 73869264.84,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "por_habitante": {
+     "bruto": 382.27,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 382.27,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "pct_retenido_deuda": 0.0
+   }
+  },
+  "media_2021_2024": {
+   "bruto": 309.49,
+   "reintegros_liquidaciones": 3.05,
+   "retencion_compensacion_deudas": 1.02,
+   "otras_retenciones": 0.0,
+   "retencion_art36": 0.0,
+   "liquido": 305.42,
+   "retenciones_deuda": 1.02,
+   "retenciones_totales": 4.08,
+   "pct_retenido_deuda": 0.33
+  },
+  "por_mes": {
+   "2021-01": [
+    4395653.59,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4395653.59
+   ],
+   "2021-02": [
+    4395653.59,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4395653.59
+   ],
+   "2021-03": [
+    4395653.59,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4395653.59
+   ],
+   "2021-04": [
+    4395653.59,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4395653.59
+   ],
+   "2021-05": [
+    4395653.59,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4395653.59
+   ],
+   "2021-06": [
+    4395653.59,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4395653.59
+   ],
+   "2021-07": [
+    4395653.59,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4395653.59
+   ],
+   "2021-08": [
+    4395653.59,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4395653.59
+   ],
+   "2021-09": [
+    4395653.59,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4395653.59
+   ],
+   "2021-10": [
+    4395653.59,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4395653.59
+   ],
+   "2021-11": [
+    4395653.59,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4395653.59
+   ],
+   "2021-12": [
+    4395653.59,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4395653.59
+   ],
+   "2022-01": [
+    4996223.45,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4996223.45
+   ],
+   "2022-02": [
+    4996223.45,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4996223.45
+   ],
+   "2022-03": [
+    4996223.45,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4996223.45
+   ],
+   "2022-04": [
+    4996223.45,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4996223.45
+   ],
+   "2022-05": [
+    4996223.45,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4996223.45
+   ],
+   "2022-06": [
+    4996223.45,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4996223.45
+   ],
+   "2022-07": [
+    4996223.45,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4996223.45
+   ],
+   "2022-08": [
+    4996223.45,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4996223.45
+   ],
+   "2022-09": [
+    4996223.45,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4996223.45
+   ],
+   "2022-10": [
+    4996223.45,
+    876659.13,
+    793192.74,
+    0.0,
+    0.0,
+    3326371.58
+   ],
+   "2022-11": [
+    4996223.45,
+    451304.52,
+    0.0,
+    0.0,
+    0.0,
+    4544918.93
+   ],
+   "2022-12": [
+    4996223.45,
+    1029891.08,
+    0.0,
+    0.0,
+    0.0,
+    3966332.37
+   ],
+   "2023-01": [
+    5137274.83,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5137274.83
+   ],
+   "2023-02": [
+    5137274.83,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5137274.83
+   ],
+   "2023-03": [
+    5137274.83,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5137274.83
+   ],
+   "2023-04": [
+    5137274.83,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5137274.83
+   ],
+   "2023-05": [
+    5137274.83,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5137274.83
+   ],
+   "2023-06": [
+    5137274.83,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5137274.83
+   ],
+   "2023-07": [
+    5137274.83,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5137274.83
+   ],
+   "2023-08": [
+    5137274.83,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5137274.83
+   ],
+   "2023-09": [
+    5137274.83,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5137274.83
+   ],
+   "2023-10": [
+    5137274.83,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5137274.83
+   ],
+   "2023-11": [
+    5137274.83,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5137274.83
+   ],
+   "2023-12": [
+    5137274.83,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5137274.83
+   ],
+   "2024-01": [
+    5163032.35,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5163032.35
+   ],
+   "2024-02": [
+    5163032.35,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5163032.35
+   ],
+   "2024-03": [
+    5163032.35,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5163032.35
+   ],
+   "2024-04": [
+    5163032.35,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5163032.35
+   ],
+   "2024-05": [
+    5163032.35,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5163032.35
+   ],
+   "2024-06": [
+    5163032.35,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5163032.35
+   ],
+   "2024-07": [
+    5163032.35,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5163032.35
+   ],
+   "2024-08": [
+    5163032.35,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5163032.35
+   ],
+   "2024-09": [
+    5892573.96,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5892573.96
+   ],
+   "2024-10": [
+    5892573.96,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5892573.96
+   ],
+   "2024-11": [
+    5892573.96,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5892573.96
+   ],
+   "2024-12": [
+    5892573.96,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5892573.96
+   ],
+   "2025-01": [
+    5137274.83,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5137274.83
+   ],
+   "2025-02": [
+    5137274.83,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5137274.83
+   ],
+   "2025-03": [
+    5137274.83,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5137274.83
+   ],
+   "2025-04": [
+    5137274.83,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5137274.83
+   ],
+   "2025-05": [
+    5137274.83,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5137274.83
+   ],
+   "2025-06": [
+    5137274.83,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5137274.83
+   ],
+   "2025-07": [
+    5137274.83,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5137274.83
+   ],
+   "2025-08": [
+    5137274.83,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5137274.83
+   ],
+   "2025-09": [
+    8192766.55,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    8192766.55
+   ],
+   "2025-10": [
+    8192766.55,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    8192766.55
+   ],
+   "2025-11": [
+    8192766.55,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    8192766.55
+   ],
+   "2025-12": [
+    8192766.55,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    8192766.55
+   ]
+  }
+ },
+ "leganes": {
+  "ine": "28074",
+  "regimen": "cesion",
+  "poblacion_ine_2025": 195734,
+  "anios_media": [
+   "2021",
+   "2022",
+   "2023",
+   "2024"
+  ],
+  "por_anio": {
+   "2021": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 55640500.68,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 55640500.68,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "por_habitante": {
+     "bruto": 284.27,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 284.27,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2022": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 1,
+    "euros": {
+     "bruto": 63200546.16,
+     "reintegros_liquidaciones": 2532381.27,
+     "retencion_compensacion_deudas": 156442.71,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 60511722.18,
+     "retenciones_deuda": 156442.71,
+     "retenciones_totales": 2688823.98
+    },
+    "por_habitante": {
+     "bruto": 322.89,
+     "reintegros_liquidaciones": 12.94,
+     "retencion_compensacion_deudas": 0.8,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 309.15,
+     "retenciones_deuda": 0.8,
+     "retenciones_totales": 13.74
+    },
+    "pct_retenido_deuda": 0.25
+   },
+   "2023": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 64900879.8,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 64900879.8,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "por_habitante": {
+     "bruto": 331.58,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 331.58,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2024": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 68113229.52,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 68113229.52,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "por_habitante": {
+     "bruto": 347.99,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 347.99,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2025": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 3,
+    "euros": {
+     "bruto": 77621458.48,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 4976416.13,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 16225219.95,
+     "liquido": 72645042.35,
+     "retenciones_deuda": 4976416.13,
+     "retenciones_totales": 4976416.13
+    },
+    "por_habitante": {
+     "bruto": 396.57,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 25.42,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 82.89,
+     "liquido": 371.14,
+     "retenciones_deuda": 25.42,
+     "retenciones_totales": 25.42
+    },
+    "pct_retenido_deuda": 6.41
+   }
+  },
+  "media_2021_2024": {
+   "bruto": 321.68,
+   "reintegros_liquidaciones": 3.23,
+   "retencion_compensacion_deudas": 0.2,
+   "otras_retenciones": 0.0,
+   "retencion_art36": 0.0,
+   "liquido": 318.25,
+   "retenciones_deuda": 0.2,
+   "retenciones_totales": 3.44,
+   "pct_retenido_deuda": 0.06
+  },
+  "por_mes": {
+   "2021-01": [
+    4636708.39,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4636708.39
+   ],
+   "2021-02": [
+    4636708.39,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4636708.39
+   ],
+   "2021-03": [
+    4636708.39,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4636708.39
+   ],
+   "2021-04": [
+    4636708.39,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4636708.39
+   ],
+   "2021-05": [
+    4636708.39,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4636708.39
+   ],
+   "2021-06": [
+    4636708.39,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4636708.39
+   ],
+   "2021-07": [
+    4636708.39,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4636708.39
+   ],
+   "2021-08": [
+    4636708.39,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4636708.39
+   ],
+   "2021-09": [
+    4636708.39,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4636708.39
+   ],
+   "2021-10": [
+    4636708.39,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4636708.39
+   ],
+   "2021-11": [
+    4636708.39,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4636708.39
+   ],
+   "2021-12": [
+    4636708.39,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4636708.39
+   ],
+   "2022-01": [
+    5266712.18,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5266712.18
+   ],
+   "2022-02": [
+    5266712.18,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5266712.18
+   ],
+   "2022-03": [
+    5266712.18,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5266712.18
+   ],
+   "2022-04": [
+    5266712.18,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5266712.18
+   ],
+   "2022-05": [
+    5266712.18,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5266712.18
+   ],
+   "2022-06": [
+    5266712.18,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5266712.18
+   ],
+   "2022-07": [
+    5266712.18,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5266712.18
+   ],
+   "2022-08": [
+    5266712.18,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5266712.18
+   ],
+   "2022-09": [
+    5266712.18,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5266712.18
+   ],
+   "2022-10": [
+    5266712.18,
+    822564.47,
+    156442.71,
+    0.0,
+    0.0,
+    4287705.0
+   ],
+   "2022-11": [
+    5266712.18,
+    598779.87,
+    0.0,
+    0.0,
+    0.0,
+    4667932.31
+   ],
+   "2022-12": [
+    5266712.18,
+    1111036.93,
+    0.0,
+    0.0,
+    0.0,
+    4155675.25
+   ],
+   "2023-01": [
+    5408406.65,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5408406.65
+   ],
+   "2023-02": [
+    5408406.65,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5408406.65
+   ],
+   "2023-03": [
+    5408406.65,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5408406.65
+   ],
+   "2023-04": [
+    5408406.65,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5408406.65
+   ],
+   "2023-05": [
+    5408406.65,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5408406.65
+   ],
+   "2023-06": [
+    5408406.65,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5408406.65
+   ],
+   "2023-07": [
+    5408406.65,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5408406.65
+   ],
+   "2023-08": [
+    5408406.65,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5408406.65
+   ],
+   "2023-09": [
+    5408406.65,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5408406.65
+   ],
+   "2023-10": [
+    5408406.65,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5408406.65
+   ],
+   "2023-11": [
+    5408406.65,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5408406.65
+   ],
+   "2023-12": [
+    5408406.65,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5408406.65
+   ],
+   "2024-01": [
+    5428171.8,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5428171.8
+   ],
+   "2024-02": [
+    5428171.8,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5428171.8
+   ],
+   "2024-03": [
+    5428171.8,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5428171.8
+   ],
+   "2024-04": [
+    5428171.8,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5428171.8
+   ],
+   "2024-05": [
+    5428171.8,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5428171.8
+   ],
+   "2024-06": [
+    5428171.8,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5428171.8
+   ],
+   "2024-07": [
+    5428171.8,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5428171.8
+   ],
+   "2024-08": [
+    5428171.8,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5428171.8
+   ],
+   "2024-09": [
+    6171963.78,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    6171963.78
+   ],
+   "2024-10": [
+    6171963.78,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    6171963.78
+   ],
+   "2024-11": [
+    6171963.78,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    6171963.78
+   ],
+   "2024-12": [
+    6171963.78,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    6171963.78
+   ],
+   "2025-01": [
+    5408406.65,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5408406.65
+   ],
+   "2025-02": [
+    5408406.65,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5408406.65
+   ],
+   "2025-03": [
+    5408406.65,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5408406.65
+   ],
+   "2025-04": [
+    5408406.65,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5408406.65
+   ],
+   "2025-05": [
+    5408406.65,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5408406.65
+   ],
+   "2025-06": [
+    5408406.65,
+    0.0,
+    0.0,
+    0.0,
+    5408406.65,
+    5408406.65
+   ],
+   "2025-07": [
+    5408406.65,
+    0.0,
+    0.0,
+    0.0,
+    5408406.65,
+    5408406.65
+   ],
+   "2025-08": [
+    5408406.65,
+    0.0,
+    0.0,
+    0.0,
+    5408406.65,
+    5408406.65
+   ],
+   "2025-09": [
+    8588551.32,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    8588551.32
+   ],
+   "2025-10": [
+    8588551.32,
+    0.0,
+    4294275.66,
+    0.0,
+    0.0,
+    4294275.66
+   ],
+   "2025-11": [
+    8588551.32,
+    0.0,
+    680397.52,
+    0.0,
+    0.0,
+    7908153.8
+   ],
+   "2025-12": [
+    8588551.32,
+    0.0,
+    1742.95,
+    0.0,
+    0.0,
+    8586808.37
+   ]
+  }
+ },
+ "fuenlabrada": {
+  "ine": "28058",
+  "regimen": "cesion",
+  "poblacion_ine_2025": 190076,
+  "anios_media": [
+   "2021",
+   "2022",
+   "2023",
+   "2024"
+  ],
+  "por_anio": {
+   "2021": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 58921235.64,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 58921235.64,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "por_habitante": {
+     "bruto": 309.99,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 309.99,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2022": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 1,
+    "euros": {
+     "bruto": 67025504.16,
+     "reintegros_liquidaciones": 2728192.27,
+     "retencion_compensacion_deudas": 300.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 64297011.89,
+     "retenciones_deuda": 300.0,
+     "retenciones_totales": 2728492.27
+    },
+    "por_habitante": {
+     "bruto": 352.62,
+     "reintegros_liquidaciones": 14.35,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 338.27,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 14.35
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2023": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 68658969.72,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 68658969.72,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "por_habitante": {
+     "bruto": 361.22,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 361.22,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2024": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 72018256.96,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 72018256.96,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "por_habitante": {
+     "bruto": 378.89,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 378.89,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2025": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 81804155.72,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 81804155.72,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "por_habitante": {
+     "bruto": 430.38,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 430.38,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "pct_retenido_deuda": 0.0
+   }
+  },
+  "media_2021_2024": {
+   "bruto": 350.68,
+   "reintegros_liquidaciones": 3.59,
+   "retencion_compensacion_deudas": 0.0,
+   "otras_retenciones": 0.0,
+   "retencion_art36": 0.0,
+   "liquido": 347.09,
+   "retenciones_deuda": 0.0,
+   "retenciones_totales": 3.59,
+   "pct_retenido_deuda": 0.0
+  },
+  "por_mes": {
+   "2021-01": [
+    4910102.97,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4910102.97
+   ],
+   "2021-02": [
+    4910102.97,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4910102.97
+   ],
+   "2021-03": [
+    4910102.97,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4910102.97
+   ],
+   "2021-04": [
+    4910102.97,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4910102.97
+   ],
+   "2021-05": [
+    4910102.97,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4910102.97
+   ],
+   "2021-06": [
+    4910102.97,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4910102.97
+   ],
+   "2021-07": [
+    4910102.97,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4910102.97
+   ],
+   "2021-08": [
+    4910102.97,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4910102.97
+   ],
+   "2021-09": [
+    4910102.97,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4910102.97
+   ],
+   "2021-10": [
+    4910102.97,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4910102.97
+   ],
+   "2021-11": [
+    4910102.97,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4910102.97
+   ],
+   "2021-12": [
+    4910102.97,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4910102.97
+   ],
+   "2022-01": [
+    5585458.68,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5585458.68
+   ],
+   "2022-02": [
+    5585458.68,
+    0.0,
+    300.0,
+    0.0,
+    0.0,
+    5585158.68
+   ],
+   "2022-03": [
+    5585458.68,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5585458.68
+   ],
+   "2022-04": [
+    5585458.68,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5585458.68
+   ],
+   "2022-05": [
+    5585458.68,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5585458.68
+   ],
+   "2022-06": [
+    5585458.68,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5585458.68
+   ],
+   "2022-07": [
+    5585458.68,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5585458.68
+   ],
+   "2022-08": [
+    5585458.68,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5585458.68
+   ],
+   "2022-09": [
+    5585458.68,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5585458.68
+   ],
+   "2022-10": [
+    5585458.68,
+    764953.59,
+    0.0,
+    0.0,
+    0.0,
+    4820505.09
+   ],
+   "2022-11": [
+    5585458.68,
+    758112.41,
+    0.0,
+    0.0,
+    0.0,
+    4827346.27
+   ],
+   "2022-12": [
+    5585458.68,
+    1205126.27,
+    0.0,
+    0.0,
+    0.0,
+    4380332.41
+   ],
+   "2023-01": [
+    5721580.81,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5721580.81
+   ],
+   "2023-02": [
+    5721580.81,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5721580.81
+   ],
+   "2023-03": [
+    5721580.81,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5721580.81
+   ],
+   "2023-04": [
+    5721580.81,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5721580.81
+   ],
+   "2023-05": [
+    5721580.81,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5721580.81
+   ],
+   "2023-06": [
+    5721580.81,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5721580.81
+   ],
+   "2023-07": [
+    5721580.81,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5721580.81
+   ],
+   "2023-08": [
+    5721580.81,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5721580.81
+   ],
+   "2023-09": [
+    5721580.81,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5721580.81
+   ],
+   "2023-10": [
+    5721580.81,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5721580.81
+   ],
+   "2023-11": [
+    5721580.81,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5721580.81
+   ],
+   "2023-12": [
+    5721580.81,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5721580.81
+   ],
+   "2024-01": [
+    5729344.19,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5729344.19
+   ],
+   "2024-02": [
+    5729344.19,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5729344.19
+   ],
+   "2024-03": [
+    5729344.19,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5729344.19
+   ],
+   "2024-04": [
+    5729344.19,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5729344.19
+   ],
+   "2024-05": [
+    5729344.19,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5729344.19
+   ],
+   "2024-06": [
+    5729344.19,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5729344.19
+   ],
+   "2024-07": [
+    5729344.19,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5729344.19
+   ],
+   "2024-08": [
+    5729344.19,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5729344.19
+   ],
+   "2024-09": [
+    6545875.86,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    6545875.86
+   ],
+   "2024-10": [
+    6545875.86,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    6545875.86
+   ],
+   "2024-11": [
+    6545875.86,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    6545875.86
+   ],
+   "2024-12": [
+    6545875.86,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    6545875.86
+   ],
+   "2025-01": [
+    5721580.81,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5721580.81
+   ],
+   "2025-02": [
+    5721580.81,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5721580.81
+   ],
+   "2025-03": [
+    5721580.81,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5721580.81
+   ],
+   "2025-04": [
+    5721580.81,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5721580.81
+   ],
+   "2025-05": [
+    5721580.81,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5721580.81
+   ],
+   "2025-06": [
+    5721580.81,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5721580.81
+   ],
+   "2025-07": [
+    5721580.81,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5721580.81
+   ],
+   "2025-08": [
+    5721580.81,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5721580.81
+   ],
+   "2025-09": [
+    9007877.31,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    9007877.31
+   ],
+   "2025-10": [
+    9007877.31,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    9007877.31
+   ],
+   "2025-11": [
+    9007877.31,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    9007877.31
+   ],
+   "2025-12": [
+    9007877.31,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    9007877.31
+   ]
+  }
+ },
+ "mostoles": {
+  "ine": "28092",
+  "regimen": "cesion",
+  "poblacion_ine_2025": 214817,
+  "anios_media": [
+   "2021",
+   "2022",
+   "2023",
+   "2024"
+  ],
+  "por_anio": {
+   "2021": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 3,
+    "euros": {
+     "bruto": 60932227.68,
+     "reintegros_liquidaciones": 1943443.28,
+     "retencion_compensacion_deudas": 90109.31,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 58898675.09,
+     "retenciones_deuda": 90109.31,
+     "retenciones_totales": 2033552.59
+    },
+    "por_habitante": {
+     "bruto": 283.65,
+     "reintegros_liquidaciones": 9.05,
+     "retencion_compensacion_deudas": 0.42,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 274.18,
+     "retenciones_deuda": 0.42,
+     "retenciones_totales": 9.47
+    },
+    "pct_retenido_deuda": 0.15
+   },
+   "2022": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 1,
+    "euros": {
+     "bruto": 69337597.68,
+     "reintegros_liquidaciones": 2784549.76,
+     "retencion_compensacion_deudas": 1331.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 66551716.92,
+     "retenciones_deuda": 1331.0,
+     "retenciones_totales": 2785880.76
+    },
+    "por_habitante": {
+     "bruto": 322.78,
+     "reintegros_liquidaciones": 12.96,
+     "retencion_compensacion_deudas": 0.01,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 309.81,
+     "retenciones_deuda": 0.01,
+     "retenciones_totales": 12.97
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2023": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 71121635.4,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 71121635.4,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "por_habitante": {
+     "bruto": 331.08,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 331.08,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2024": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 74640008.92,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 74640008.92,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "por_habitante": {
+     "bruto": 347.46,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 347.46,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2025": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 84911697.32,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 84911697.32,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "por_habitante": {
+     "bruto": 395.27,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 395.27,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "pct_retenido_deuda": 0.0
+   }
+  },
+  "media_2021_2024": {
+   "bruto": 321.24,
+   "reintegros_liquidaciones": 5.5,
+   "retencion_compensacion_deudas": 0.11,
+   "otras_retenciones": 0.0,
+   "retencion_art36": 0.0,
+   "liquido": 315.63,
+   "retenciones_deuda": 0.11,
+   "retenciones_totales": 5.61,
+   "pct_retenido_deuda": 0.04
+  },
+  "por_mes": {
+   "2021-01": [
+    5077685.64,
+    161953.64,
+    0.0,
+    0.0,
+    0.0,
+    4915732.0
+   ],
+   "2021-02": [
+    5077685.64,
+    161953.64,
+    0.0,
+    0.0,
+    0.0,
+    4915732.0
+   ],
+   "2021-03": [
+    5077685.64,
+    161953.64,
+    0.0,
+    0.0,
+    0.0,
+    4915732.0
+   ],
+   "2021-04": [
+    5077685.64,
+    161953.64,
+    0.0,
+    0.0,
+    0.0,
+    4915732.0
+   ],
+   "2021-05": [
+    5077685.64,
+    161953.64,
+    87899.31,
+    0.0,
+    0.0,
+    4827832.69
+   ],
+   "2021-06": [
+    5077685.64,
+    161953.64,
+    0.0,
+    0.0,
+    0.0,
+    4915732.0
+   ],
+   "2021-07": [
+    5077685.64,
+    161953.64,
+    1210.0,
+    0.0,
+    0.0,
+    4914522.0
+   ],
+   "2021-08": [
+    5077685.64,
+    161953.64,
+    0.0,
+    0.0,
+    0.0,
+    4915732.0
+   ],
+   "2021-09": [
+    5077685.64,
+    161953.64,
+    0.0,
+    0.0,
+    0.0,
+    4915732.0
+   ],
+   "2021-10": [
+    5077685.64,
+    161953.64,
+    0.0,
+    0.0,
+    0.0,
+    4915732.0
+   ],
+   "2021-11": [
+    5077685.64,
+    161953.64,
+    0.0,
+    0.0,
+    0.0,
+    4915732.0
+   ],
+   "2021-12": [
+    5077685.64,
+    161953.24,
+    1000.0,
+    0.0,
+    0.0,
+    4914732.4
+   ],
+   "2022-01": [
+    5778133.14,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5778133.14
+   ],
+   "2022-02": [
+    5778133.14,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5778133.14
+   ],
+   "2022-03": [
+    5778133.14,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5778133.14
+   ],
+   "2022-04": [
+    5778133.14,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5778133.14
+   ],
+   "2022-05": [
+    5778133.14,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5778133.14
+   ],
+   "2022-06": [
+    5778133.14,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5778133.14
+   ],
+   "2022-07": [
+    5778133.14,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5778133.14
+   ],
+   "2022-08": [
+    5778133.14,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5778133.14
+   ],
+   "2022-09": [
+    5778133.14,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5778133.14
+   ],
+   "2022-10": [
+    5778133.14,
+    881465.05,
+    1331.0,
+    0.0,
+    0.0,
+    4895337.09
+   ],
+   "2022-11": [
+    5778133.14,
+    678917.69,
+    0.0,
+    0.0,
+    0.0,
+    5099215.45
+   ],
+   "2022-12": [
+    5778133.14,
+    1224167.02,
+    0.0,
+    0.0,
+    0.0,
+    4553966.12
+   ],
+   "2023-01": [
+    5926802.95,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5926802.95
+   ],
+   "2023-02": [
+    5926802.95,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5926802.95
+   ],
+   "2023-03": [
+    5926802.95,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5926802.95
+   ],
+   "2023-04": [
+    5926802.95,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5926802.95
+   ],
+   "2023-05": [
+    5926802.95,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5926802.95
+   ],
+   "2023-06": [
+    5926802.95,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5926802.95
+   ],
+   "2023-07": [
+    5926802.95,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5926802.95
+   ],
+   "2023-08": [
+    5926802.95,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5926802.95
+   ],
+   "2023-09": [
+    5926802.95,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5926802.95
+   ],
+   "2023-10": [
+    5926802.95,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5926802.95
+   ],
+   "2023-11": [
+    5926802.95,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5926802.95
+   ],
+   "2023-12": [
+    5926802.95,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5926802.95
+   ],
+   "2024-01": [
+    5946295.64,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5946295.64
+   ],
+   "2024-02": [
+    5946295.64,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5946295.64
+   ],
+   "2024-03": [
+    5946295.64,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5946295.64
+   ],
+   "2024-04": [
+    5946295.64,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5946295.64
+   ],
+   "2024-05": [
+    5946295.64,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5946295.64
+   ],
+   "2024-06": [
+    5946295.64,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5946295.64
+   ],
+   "2024-07": [
+    5946295.64,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5946295.64
+   ],
+   "2024-08": [
+    5946295.64,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5946295.64
+   ],
+   "2024-09": [
+    6767410.95,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    6767410.95
+   ],
+   "2024-10": [
+    6767410.95,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    6767410.95
+   ],
+   "2024-11": [
+    6767410.95,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    6767410.95
+   ],
+   "2024-12": [
+    6767410.95,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    6767410.95
+   ],
+   "2025-01": [
+    5926802.95,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5926802.95
+   ],
+   "2025-02": [
+    5926802.95,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5926802.95
+   ],
+   "2025-03": [
+    5926802.95,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5926802.95
+   ],
+   "2025-04": [
+    5926802.95,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5926802.95
+   ],
+   "2025-05": [
+    5926802.95,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5926802.95
+   ],
+   "2025-06": [
+    5926802.95,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5926802.95
+   ],
+   "2025-07": [
+    5926802.95,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5926802.95
+   ],
+   "2025-08": [
+    5926802.95,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5926802.95
+   ],
+   "2025-09": [
+    9374318.43,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    9374318.43
+   ],
+   "2025-10": [
+    9374318.43,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    9374318.43
+   ],
+   "2025-11": [
+    9374318.43,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    9374318.43
+   ],
+   "2025-12": [
+    9374318.43,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    9374318.43
+   ]
+  }
+ },
+ "alcorcon": {
+  "ine": "28007",
+  "regimen": "cesion",
+  "poblacion_ine_2025": 175719,
+  "anios_media": [
+   "2021",
+   "2022",
+   "2023",
+   "2024"
+  ],
+  "por_anio": {
+   "2021": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 47950709.88,
+     "reintegros_liquidaciones": 1520666.99,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 46430042.89,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 1520666.99
+    },
+    "por_habitante": {
+     "bruto": 272.88,
+     "reintegros_liquidaciones": 8.65,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 264.23,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 8.65
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2022": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 1,
+    "euros": {
+     "bruto": 54450020.64,
+     "reintegros_liquidaciones": 2203283.93,
+     "retencion_compensacion_deudas": 5000.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 52241736.71,
+     "retenciones_deuda": 5000.0,
+     "retenciones_totales": 2208283.93
+    },
+    "por_habitante": {
+     "bruto": 309.87,
+     "reintegros_liquidaciones": 12.54,
+     "retencion_compensacion_deudas": 0.03,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 297.3,
+     "retenciones_deuda": 0.03,
+     "retenciones_totales": 12.57
+    },
+    "pct_retenido_deuda": 0.01
+   },
+   "2023": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 56093186.52,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 56093186.52,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "por_habitante": {
+     "bruto": 319.22,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 319.22,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2024": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 59142682.2,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 59142682.2,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "por_habitante": {
+     "bruto": 336.58,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 336.58,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2025": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 66924806.72,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 66924806.72,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "por_habitante": {
+     "bruto": 380.86,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 380.86,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "pct_retenido_deuda": 0.0
+   }
+  },
+  "media_2021_2024": {
+   "bruto": 309.64,
+   "reintegros_liquidaciones": 5.3,
+   "retencion_compensacion_deudas": 0.01,
+   "otras_retenciones": 0.0,
+   "retencion_art36": 0.0,
+   "liquido": 304.33,
+   "retenciones_deuda": 0.01,
+   "retenciones_totales": 5.3,
+   "pct_retenido_deuda": 0.0
+  },
+  "por_mes": {
+   "2021-01": [
+    3995892.49,
+    126722.34,
+    0.0,
+    0.0,
+    0.0,
+    3869170.15
+   ],
+   "2021-02": [
+    3995892.49,
+    126722.34,
+    0.0,
+    0.0,
+    0.0,
+    3869170.15
+   ],
+   "2021-03": [
+    3995892.49,
+    126722.34,
+    0.0,
+    0.0,
+    0.0,
+    3869170.15
+   ],
+   "2021-04": [
+    3995892.49,
+    126722.34,
+    0.0,
+    0.0,
+    0.0,
+    3869170.15
+   ],
+   "2021-05": [
+    3995892.49,
+    126722.34,
+    0.0,
+    0.0,
+    0.0,
+    3869170.15
+   ],
+   "2021-06": [
+    3995892.49,
+    126722.34,
+    0.0,
+    0.0,
+    0.0,
+    3869170.15
+   ],
+   "2021-07": [
+    3995892.49,
+    126722.34,
+    0.0,
+    0.0,
+    0.0,
+    3869170.15
+   ],
+   "2021-08": [
+    3995892.49,
+    126722.34,
+    0.0,
+    0.0,
+    0.0,
+    3869170.15
+   ],
+   "2021-09": [
+    3995892.49,
+    126722.34,
+    0.0,
+    0.0,
+    0.0,
+    3869170.15
+   ],
+   "2021-10": [
+    3995892.49,
+    126722.34,
+    0.0,
+    0.0,
+    0.0,
+    3869170.15
+   ],
+   "2021-11": [
+    3995892.49,
+    126722.34,
+    0.0,
+    0.0,
+    0.0,
+    3869170.15
+   ],
+   "2021-12": [
+    3995892.49,
+    126721.25,
+    0.0,
+    0.0,
+    0.0,
+    3869171.24
+   ],
+   "2022-01": [
+    4537501.72,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4537501.72
+   ],
+   "2022-02": [
+    4537501.72,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4537501.72
+   ],
+   "2022-03": [
+    4537501.72,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4537501.72
+   ],
+   "2022-04": [
+    4537501.72,
+    0.0,
+    5000.0,
+    0.0,
+    0.0,
+    4532501.72
+   ],
+   "2022-05": [
+    4537501.72,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4537501.72
+   ],
+   "2022-06": [
+    4537501.72,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4537501.72
+   ],
+   "2022-07": [
+    4537501.72,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4537501.72
+   ],
+   "2022-08": [
+    4537501.72,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4537501.72
+   ],
+   "2022-09": [
+    4537501.72,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4537501.72
+   ],
+   "2022-10": [
+    4537501.72,
+    803339.14,
+    0.0,
+    0.0,
+    0.0,
+    3734162.58
+   ],
+   "2022-11": [
+    4537501.72,
+    466404.14,
+    0.0,
+    0.0,
+    0.0,
+    4071097.58
+   ],
+   "2022-12": [
+    4537501.72,
+    933540.65,
+    0.0,
+    0.0,
+    0.0,
+    3603961.07
+   ],
+   "2023-01": [
+    4674432.21,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4674432.21
+   ],
+   "2023-02": [
+    4674432.21,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4674432.21
+   ],
+   "2023-03": [
+    4674432.21,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4674432.21
+   ],
+   "2023-04": [
+    4674432.21,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4674432.21
+   ],
+   "2023-05": [
+    4674432.21,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4674432.21
+   ],
+   "2023-06": [
+    4674432.21,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4674432.21
+   ],
+   "2023-07": [
+    4674432.21,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4674432.21
+   ],
+   "2023-08": [
+    4674432.21,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4674432.21
+   ],
+   "2023-09": [
+    4674432.21,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4674432.21
+   ],
+   "2023-10": [
+    4674432.21,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4674432.21
+   ],
+   "2023-11": [
+    4674432.21,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4674432.21
+   ],
+   "2023-12": [
+    4674432.21,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4674432.21
+   ],
+   "2024-01": [
+    4704362.85,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4704362.85
+   ],
+   "2024-02": [
+    4704362.85,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4704362.85
+   ],
+   "2024-03": [
+    4704362.85,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4704362.85
+   ],
+   "2024-04": [
+    4704362.85,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4704362.85
+   ],
+   "2024-05": [
+    4704362.85,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4704362.85
+   ],
+   "2024-06": [
+    4704362.85,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4704362.85
+   ],
+   "2024-07": [
+    4704362.85,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4704362.85
+   ],
+   "2024-08": [
+    4704362.85,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4704362.85
+   ],
+   "2024-09": [
+    5376944.85,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5376944.85
+   ],
+   "2024-10": [
+    5376944.85,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5376944.85
+   ],
+   "2024-11": [
+    5376944.85,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5376944.85
+   ],
+   "2024-12": [
+    5376944.85,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5376944.85
+   ],
+   "2025-01": [
+    4674432.21,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4674432.21
+   ],
+   "2025-02": [
+    4674432.21,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4674432.21
+   ],
+   "2025-03": [
+    4674432.21,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4674432.21
+   ],
+   "2025-04": [
+    4674432.21,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4674432.21
+   ],
+   "2025-05": [
+    4674432.21,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4674432.21
+   ],
+   "2025-06": [
+    4674432.21,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4674432.21
+   ],
+   "2025-07": [
+    4674432.21,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4674432.21
+   ],
+   "2025-08": [
+    4674432.21,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4674432.21
+   ],
+   "2025-09": [
+    7382337.26,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    7382337.26
+   ],
+   "2025-10": [
+    7382337.26,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    7382337.26
+   ],
+   "2025-11": [
+    7382337.26,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    7382337.26
+   ],
+   "2025-12": [
+    7382337.26,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    7382337.26
+   ]
+  }
+ },
+ "alcobendas": {
+  "ine": "28006",
+  "regimen": "cesion",
+  "poblacion_ine_2025": 123342,
+  "anios_media": [
+   "2021",
+   "2022",
+   "2023",
+   "2024"
+  ],
+  "por_anio": {
+   "2021": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 1,
+    "euros": {
+     "bruto": 32717360.76,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 203.97,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 32717156.79,
+     "retenciones_deuda": 203.97,
+     "retenciones_totales": 203.97
+    },
+    "por_habitante": {
+     "bruto": 265.26,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 265.26,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2022": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 1,
+    "euros": {
+     "bruto": 36512113.44,
+     "reintegros_liquidaciones": 1347902.57,
+     "retencion_compensacion_deudas": 2533.95,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 35161676.92,
+     "retenciones_deuda": 2533.95,
+     "retenciones_totales": 1350436.52
+    },
+    "por_habitante": {
+     "bruto": 296.02,
+     "reintegros_liquidaciones": 10.93,
+     "retencion_compensacion_deudas": 0.02,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 285.07,
+     "retenciones_deuda": 0.02,
+     "retenciones_totales": 10.95
+    },
+    "pct_retenido_deuda": 0.01
+   },
+   "2023": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 4,
+    "euros": {
+     "bruto": 36931306.8,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 2833504.43,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 34097802.37,
+     "retenciones_deuda": 2833504.43,
+     "retenciones_totales": 2833504.43
+    },
+    "por_habitante": {
+     "bruto": 299.42,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 22.97,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 276.45,
+     "retenciones_deuda": 22.97,
+     "retenciones_totales": 22.97
+    },
+    "pct_retenido_deuda": 7.67
+   },
+   "2024": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 39708876.6,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 39708876.6,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "por_habitante": {
+     "bruto": 321.94,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 321.94,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2025": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 44658515.68,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 44658515.68,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "por_habitante": {
+     "bruto": 362.07,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 362.07,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "pct_retenido_deuda": 0.0
+   }
+  },
+  "media_2021_2024": {
+   "bruto": 295.66,
+   "reintegros_liquidaciones": 2.73,
+   "retencion_compensacion_deudas": 5.75,
+   "otras_retenciones": 0.0,
+   "retencion_art36": 0.0,
+   "liquido": 287.18,
+   "retenciones_deuda": 5.75,
+   "retenciones_totales": 8.48,
+   "pct_retenido_deuda": 1.92
+  },
+  "por_mes": {
+   "2021-01": [
+    2726446.73,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2726446.73
+   ],
+   "2021-02": [
+    2726446.73,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2726446.73
+   ],
+   "2021-03": [
+    2726446.73,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2726446.73
+   ],
+   "2021-04": [
+    2726446.73,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2726446.73
+   ],
+   "2021-05": [
+    2726446.73,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2726446.73
+   ],
+   "2021-06": [
+    2726446.73,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2726446.73
+   ],
+   "2021-07": [
+    2726446.73,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2726446.73
+   ],
+   "2021-08": [
+    2726446.73,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2726446.73
+   ],
+   "2021-09": [
+    2726446.73,
+    0.0,
+    203.97,
+    0.0,
+    0.0,
+    2726242.76
+   ],
+   "2021-10": [
+    2726446.73,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2726446.73
+   ],
+   "2021-11": [
+    2726446.73,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2726446.73
+   ],
+   "2021-12": [
+    2726446.73,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2726446.73
+   ],
+   "2022-01": [
+    3042676.12,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3042676.12
+   ],
+   "2022-02": [
+    3042676.12,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3042676.12
+   ],
+   "2022-03": [
+    3042676.12,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3042676.12
+   ],
+   "2022-04": [
+    3042676.12,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3042676.12
+   ],
+   "2022-05": [
+    3042676.12,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3042676.12
+   ],
+   "2022-06": [
+    3042676.12,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3042676.12
+   ],
+   "2022-07": [
+    3042676.12,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3042676.12
+   ],
+   "2022-08": [
+    3042676.12,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3042676.12
+   ],
+   "2022-09": [
+    3042676.12,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3042676.12
+   ],
+   "2022-10": [
+    3042676.12,
+    872628.8,
+    2533.95,
+    0.0,
+    0.0,
+    2167513.37
+   ],
+   "2022-11": [
+    3042676.12,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3042676.12
+   ],
+   "2022-12": [
+    3042676.12,
+    475273.77,
+    0.0,
+    0.0,
+    0.0,
+    2567402.35
+   ],
+   "2023-01": [
+    3077608.9,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3077608.9
+   ],
+   "2023-02": [
+    3077608.9,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3077608.9
+   ],
+   "2023-03": [
+    3077608.9,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3077608.9
+   ],
+   "2023-04": [
+    3077608.9,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3077608.9
+   ],
+   "2023-05": [
+    3077608.9,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3077608.9
+   ],
+   "2023-06": [
+    3077608.9,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3077608.9
+   ],
+   "2023-07": [
+    3077608.9,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3077608.9
+   ],
+   "2023-08": [
+    3077608.9,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3077608.9
+   ],
+   "2023-09": [
+    3077608.9,
+    0.0,
+    1538804.45,
+    0.0,
+    0.0,
+    1538804.45
+   ],
+   "2023-10": [
+    3077608.9,
+    0.0,
+    1289475.85,
+    0.0,
+    0.0,
+    1788133.05
+   ],
+   "2023-11": [
+    3077608.9,
+    0.0,
+    5203.83,
+    0.0,
+    0.0,
+    3072405.07
+   ],
+   "2023-12": [
+    3077608.9,
+    0.0,
+    20.3,
+    0.0,
+    0.0,
+    3077588.6
+   ],
+   "2024-01": [
+    3132000.23,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3132000.23
+   ],
+   "2024-02": [
+    3132000.23,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3132000.23
+   ],
+   "2024-03": [
+    3132000.23,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3132000.23
+   ],
+   "2024-04": [
+    3132000.23,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3132000.23
+   ],
+   "2024-05": [
+    3132000.23,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3132000.23
+   ],
+   "2024-06": [
+    3132000.23,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3132000.23
+   ],
+   "2024-07": [
+    3132000.23,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3132000.23
+   ],
+   "2024-08": [
+    3132000.23,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3132000.23
+   ],
+   "2024-09": [
+    3663218.69,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3663218.69
+   ],
+   "2024-10": [
+    3663218.69,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3663218.69
+   ],
+   "2024-11": [
+    3663218.69,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3663218.69
+   ],
+   "2024-12": [
+    3663218.69,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3663218.69
+   ],
+   "2025-01": [
+    3077608.9,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3077608.9
+   ],
+   "2025-02": [
+    3077608.9,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3077608.9
+   ],
+   "2025-03": [
+    3077608.9,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3077608.9
+   ],
+   "2025-04": [
+    3077608.9,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3077608.9
+   ],
+   "2025-05": [
+    3077608.9,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3077608.9
+   ],
+   "2025-06": [
+    3077608.9,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3077608.9
+   ],
+   "2025-07": [
+    3077608.9,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3077608.9
+   ],
+   "2025-08": [
+    3077608.9,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3077608.9
+   ],
+   "2025-09": [
+    5009411.12,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5009411.12
+   ],
+   "2025-10": [
+    5009411.12,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5009411.12
+   ],
+   "2025-11": [
+    5009411.12,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5009411.12
+   ],
+   "2025-12": [
+    5009411.12,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5009411.12
+   ]
+  }
+ },
+ "pinto": {
+  "ine": "28113",
+  "regimen": "general",
+  "poblacion_ine_2025": 56651,
+  "anios_media": [
+   "2021",
+   "2022",
+   "2023",
+   "2024"
+  ],
+  "por_anio": {
+   "2021": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 12162871.56,
+     "reintegros_liquidaciones": 84240.48,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 12078631.08,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 84240.48
+    },
+    "por_habitante": {
+     "bruto": 214.7,
+     "reintegros_liquidaciones": 1.49,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 213.21,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 1.49
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2022": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 13921916.28,
+     "reintegros_liquidaciones": 374280.4,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 13547635.88,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 374280.4
+    },
+    "por_habitante": {
+     "bruto": 245.75,
+     "reintegros_liquidaciones": 6.61,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 239.14,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 6.61
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2023": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 14246498.52,
+     "reintegros_liquidaciones": 84240.48,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 14162258.04,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 84240.48
+    },
+    "por_habitante": {
+     "bruto": 251.48,
+     "reintegros_liquidaciones": 1.49,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 249.99,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 1.49
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2024": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 15031449.64,
+     "reintegros_liquidaciones": 84240.48,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 14947209.16,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 84240.48
+    },
+    "por_habitante": {
+     "bruto": 265.33,
+     "reintegros_liquidaciones": 1.49,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 263.85,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 1.49
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2025": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 17299126.04,
+     "reintegros_liquidaciones": 84240.48,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 17214885.56,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 84240.48
+    },
+    "por_habitante": {
+     "bruto": 305.36,
+     "reintegros_liquidaciones": 1.49,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 303.88,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 1.49
+    },
+    "pct_retenido_deuda": 0.0
+   }
+  },
+  "media_2021_2024": {
+   "bruto": 244.31,
+   "reintegros_liquidaciones": 2.77,
+   "retencion_compensacion_deudas": 0.0,
+   "otras_retenciones": 0.0,
+   "retencion_art36": 0.0,
+   "liquido": 241.55,
+   "retenciones_deuda": 0.0,
+   "retenciones_totales": 2.77,
+   "pct_retenido_deuda": 0.0
+  },
+  "por_mes": {
+   "2021-01": [
+    1013572.63,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1006552.59
+   ],
+   "2021-02": [
+    1013572.63,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1006552.59
+   ],
+   "2021-03": [
+    1013572.63,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1006552.59
+   ],
+   "2021-04": [
+    1013572.63,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1006552.59
+   ],
+   "2021-05": [
+    1013572.63,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1006552.59
+   ],
+   "2021-06": [
+    1013572.63,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1006552.59
+   ],
+   "2021-07": [
+    1013572.63,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1006552.59
+   ],
+   "2021-08": [
+    1013572.63,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1006552.59
+   ],
+   "2021-09": [
+    1013572.63,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1006552.59
+   ],
+   "2021-10": [
+    1013572.63,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1006552.59
+   ],
+   "2021-11": [
+    1013572.63,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1006552.59
+   ],
+   "2021-12": [
+    1013572.63,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1006552.59
+   ],
+   "2022-01": [
+    1160159.69,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1153139.65
+   ],
+   "2022-02": [
+    1160159.69,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1153139.65
+   ],
+   "2022-03": [
+    1160159.69,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1153139.65
+   ],
+   "2022-04": [
+    1160159.69,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1153139.65
+   ],
+   "2022-05": [
+    1160159.69,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1153139.65
+   ],
+   "2022-06": [
+    1160159.69,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1153139.65
+   ],
+   "2022-07": [
+    1160159.69,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1153139.65
+   ],
+   "2022-08": [
+    1160159.69,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1153139.65
+   ],
+   "2022-09": [
+    1160159.69,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1153139.65
+   ],
+   "2022-10": [
+    1160159.69,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1153139.65
+   ],
+   "2022-11": [
+    1160159.69,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1153139.65
+   ],
+   "2022-12": [
+    1160159.69,
+    297059.96,
+    0.0,
+    0.0,
+    0.0,
+    863099.73
+   ],
+   "2023-01": [
+    1187208.21,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1180188.17
+   ],
+   "2023-02": [
+    1187208.21,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1180188.17
+   ],
+   "2023-03": [
+    1187208.21,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1180188.17
+   ],
+   "2023-04": [
+    1187208.21,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1180188.17
+   ],
+   "2023-05": [
+    1187208.21,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1180188.17
+   ],
+   "2023-06": [
+    1187208.21,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1180188.17
+   ],
+   "2023-07": [
+    1187208.21,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1180188.17
+   ],
+   "2023-08": [
+    1187208.21,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1180188.17
+   ],
+   "2023-09": [
+    1187208.21,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1180188.17
+   ],
+   "2023-10": [
+    1187208.21,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1180188.17
+   ],
+   "2023-11": [
+    1187208.21,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1180188.17
+   ],
+   "2023-12": [
+    1187208.21,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1180188.17
+   ],
+   "2024-01": [
+    1191873.45,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1184853.41
+   ],
+   "2024-02": [
+    1191873.45,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1184853.41
+   ],
+   "2024-03": [
+    1191873.45,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1184853.41
+   ],
+   "2024-04": [
+    1191873.45,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1184853.41
+   ],
+   "2024-05": [
+    1191873.45,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1184853.41
+   ],
+   "2024-06": [
+    1191873.45,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1184853.41
+   ],
+   "2024-07": [
+    1191873.45,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1184853.41
+   ],
+   "2024-08": [
+    1191873.45,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1184853.41
+   ],
+   "2024-09": [
+    1374115.51,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1367095.47
+   ],
+   "2024-10": [
+    1374115.51,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1367095.47
+   ],
+   "2024-11": [
+    1374115.51,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1367095.47
+   ],
+   "2024-12": [
+    1374115.51,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1367095.47
+   ],
+   "2025-01": [
+    1187208.21,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1180188.17
+   ],
+   "2025-02": [
+    1187208.21,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1180188.17
+   ],
+   "2025-03": [
+    1187208.21,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1180188.17
+   ],
+   "2025-04": [
+    1187208.21,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1180188.17
+   ],
+   "2025-05": [
+    1187208.21,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1180188.17
+   ],
+   "2025-06": [
+    1187208.21,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1180188.17
+   ],
+   "2025-07": [
+    1187208.21,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1180188.17
+   ],
+   "2025-08": [
+    1187208.21,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1180188.17
+   ],
+   "2025-09": [
+    1950365.09,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1943345.05
+   ],
+   "2025-10": [
+    1950365.09,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1943345.05
+   ],
+   "2025-11": [
+    1950365.09,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1943345.05
+   ],
+   "2025-12": [
+    1950365.09,
+    7020.04,
+    0.0,
+    0.0,
+    0.0,
+    1943345.05
+   ]
+  }
+ },
+ "torrejon": {
+  "ine": "28148",
+  "regimen": "cesion",
+  "poblacion_ine_2025": 143526,
+  "anios_media": [
+   "2021",
+   "2022",
+   "2023",
+   "2024"
+  ],
+  "por_anio": {
+   "2021": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 1,
+    "euros": {
+     "bruto": 32407837.08,
+     "reintegros_liquidaciones": 299672.28,
+     "retencion_compensacion_deudas": 1628.5,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 32106536.3,
+     "retenciones_deuda": 1628.5,
+     "retenciones_totales": 301300.78
+    },
+    "por_habitante": {
+     "bruto": 225.8,
+     "reintegros_liquidaciones": 2.09,
+     "retencion_compensacion_deudas": 0.01,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 223.7,
+     "retenciones_deuda": 0.01,
+     "retenciones_totales": 2.1
+    },
+    "pct_retenido_deuda": 0.01
+   },
+   "2022": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 37178910.6,
+     "reintegros_liquidaciones": 1878261.18,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 35300649.42,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 1878261.18
+    },
+    "por_habitante": {
+     "bruto": 259.04,
+     "reintegros_liquidaciones": 13.09,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 245.95,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 13.09
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2023": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 37991092.2,
+     "reintegros_liquidaciones": 299672.28,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 37691419.92,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 299672.28
+    },
+    "por_habitante": {
+     "bruto": 264.7,
+     "reintegros_liquidaciones": 2.09,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 262.61,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 2.09
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2024": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 39935674.32,
+     "reintegros_liquidaciones": 299672.28,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 39636002.04,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 299672.28
+    },
+    "por_habitante": {
+     "bruto": 278.25,
+     "reintegros_liquidaciones": 2.09,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 276.16,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 2.09
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2025": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 44140635.4,
+     "reintegros_liquidaciones": 299672.28,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 43840963.12,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 299672.28
+    },
+    "por_habitante": {
+     "bruto": 307.54,
+     "reintegros_liquidaciones": 2.09,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 305.46,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 2.09
+    },
+    "pct_retenido_deuda": 0.0
+   }
+  },
+  "media_2021_2024": {
+   "bruto": 256.95,
+   "reintegros_liquidaciones": 4.84,
+   "retencion_compensacion_deudas": 0.0,
+   "otras_retenciones": 0.0,
+   "retencion_art36": 0.0,
+   "liquido": 252.11,
+   "retenciones_deuda": 0.0,
+   "retenciones_totales": 4.84,
+   "pct_retenido_deuda": 0.0
+  },
+  "por_mes": {
+   "2021-01": [
+    2700653.09,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    2675680.4
+   ],
+   "2021-02": [
+    2700653.09,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    2675680.4
+   ],
+   "2021-03": [
+    2700653.09,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    2675680.4
+   ],
+   "2021-04": [
+    2700653.09,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    2675680.4
+   ],
+   "2021-05": [
+    2700653.09,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    2675680.4
+   ],
+   "2021-06": [
+    2700653.09,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    2675680.4
+   ],
+   "2021-07": [
+    2700653.09,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    2675680.4
+   ],
+   "2021-08": [
+    2700653.09,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    2675680.4
+   ],
+   "2021-09": [
+    2700653.09,
+    24972.69,
+    1628.5,
+    0.0,
+    0.0,
+    2674051.9
+   ],
+   "2021-10": [
+    2700653.09,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    2675680.4
+   ],
+   "2021-11": [
+    2700653.09,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    2675680.4
+   ],
+   "2021-12": [
+    2700653.09,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    2675680.4
+   ],
+   "2022-01": [
+    3098242.55,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3073269.86
+   ],
+   "2022-02": [
+    3098242.55,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3073269.86
+   ],
+   "2022-03": [
+    3098242.55,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3073269.86
+   ],
+   "2022-04": [
+    3098242.55,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3073269.86
+   ],
+   "2022-05": [
+    3098242.55,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3073269.86
+   ],
+   "2022-06": [
+    3098242.55,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3073269.86
+   ],
+   "2022-07": [
+    3098242.55,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3073269.86
+   ],
+   "2022-08": [
+    3098242.55,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3073269.86
+   ],
+   "2022-09": [
+    3098242.55,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3073269.86
+   ],
+   "2022-10": [
+    3098242.55,
+    621653.78,
+    0.0,
+    0.0,
+    0.0,
+    2476588.77
+   ],
+   "2022-11": [
+    3098242.55,
+    382526.41,
+    0.0,
+    0.0,
+    0.0,
+    2715716.14
+   ],
+   "2022-12": [
+    3098242.55,
+    649326.78,
+    0.0,
+    0.0,
+    0.0,
+    2448915.77
+   ],
+   "2023-01": [
+    3165924.35,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3140951.66
+   ],
+   "2023-02": [
+    3165924.35,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3140951.66
+   ],
+   "2023-03": [
+    3165924.35,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3140951.66
+   ],
+   "2023-04": [
+    3165924.35,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3140951.66
+   ],
+   "2023-05": [
+    3165924.35,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3140951.66
+   ],
+   "2023-06": [
+    3165924.35,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3140951.66
+   ],
+   "2023-07": [
+    3165924.35,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3140951.66
+   ],
+   "2023-08": [
+    3165924.35,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3140951.66
+   ],
+   "2023-09": [
+    3165924.35,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3140951.66
+   ],
+   "2023-10": [
+    3165924.35,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3140951.66
+   ],
+   "2023-11": [
+    3165924.35,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3140951.66
+   ],
+   "2023-12": [
+    3165924.35,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3140951.66
+   ],
+   "2024-01": [
+    3186882.46,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3161909.77
+   ],
+   "2024-02": [
+    3186882.46,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3161909.77
+   ],
+   "2024-03": [
+    3186882.46,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3161909.77
+   ],
+   "2024-04": [
+    3186882.46,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3161909.77
+   ],
+   "2024-05": [
+    3186882.46,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3161909.77
+   ],
+   "2024-06": [
+    3186882.46,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3161909.77
+   ],
+   "2024-07": [
+    3186882.46,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3161909.77
+   ],
+   "2024-08": [
+    3186882.46,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3161909.77
+   ],
+   "2024-09": [
+    3610153.66,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3585180.97
+   ],
+   "2024-10": [
+    3610153.66,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3585180.97
+   ],
+   "2024-11": [
+    3610153.66,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3585180.97
+   ],
+   "2024-12": [
+    3610153.66,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3585180.97
+   ],
+   "2025-01": [
+    3165924.35,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3140951.66
+   ],
+   "2025-02": [
+    3165924.35,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3140951.66
+   ],
+   "2025-03": [
+    3165924.35,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3140951.66
+   ],
+   "2025-04": [
+    3165924.35,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3140951.66
+   ],
+   "2025-05": [
+    3165924.35,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3140951.66
+   ],
+   "2025-06": [
+    3165924.35,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3140951.66
+   ],
+   "2025-07": [
+    3165924.35,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3140951.66
+   ],
+   "2025-08": [
+    3165924.35,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    3140951.66
+   ],
+   "2025-09": [
+    4703310.15,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    4678337.46
+   ],
+   "2025-10": [
+    4703310.15,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    4678337.46
+   ],
+   "2025-11": [
+    4703310.15,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    4678337.46
+   ],
+   "2025-12": [
+    4703310.15,
+    24972.69,
+    0.0,
+    0.0,
+    0.0,
+    4678337.46
+   ]
+  }
+ },
+ "pozuelo": {
+  "ine": "28115",
+  "regimen": "cesion",
+  "poblacion_ine_2025": 89770,
+  "anios_media": [
+   "2021",
+   "2022",
+   "2023",
+   "2024"
+  ],
+  "por_anio": {
+   "2021": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 1,
+    "euros": {
+     "bruto": 20576258.76,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 7661.49,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 20568597.27,
+     "retenciones_deuda": 7661.49,
+     "retenciones_totales": 7661.49
+    },
+    "por_habitante": {
+     "bruto": 229.21,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.09,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 229.13,
+     "retenciones_deuda": 0.09,
+     "retenciones_totales": 0.09
+    },
+    "pct_retenido_deuda": 0.04
+   },
+   "2022": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 1,
+    "euros": {
+     "bruto": 22260087.96,
+     "reintegros_liquidaciones": 825936.06,
+     "retencion_compensacion_deudas": 47808.63,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 1683621.2,
+     "liquido": 21386343.27,
+     "retenciones_deuda": 47808.63,
+     "retenciones_totales": 873744.69
+    },
+    "por_habitante": {
+     "bruto": 247.97,
+     "reintegros_liquidaciones": 9.2,
+     "retencion_compensacion_deudas": 0.53,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 18.75,
+     "liquido": 238.23,
+     "retenciones_deuda": 0.53,
+     "retenciones_totales": 9.73
+    },
+    "pct_retenido_deuda": 0.21
+   },
+   "2023": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 23748157.8,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 23748157.8,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "por_habitante": {
+     "bruto": 264.54,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 264.54,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2024": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 25639658.2,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 25639658.2,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "por_habitante": {
+     "bruto": 285.61,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 285.61,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2025": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 28628546.52,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 28628546.52,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "por_habitante": {
+     "bruto": 318.91,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 318.91,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "pct_retenido_deuda": 0.0
+   }
+  },
+  "media_2021_2024": {
+   "bruto": 256.83,
+   "reintegros_liquidaciones": 2.3,
+   "retencion_compensacion_deudas": 0.15,
+   "otras_retenciones": 0.0,
+   "retencion_art36": 4.69,
+   "liquido": 254.38,
+   "retenciones_deuda": 0.15,
+   "retenciones_totales": 2.46,
+   "pct_retenido_deuda": 0.06
+  },
+  "por_mes": {
+   "2021-01": [
+    1714688.23,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1714688.23
+   ],
+   "2021-02": [
+    1714688.23,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1714688.23
+   ],
+   "2021-03": [
+    1714688.23,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1714688.23
+   ],
+   "2021-04": [
+    1714688.23,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1714688.23
+   ],
+   "2021-05": [
+    1714688.23,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1714688.23
+   ],
+   "2021-06": [
+    1714688.23,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1714688.23
+   ],
+   "2021-07": [
+    1714688.23,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1714688.23
+   ],
+   "2021-08": [
+    1714688.23,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1714688.23
+   ],
+   "2021-09": [
+    1714688.23,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1714688.23
+   ],
+   "2021-10": [
+    1714688.23,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1714688.23
+   ],
+   "2021-11": [
+    1714688.23,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1714688.23
+   ],
+   "2021-12": [
+    1714688.23,
+    0.0,
+    7661.49,
+    0.0,
+    0.0,
+    1707026.74
+   ],
+   "2022-01": [
+    1855007.33,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1855007.33
+   ],
+   "2022-02": [
+    1855007.33,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1855007.33
+   ],
+   "2022-03": [
+    1855007.33,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1855007.33
+   ],
+   "2022-04": [
+    1855007.33,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1855007.33
+   ],
+   "2022-05": [
+    1855007.33,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1855007.33
+   ],
+   "2022-06": [
+    1855007.33,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1855007.33
+   ],
+   "2022-07": [
+    1855007.33,
+    0.0,
+    47808.63,
+    0.0,
+    0.0,
+    1807198.7
+   ],
+   "2022-08": [
+    1855007.33,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1855007.33
+   ],
+   "2022-09": [
+    1855007.33,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1855007.33
+   ],
+   "2022-10": [
+    1855007.33,
+    654549.93,
+    0.0,
+    0.0,
+    0.0,
+    1200457.4
+   ],
+   "2022-11": [
+    1855007.33,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1855007.33
+   ],
+   "2022-12": [
+    1855007.33,
+    171386.13,
+    0.0,
+    0.0,
+    1683621.2,
+    1683621.2
+   ],
+   "2023-01": [
+    1979013.15,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1979013.15
+   ],
+   "2023-02": [
+    1979013.15,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1979013.15
+   ],
+   "2023-03": [
+    1979013.15,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1979013.15
+   ],
+   "2023-04": [
+    1979013.15,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1979013.15
+   ],
+   "2023-05": [
+    1979013.15,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1979013.15
+   ],
+   "2023-06": [
+    1979013.15,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1979013.15
+   ],
+   "2023-07": [
+    1979013.15,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1979013.15
+   ],
+   "2023-08": [
+    1979013.15,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1979013.15
+   ],
+   "2023-09": [
+    1979013.15,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1979013.15
+   ],
+   "2023-10": [
+    1979013.15,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1979013.15
+   ],
+   "2023-11": [
+    1979013.15,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1979013.15
+   ],
+   "2023-12": [
+    1979013.15,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1979013.15
+   ],
+   "2024-01": [
+    1997071.44,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1997071.44
+   ],
+   "2024-02": [
+    1997071.44,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1997071.44
+   ],
+   "2024-03": [
+    1997071.44,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1997071.44
+   ],
+   "2024-04": [
+    1997071.44,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1997071.44
+   ],
+   "2024-05": [
+    1997071.44,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1997071.44
+   ],
+   "2024-06": [
+    1997071.44,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1997071.44
+   ],
+   "2024-07": [
+    1997071.44,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1997071.44
+   ],
+   "2024-08": [
+    1997071.44,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1997071.44
+   ],
+   "2024-09": [
+    2415771.67,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2415771.67
+   ],
+   "2024-10": [
+    2415771.67,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2415771.67
+   ],
+   "2024-11": [
+    2415771.67,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2415771.67
+   ],
+   "2024-12": [
+    2415771.67,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2415771.67
+   ],
+   "2025-01": [
+    1979013.15,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1979013.15
+   ],
+   "2025-02": [
+    1979013.15,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1979013.15
+   ],
+   "2025-03": [
+    1979013.15,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1979013.15
+   ],
+   "2025-04": [
+    1979013.15,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1979013.15
+   ],
+   "2025-05": [
+    1979013.15,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1979013.15
+   ],
+   "2025-06": [
+    1979013.15,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1979013.15
+   ],
+   "2025-07": [
+    1979013.15,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1979013.15
+   ],
+   "2025-08": [
+    1979013.15,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1979013.15
+   ],
+   "2025-09": [
+    3199110.33,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3199110.33
+   ],
+   "2025-10": [
+    3199110.33,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3199110.33
+   ],
+   "2025-11": [
+    3199110.33,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3199110.33
+   ],
+   "2025-12": [
+    3199110.33,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3199110.33
+   ]
+  }
+ },
+ "majadahonda": {
+  "ine": "28080",
+  "regimen": "general",
+  "poblacion_ine_2025": 73625,
+  "anios_media": [
+   "2021",
+   "2022",
+   "2023",
+   "2024"
+  ],
+  "por_anio": {
+   "2021": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 16218894.96,
+     "reintegros_liquidaciones": 285806.08,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 15933088.88,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 285806.08
+    },
+    "por_habitante": {
+     "bruto": 220.29,
+     "reintegros_liquidaciones": 3.88,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 216.41,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 3.88
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2022": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 18353326.08,
+     "reintegros_liquidaciones": 382360.96,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 17970965.12,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 382360.96
+    },
+    "por_habitante": {
+     "bruto": 249.28,
+     "reintegros_liquidaciones": 5.19,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 244.09,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 5.19
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2023": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 18761748.6,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 18761748.6,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "por_habitante": {
+     "bruto": 254.83,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 254.83,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2024": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 19525918.48,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 19525918.48,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "por_habitante": {
+     "bruto": 265.21,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 265.21,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "pct_retenido_deuda": 0.0
+   },
+   "2025": {
+    "meses": 12,
+    "meses_con_compensacion_deudas": 0,
+    "euros": {
+     "bruto": 22033713.88,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 22033713.88,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "por_habitante": {
+     "bruto": 299.27,
+     "reintegros_liquidaciones": 0.0,
+     "retencion_compensacion_deudas": 0.0,
+     "otras_retenciones": 0.0,
+     "retencion_art36": 0.0,
+     "liquido": 299.27,
+     "retenciones_deuda": 0.0,
+     "retenciones_totales": 0.0
+    },
+    "pct_retenido_deuda": 0.0
+   }
+  },
+  "media_2021_2024": {
+   "bruto": 247.4,
+   "reintegros_liquidaciones": 2.27,
+   "retencion_compensacion_deudas": 0.0,
+   "otras_retenciones": 0.0,
+   "retencion_art36": 0.0,
+   "liquido": 245.13,
+   "retenciones_deuda": 0.0,
+   "retenciones_totales": 2.27,
+   "pct_retenido_deuda": 0.0
+  },
+  "por_mes": {
+   "2021-01": [
+    1351574.58,
+    23817.12,
+    0.0,
+    0.0,
+    0.0,
+    1327757.46
+   ],
+   "2021-02": [
+    1351574.58,
+    23817.12,
+    0.0,
+    0.0,
+    0.0,
+    1327757.46
+   ],
+   "2021-03": [
+    1351574.58,
+    23817.12,
+    0.0,
+    0.0,
+    0.0,
+    1327757.46
+   ],
+   "2021-04": [
+    1351574.58,
+    23817.12,
+    0.0,
+    0.0,
+    0.0,
+    1327757.46
+   ],
+   "2021-05": [
+    1351574.58,
+    23817.12,
+    0.0,
+    0.0,
+    0.0,
+    1327757.46
+   ],
+   "2021-06": [
+    1351574.58,
+    23817.12,
+    0.0,
+    0.0,
+    0.0,
+    1327757.46
+   ],
+   "2021-07": [
+    1351574.58,
+    23817.12,
+    0.0,
+    0.0,
+    0.0,
+    1327757.46
+   ],
+   "2021-08": [
+    1351574.58,
+    23817.12,
+    0.0,
+    0.0,
+    0.0,
+    1327757.46
+   ],
+   "2021-09": [
+    1351574.58,
+    23817.12,
+    0.0,
+    0.0,
+    0.0,
+    1327757.46
+   ],
+   "2021-10": [
+    1351574.58,
+    23817.12,
+    0.0,
+    0.0,
+    0.0,
+    1327757.46
+   ],
+   "2021-11": [
+    1351574.58,
+    23817.12,
+    0.0,
+    0.0,
+    0.0,
+    1327757.46
+   ],
+   "2021-12": [
+    1351574.58,
+    23817.76,
+    0.0,
+    0.0,
+    0.0,
+    1327756.82
+   ],
+   "2022-01": [
+    1529443.84,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1529443.84
+   ],
+   "2022-02": [
+    1529443.84,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1529443.84
+   ],
+   "2022-03": [
+    1529443.84,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1529443.84
+   ],
+   "2022-04": [
+    1529443.84,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1529443.84
+   ],
+   "2022-05": [
+    1529443.84,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1529443.84
+   ],
+   "2022-06": [
+    1529443.84,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1529443.84
+   ],
+   "2022-07": [
+    1529443.84,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1529443.84
+   ],
+   "2022-08": [
+    1529443.84,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1529443.84
+   ],
+   "2022-09": [
+    1529443.84,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1529443.84
+   ],
+   "2022-10": [
+    1529443.84,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1529443.84
+   ],
+   "2022-11": [
+    1529443.84,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1529443.84
+   ],
+   "2022-12": [
+    1529443.84,
+    382360.96,
+    0.0,
+    0.0,
+    0.0,
+    1147082.88
+   ],
+   "2023-01": [
+    1563479.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1563479.05
+   ],
+   "2023-02": [
+    1563479.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1563479.05
+   ],
+   "2023-03": [
+    1563479.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1563479.05
+   ],
+   "2023-04": [
+    1563479.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1563479.05
+   ],
+   "2023-05": [
+    1563479.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1563479.05
+   ],
+   "2023-06": [
+    1563479.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1563479.05
+   ],
+   "2023-07": [
+    1563479.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1563479.05
+   ],
+   "2023-08": [
+    1563479.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1563479.05
+   ],
+   "2023-09": [
+    1563479.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1563479.05
+   ],
+   "2023-10": [
+    1563479.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1563479.05
+   ],
+   "2023-11": [
+    1563479.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1563479.05
+   ],
+   "2023-12": [
+    1563479.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1563479.05
+   ],
+   "2024-01": [
+    1548349.21,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1548349.21
+   ],
+   "2024-02": [
+    1548349.21,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1548349.21
+   ],
+   "2024-03": [
+    1548349.21,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1548349.21
+   ],
+   "2024-04": [
+    1548349.21,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1548349.21
+   ],
+   "2024-05": [
+    1548349.21,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1548349.21
+   ],
+   "2024-06": [
+    1548349.21,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1548349.21
+   ],
+   "2024-07": [
+    1548349.21,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1548349.21
+   ],
+   "2024-08": [
+    1548349.21,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1548349.21
+   ],
+   "2024-09": [
+    1784781.2,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1784781.2
+   ],
+   "2024-10": [
+    1784781.2,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1784781.2
+   ],
+   "2024-11": [
+    1784781.2,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1784781.2
+   ],
+   "2024-12": [
+    1784781.2,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1784781.2
+   ],
+   "2025-01": [
+    1563479.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1563479.05
+   ],
+   "2025-02": [
+    1563479.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1563479.05
+   ],
+   "2025-03": [
+    1563479.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1563479.05
+   ],
+   "2025-04": [
+    1563479.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1563479.05
+   ],
+   "2025-05": [
+    1563479.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1563479.05
+   ],
+   "2025-06": [
+    1563479.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1563479.05
+   ],
+   "2025-07": [
+    1563479.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1563479.05
+   ],
+   "2025-08": [
+    1563479.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1563479.05
+   ],
+   "2025-09": [
+    2381470.37,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2381470.37
+   ],
+   "2025-10": [
+    2381470.37,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2381470.37
+   ],
+   "2025-11": [
+    2381470.37,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2381470.37
+   ],
+   "2025-12": [
+    2381470.37,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2381470.37
+   ]
+  }
+ }
+}

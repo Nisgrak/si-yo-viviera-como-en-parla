@@ -1,0 +1,5728 @@
+{
+ "_meta": {
+  "fuente": {
+   "2021": "https://serviciostelematicosext.hacienda.gob.es/SGFAL/CONPREL/Consulta/DescargaFichero?CCAA=&TipoDato=Liquidaciones&Ejercicio=2021&TipoPublicacion=Access",
+   "2022": "https://serviciostelematicosext.hacienda.gob.es/SGFAL/CONPREL/Consulta/DescargaFichero?CCAA=&TipoDato=Liquidaciones&Ejercicio=2022&TipoPublicacion=Access",
+   "2023": "https://serviciostelematicosext.hacienda.gob.es/SGFAL/CONPREL/Consulta/DescargaFichero?CCAA=&TipoDato=Liquidaciones&Ejercicio=2023&TipoPublicacion=Access",
+   "2024": "https://serviciostelematicosext.hacienda.gob.es/SGFAL/CONPREL/Consulta/DescargaFichero?CCAA=&TipoDato=Liquidaciones&Ejercicio=2024&TipoPublicacion=Access"
+  },
+  "tabla": "tb_funcional_cons (consolidado), columna importe = obligaciones reconocidas netas; cdcta = capítulo económico (1 personal, 2 bienes y servicios, 4 transferencias corrientes, 6 inversiones, 7 transferencias de capital...).",
+  "poblacion": "BASES.total de datos/datos.js (INE 1-1-2025), la misma todos los años",
+  "nota": "Cada código de programa se da tal cual lo publica Hacienda: los niveles se solapan (44 incluye 441, que incluye 4411). Los ayuntamientos usan el nivel que quieren: un gasto puede estar solo en 441 sin desglose en 4411."
+ },
+ "programas": {
+  "13": "Seguridad y movilidad ciudadana",
+  "130": "Administración General de la Seguridad y Protección Civil",
+  "132": "Seguridad y Orden Público",
+  "133": "Ordenación del tráfico y del estacionamiento",
+  "134": "Movilidad urbana",
+  "135": "Protección civil",
+  "136": "Servicio de prevención y extinción de incendios",
+  "4": "ACTUACIONES DE CARÁCTER ECONÓMICO",
+  "42": "Industria y energía",
+  "420": "Administración General de Industria y energía",
+  "422": "Industria",
+  "425": "Energía",
+  "43": "Comercio, turismo y pequeñas y medianas empresas",
+  "430": "Administración General de Comercio, turismo y pequeñas y medianas empresas",
+  "431": "Comercio",
+  "4311": "Ferias",
+  "4312": "Mercados, Abastos y Lonjas",
+  "4313": "Comercio Ambulante",
+  "432": "Información y promoción turística",
+  "433": "Desarrollo empresarial",
+  "44": "Transporte público",
+  "440": "Administración general del transporte",
+  "441": "Transporte de viajeros",
+  "4411": "Transporte colectivo urbano de viajeros",
+  "4412": "Otro transporte de viajeros",
+  "442": "Infraestructuras del transporte",
+  "45": "Infraestructuras",
+  "450": "Administración General de Infraestructuras",
+  "459": "Otras infraestructuras",
+  "49": "Otras actuaciones de carácter económico",
+  "491": "Sociedad de la información",
+  "492": "Gestión del conocimiento",
+  "493": "Protección de consumidores y usuarios"
+ },
+ "municipios": {
+  "parla": {
+   "ine": "28106",
+   "poblacion_ine_2025": 137471,
+   "por_anio": {
+    "2021": {
+     "13": {
+      "euros": 11175065.26,
+      "eur_hab": 81.29,
+      "por_capitulo_euros": {
+       "1": 7903680.27,
+       "2": 3171222.36,
+       "6": 100162.63
+      }
+     },
+     "130": {
+      "euros": 8080607.3,
+      "eur_hab": 58.78,
+      "por_capitulo_euros": {
+       "1": 7903680.27,
+       "2": 76764.4,
+       "6": 100162.63
+      }
+     },
+     "132": {
+      "euros": 542.36,
+      "eur_hab": 0.0,
+      "por_capitulo_euros": {
+       "2": 542.36
+      }
+     },
+     "136": {
+      "euros": 3093915.6,
+      "eur_hab": 22.51,
+      "por_capitulo_euros": {
+       "2": 3093915.6
+      }
+     },
+     "4": {
+      "euros": 11355668.05,
+      "eur_hab": 82.6,
+      "por_capitulo_euros": {
+       "1": 507258.11,
+       "2": 157973.1,
+       "4": 1930793.42,
+       "7": 8759643.42
+      }
+     },
+     "43": {
+      "euros": 786456.41,
+      "eur_hab": 5.72,
+      "por_capitulo_euros": {
+       "1": 492005.46,
+       "2": 60250.95,
+       "4": 234200.0
+      }
+     },
+     "430": {
+      "euros": 786456.41,
+      "eur_hab": 5.72,
+      "por_capitulo_euros": {
+       "1": 492005.46,
+       "2": 60250.95,
+       "4": 234200.0
+      }
+     },
+     "44": {
+      "euros": 10569211.64,
+      "eur_hab": 76.88,
+      "por_capitulo_euros": {
+       "1": 15252.65,
+       "2": 97722.15,
+       "4": 1696593.42,
+       "7": 8759643.42
+      }
+     },
+     "440": {
+      "euros": 833744.35,
+      "eur_hab": 6.06,
+      "por_capitulo_euros": {
+       "1": 15252.65,
+       "2": 97722.15,
+       "4": 720769.55
+      }
+     },
+     "441": {
+      "euros": 9735467.29,
+      "eur_hab": 70.82,
+      "por_capitulo_euros": {
+       "4": 975823.87,
+       "7": 8759643.42
+      }
+     },
+     "4412": {
+      "euros": 9735467.29,
+      "eur_hab": 70.82,
+      "por_capitulo_euros": {
+       "4": 975823.87,
+       "7": 8759643.42
+      }
+     }
+    },
+    "2022": {
+     "13": {
+      "euros": 11809289.74,
+      "eur_hab": 85.9,
+      "por_capitulo_euros": {
+       "1": 8111310.2,
+       "2": 3393946.78,
+       "6": 304032.76
+      }
+     },
+     "130": {
+      "euros": 8715374.14,
+      "eur_hab": 63.4,
+      "por_capitulo_euros": {
+       "1": 8111310.2,
+       "2": 300031.18,
+       "6": 304032.76
+      }
+     },
+     "136": {
+      "euros": 3093915.6,
+      "eur_hab": 22.51,
+      "por_capitulo_euros": {
+       "2": 3093915.6
+      }
+     },
+     "4": {
+      "euros": 39610923.19,
+      "eur_hab": 288.14,
+      "por_capitulo_euros": {
+       "1": 442375.58,
+       "2": 264812.29,
+       "4": 1077466.27,
+       "7": 37826269.05
+      }
+     },
+     "43": {
+      "euros": 697927.15,
+      "eur_hab": 5.08,
+      "por_capitulo_euros": {
+       "1": 429860.88,
+       "2": 39066.27,
+       "4": 229000.0
+      }
+     },
+     "430": {
+      "euros": 697927.15,
+      "eur_hab": 5.08,
+      "por_capitulo_euros": {
+       "1": 429860.88,
+       "2": 39066.27,
+       "4": 229000.0
+      }
+     },
+     "44": {
+      "euros": 38912996.04,
+      "eur_hab": 283.06,
+      "por_capitulo_euros": {
+       "1": 12514.7,
+       "2": 225746.02,
+       "4": 848466.27,
+       "7": 37826269.05
+      }
+     },
+     "440": {
+      "euros": 683289.66,
+      "eur_hab": 4.97,
+      "por_capitulo_euros": {
+       "1": 12514.7,
+       "2": 225746.02,
+       "4": 445028.94
+      }
+     },
+     "441": {
+      "euros": 8419046.67,
+      "eur_hab": 61.24,
+      "por_capitulo_euros": {
+       "4": 403437.33,
+       "7": 8015609.34
+      }
+     },
+     "4412": {
+      "euros": 8419046.67,
+      "eur_hab": 61.24,
+      "por_capitulo_euros": {
+       "4": 403437.33,
+       "7": 8015609.34
+      }
+     },
+     "442": {
+      "euros": 29810659.71,
+      "eur_hab": 216.85,
+      "por_capitulo_euros": {
+       "7": 29810659.71
+      }
+     }
+    },
+    "2023": {
+     "13": {
+      "euros": 12651869.71,
+      "eur_hab": 92.03,
+      "por_capitulo_euros": {
+       "1": 9009841.85,
+       "2": 3334812.84,
+       "6": 307215.02
+      }
+     },
+     "130": {
+      "euros": 9557954.11,
+      "eur_hab": 69.53,
+      "por_capitulo_euros": {
+       "1": 9009841.85,
+       "2": 240897.24,
+       "6": 307215.02
+      }
+     },
+     "136": {
+      "euros": 3093915.6,
+      "eur_hab": 22.51,
+      "por_capitulo_euros": {
+       "2": 3093915.6
+      }
+     },
+     "4": {
+      "euros": 5488633.33,
+      "eur_hab": 39.93,
+      "por_capitulo_euros": {
+       "1": 463264.18,
+       "2": 291950.23,
+       "4": 2274464.32,
+       "7": 2458954.6
+      }
+     },
+     "43": {
+      "euros": 709043.04,
+      "eur_hab": 5.16,
+      "por_capitulo_euros": {
+       "1": 448474.08,
+       "2": 31568.96,
+       "4": 229000.0
+      }
+     },
+     "430": {
+      "euros": 709043.04,
+      "eur_hab": 5.16,
+      "por_capitulo_euros": {
+       "1": 448474.08,
+       "2": 31568.96,
+       "4": 229000.0
+      }
+     },
+     "44": {
+      "euros": 4779590.29,
+      "eur_hab": 34.77,
+      "por_capitulo_euros": {
+       "1": 14790.1,
+       "2": 260381.27,
+       "4": 2045464.32,
+       "7": 2458954.6
+      }
+     },
+     "440": {
+      "euros": 928609.23,
+      "eur_hab": 6.75,
+      "por_capitulo_euros": {
+       "1": 14790.1,
+       "2": 260381.27,
+       "4": 653437.86
+      }
+     },
+     "441": {
+      "euros": 3850981.06,
+      "eur_hab": 28.01,
+      "por_capitulo_euros": {
+       "4": 1392026.46,
+       "7": 2458954.6
+      }
+     },
+     "4412": {
+      "euros": 3850981.06,
+      "eur_hab": 28.01,
+      "por_capitulo_euros": {
+       "4": 1392026.46,
+       "7": 2458954.6
+      }
+     }
+    },
+    "2024": {
+     "13": {
+      "euros": 12700174.2,
+      "eur_hab": 92.38,
+      "por_capitulo_euros": {
+       "1": 9343003.74,
+       "2": 3322357.55,
+       "6": 34812.91
+      }
+     },
+     "130": {
+      "euros": 9606258.6,
+      "eur_hab": 69.88,
+      "por_capitulo_euros": {
+       "1": 9343003.74,
+       "2": 228441.95,
+       "6": 34812.91
+      }
+     },
+     "136": {
+      "euros": 3093915.6,
+      "eur_hab": 22.51,
+      "por_capitulo_euros": {
+       "2": 3093915.6
+      }
+     },
+     "4": {
+      "euros": 3754338.29,
+      "eur_hab": 27.31,
+      "por_capitulo_euros": {
+       "1": 415831.1,
+       "2": 263302.93,
+       "4": 882437.86,
+       "7": 2192766.4
+      }
+     },
+     "43": {
+      "euros": 632319.17,
+      "eur_hab": 4.6,
+      "por_capitulo_euros": {
+       "1": 375616.12,
+       "2": 27703.05,
+       "4": 229000.0
+      }
+     },
+     "430": {
+      "euros": 632319.17,
+      "eur_hab": 4.6,
+      "por_capitulo_euros": {
+       "1": 375616.12,
+       "2": 27703.05,
+       "4": 229000.0
+      }
+     },
+     "44": {
+      "euros": 3122019.12,
+      "eur_hab": 22.71,
+      "por_capitulo_euros": {
+       "1": 40214.98,
+       "2": 235599.88,
+       "4": 653437.86,
+       "7": 2192766.4
+      }
+     },
+     "440": {
+      "euros": 929252.72,
+      "eur_hab": 6.76,
+      "por_capitulo_euros": {
+       "1": 40214.98,
+       "2": 235599.88,
+       "4": 653437.86
+      }
+     },
+     "441": {
+      "euros": 2192766.4,
+      "eur_hab": 15.95,
+      "por_capitulo_euros": {
+       "7": 2192766.4
+      }
+     },
+     "4412": {
+      "euros": 2192766.4,
+      "eur_hab": 15.95,
+      "por_capitulo_euros": {
+       "7": 2192766.4
+      }
+     }
+    }
+   },
+   "media_2021_2024_eur_hab": {
+    "13": 87.9,
+    "130": 65.4,
+    "136": 22.51,
+    "4": 109.49,
+    "43": 5.14,
+    "430": 5.14,
+    "44": 104.36,
+    "440": 6.13,
+    "441": 44.0,
+    "4412": 44.0,
+    "442": 54.21
+   }
+  },
+  "getafe": {
+   "ine": "28065",
+   "poblacion_ine_2025": 193238,
+   "por_anio": {
+    "2021": {
+     "13": {
+      "euros": 22338872.23,
+      "eur_hab": 115.6,
+      "por_capitulo_euros": {
+       "1": 16133710.63,
+       "2": 4535694.45,
+       "4": 183925.7,
+       "6": 1485541.45
+      }
+     },
+     "132": {
+      "euros": 16544474.02,
+      "eur_hab": 85.62,
+      "por_capitulo_euros": {
+       "1": 15306935.71,
+       "2": 852727.5,
+       "6": 384810.81
+      }
+     },
+     "133": {
+      "euros": 2138377.58,
+      "eur_hab": 11.07,
+      "por_capitulo_euros": {
+       "1": 540126.05,
+       "2": 316823.86,
+       "4": 183925.7,
+       "6": 1097501.97
+      }
+     },
+     "134": {
+      "euros": 532020.43,
+      "eur_hab": 2.75,
+      "por_capitulo_euros": {
+       "1": 286648.87,
+       "2": 245371.56
+      }
+     },
+     "135": {
+      "euros": 30084.6,
+      "eur_hab": 0.16,
+      "por_capitulo_euros": {
+       "2": 26855.93,
+       "6": 3228.67
+      }
+     },
+     "136": {
+      "euros": 3093915.6,
+      "eur_hab": 16.01,
+      "por_capitulo_euros": {
+       "2": 3093915.6
+      }
+     },
+     "4": {
+      "euros": 5355287.37,
+      "eur_hab": 27.71,
+      "por_capitulo_euros": {
+       "1": 435661.81,
+       "4": 4569374.79,
+       "6": 350250.77
+      }
+     },
+     "42": {
+      "euros": 3150493.37,
+      "eur_hab": 16.3,
+      "por_capitulo_euros": {
+       "4": 3150493.37
+      }
+     },
+     "422": {
+      "euros": 3150493.37,
+      "eur_hab": 16.3,
+      "por_capitulo_euros": {
+       "4": 3150493.37
+      }
+     },
+     "44": {
+      "euros": 1418881.42,
+      "eur_hab": 7.34,
+      "por_capitulo_euros": {
+       "4": 1418881.42
+      }
+     },
+     "441": {
+      "euros": 1418881.42,
+      "eur_hab": 7.34,
+      "por_capitulo_euros": {
+       "4": 1418881.42
+      }
+     },
+     "4411": {
+      "euros": 1418881.42,
+      "eur_hab": 7.34,
+      "por_capitulo_euros": {
+       "4": 1418881.42
+      }
+     },
+     "49": {
+      "euros": 785912.58,
+      "eur_hab": 4.07,
+      "por_capitulo_euros": {
+       "1": 435661.81,
+       "6": 350250.77
+      }
+     },
+     "491": {
+      "euros": 488271.22,
+      "eur_hab": 2.53,
+      "por_capitulo_euros": {
+       "1": 138020.45,
+       "6": 350250.77
+      }
+     },
+     "493": {
+      "euros": 297641.36,
+      "eur_hab": 1.54,
+      "por_capitulo_euros": {
+       "1": 297641.36
+      }
+     }
+    },
+    "2022": {
+     "13": {
+      "euros": 24824505.93,
+      "eur_hab": 128.47,
+      "por_capitulo_euros": {
+       "1": 16466009.97,
+       "2": 4526498.98,
+       "4": 193605.0,
+       "6": 3638391.98
+      }
+     },
+     "132": {
+      "euros": 16244481.53,
+      "eur_hab": 84.06,
+      "por_capitulo_euros": {
+       "1": 15657553.65,
+       "2": 560156.65,
+       "4": 6000.0,
+       "6": 20771.23
+      }
+     },
+     "133": {
+      "euros": 4960331.37,
+      "eur_hab": 25.67,
+      "por_capitulo_euros": {
+       "1": 532522.74,
+       "2": 622582.88,
+       "4": 187605.0,
+       "6": 3617620.75
+      }
+     },
+     "134": {
+      "euros": 485520.22,
+      "eur_hab": 2.51,
+      "por_capitulo_euros": {
+       "1": 275933.58,
+       "2": 209586.64
+      }
+     },
+     "135": {
+      "euros": 40257.21,
+      "eur_hab": 0.21,
+      "por_capitulo_euros": {
+       "2": 40257.21
+      }
+     },
+     "136": {
+      "euros": 3093915.6,
+      "eur_hab": 16.01,
+      "por_capitulo_euros": {
+       "2": 3093915.6
+      }
+     },
+     "4": {
+      "euros": 5959349.73,
+      "eur_hab": 30.84,
+      "por_capitulo_euros": {
+       "1": 482216.37,
+       "4": 5196718.74,
+       "6": 124509.0,
+       "7": 155905.62
+      }
+     },
+     "42": {
+      "euros": 3483514.41,
+      "eur_hab": 18.03,
+      "por_capitulo_euros": {
+       "4": 3391087.93,
+       "7": 92426.48
+      }
+     },
+     "422": {
+      "euros": 3483514.41,
+      "eur_hab": 18.03,
+      "por_capitulo_euros": {
+       "4": 3391087.93,
+       "7": 92426.48
+      }
+     },
+     "44": {
+      "euros": 1790303.45,
+      "eur_hab": 9.26,
+      "por_capitulo_euros": {
+       "4": 1790303.45
+      }
+     },
+     "441": {
+      "euros": 1790303.45,
+      "eur_hab": 9.26,
+      "por_capitulo_euros": {
+       "4": 1790303.45
+      }
+     },
+     "4411": {
+      "euros": 1790303.45,
+      "eur_hab": 9.26,
+      "por_capitulo_euros": {
+       "4": 1790303.45
+      }
+     },
+     "49": {
+      "euros": 685531.87,
+      "eur_hab": 3.55,
+      "por_capitulo_euros": {
+       "1": 482216.37,
+       "4": 15327.36,
+       "6": 124509.0,
+       "7": 63479.14
+      }
+     },
+     "491": {
+      "euros": 366685.28,
+      "eur_hab": 1.9,
+      "por_capitulo_euros": {
+       "1": 178697.14,
+       "6": 124509.0,
+       "7": 63479.14
+      }
+     },
+     "493": {
+      "euros": 318846.59,
+      "eur_hab": 1.65,
+      "por_capitulo_euros": {
+       "1": 303519.23,
+       "4": 15327.36
+      }
+     }
+    },
+    "2023": {
+     "13": {
+      "euros": 23932614.75,
+      "eur_hab": 123.85,
+      "por_capitulo_euros": {
+       "1": 16308067.21,
+       "2": 4691110.65,
+       "4": 187605.0,
+       "6": 2745831.89
+      }
+     },
+     "132": {
+      "euros": 16563684.34,
+      "eur_hab": 85.72,
+      "por_capitulo_euros": {
+       "1": 15457513.75,
+       "2": 1004663.88,
+       "6": 101506.71
+      }
+     },
+     "133": {
+      "euros": 3672817.06,
+      "eur_hab": 19.01,
+      "por_capitulo_euros": {
+       "1": 544731.88,
+       "2": 401904.19,
+       "4": 187605.0,
+       "6": 2538575.99
+      }
+     },
+     "134": {
+      "euros": 475870.58,
+      "eur_hab": 2.46,
+      "por_capitulo_euros": {
+       "1": 305821.58,
+       "2": 170049.0
+      }
+     },
+     "135": {
+      "euros": 126327.17,
+      "eur_hab": 0.65,
+      "por_capitulo_euros": {
+       "2": 20577.98,
+       "6": 105749.19
+      }
+     },
+     "136": {
+      "euros": 3093915.6,
+      "eur_hab": 16.01,
+      "por_capitulo_euros": {
+       "2": 3093915.6
+      }
+     },
+     "4": {
+      "euros": 6264351.5,
+      "eur_hab": 32.42,
+      "por_capitulo_euros": {
+       "1": 460525.17,
+       "4": 5803826.33
+      }
+     },
+     "42": {
+      "euros": 3647788.57,
+      "eur_hab": 18.88,
+      "por_capitulo_euros": {
+       "4": 3647788.57
+      }
+     },
+     "422": {
+      "euros": 3647788.57,
+      "eur_hab": 18.88,
+      "por_capitulo_euros": {
+       "4": 3647788.57
+      }
+     },
+     "44": {
+      "euros": 2140855.74,
+      "eur_hab": 11.08,
+      "por_capitulo_euros": {
+       "4": 2140855.74
+      }
+     },
+     "441": {
+      "euros": 2140855.74,
+      "eur_hab": 11.08,
+      "por_capitulo_euros": {
+       "4": 2140855.74
+      }
+     },
+     "4411": {
+      "euros": 2140855.74,
+      "eur_hab": 11.08,
+      "por_capitulo_euros": {
+       "4": 2140855.74
+      }
+     },
+     "49": {
+      "euros": 475707.19,
+      "eur_hab": 2.46,
+      "por_capitulo_euros": {
+       "1": 460525.17,
+       "4": 15182.02
+      }
+     },
+     "491": {
+      "euros": 180090.06,
+      "eur_hab": 0.93,
+      "por_capitulo_euros": {
+       "1": 180090.06
+      }
+     },
+     "493": {
+      "euros": 295617.13,
+      "eur_hab": 1.53,
+      "por_capitulo_euros": {
+       "1": 280435.11,
+       "4": 15182.02
+      }
+     }
+    },
+    "2024": {
+     "13": {
+      "euros": 25673971.77,
+      "eur_hab": 132.86,
+      "por_capitulo_euros": {
+       "1": 17779919.65,
+       "2": 4754380.68,
+       "4": 306000.0,
+       "6": 2833671.44
+      }
+     },
+     "132": {
+      "euros": 18225125.78,
+      "eur_hab": 94.31,
+      "por_capitulo_euros": {
+       "1": 16924479.1,
+       "2": 1184756.13,
+       "4": 6000.0,
+       "6": 109890.55
+      }
+     },
+     "133": {
+      "euros": 3792822.28,
+      "eur_hab": 19.63,
+      "por_capitulo_euros": {
+       "1": 541775.25,
+       "2": 227266.14,
+       "4": 300000.0,
+       "6": 2723780.89
+      }
+     },
+     "134": {
+      "euros": 486054.62,
+      "eur_hab": 2.52,
+      "por_capitulo_euros": {
+       "1": 313665.3,
+       "2": 172389.32
+      }
+     },
+     "135": {
+      "euros": 76053.49,
+      "eur_hab": 0.39,
+      "por_capitulo_euros": {
+       "2": 76053.49
+      }
+     },
+     "136": {
+      "euros": 3093915.6,
+      "eur_hab": 16.01,
+      "por_capitulo_euros": {
+       "2": 3093915.6
+      }
+     },
+     "4": {
+      "euros": 4293596.98,
+      "eur_hab": 22.22,
+      "por_capitulo_euros": {
+       "1": 441594.57,
+       "2": 2474.75,
+       "4": 3784534.17,
+       "6": 64993.49
+      }
+     },
+     "42": {
+      "euros": 2545000.0,
+      "eur_hab": 13.17,
+      "por_capitulo_euros": {
+       "4": 2545000.0
+      }
+     },
+     "422": {
+      "euros": 2545000.0,
+      "eur_hab": 13.17,
+      "por_capitulo_euros": {
+       "4": 2545000.0
+      }
+     },
+     "44": {
+      "euros": 1235834.39,
+      "eur_hab": 6.4,
+      "por_capitulo_euros": {
+       "4": 1235834.39
+      }
+     },
+     "441": {
+      "euros": 1235834.39,
+      "eur_hab": 6.4,
+      "por_capitulo_euros": {
+       "4": 1235834.39
+      }
+     },
+     "4411": {
+      "euros": 1235834.39,
+      "eur_hab": 6.4,
+      "por_capitulo_euros": {
+       "4": 1235834.39
+      }
+     },
+     "49": {
+      "euros": 512762.59,
+      "eur_hab": 2.65,
+      "por_capitulo_euros": {
+       "1": 441594.57,
+       "2": 2474.75,
+       "4": 3699.78,
+       "6": 64993.49
+      }
+     },
+     "491": {
+      "euros": 224917.86,
+      "eur_hab": 1.16,
+      "por_capitulo_euros": {
+       "1": 159924.37,
+       "6": 64993.49
+      }
+     },
+     "493": {
+      "euros": 287844.73,
+      "eur_hab": 1.49,
+      "por_capitulo_euros": {
+       "1": 281670.2,
+       "2": 2474.75,
+       "4": 3699.78
+      }
+     }
+    }
+   },
+   "media_2021_2024_eur_hab": {
+    "13": 125.19,
+    "132": 87.43,
+    "133": 18.84,
+    "134": 2.56,
+    "135": 0.35,
+    "136": 16.01,
+    "4": 28.3,
+    "42": 16.59,
+    "422": 16.59,
+    "44": 8.52,
+    "441": 8.52,
+    "4411": 8.52,
+    "49": 3.18,
+    "491": 1.63,
+    "493": 1.55
+   }
+  },
+  "leganes": {
+   "ine": "28074",
+   "poblacion_ine_2025": 195734,
+   "por_anio": {
+    "2021": {
+     "13": {
+      "euros": 13576126.77,
+      "eur_hab": 69.36,
+      "por_capitulo_euros": {
+       "1": 10431416.95,
+       "2": 2359114.19,
+       "4": 728777.66,
+       "6": 56817.97
+      }
+     },
+     "130": {
+      "euros": 284863.26,
+      "eur_hab": 1.46,
+      "por_capitulo_euros": {
+       "1": 281468.16,
+       "2": 3395.1
+      }
+     },
+     "132": {
+      "euros": 10182465.14,
+      "eur_hab": 52.02,
+      "por_capitulo_euros": {
+       "1": 10087802.89,
+       "2": 94662.25
+      }
+     },
+     "133": {
+      "euros": 767426.6,
+      "eur_hab": 3.92,
+      "por_capitulo_euros": {
+       "2": 38648.94,
+       "4": 728777.66
+      }
+     },
+     "135": {
+      "euros": 58697.97,
+      "eur_hab": 0.3,
+      "por_capitulo_euros": {
+       "2": 1880.0,
+       "6": 56817.97
+      }
+     },
+     "136": {
+      "euros": 2282673.8,
+      "eur_hab": 11.66,
+      "por_capitulo_euros": {
+       "1": 62145.9,
+       "2": 2220527.9
+      }
+     },
+     "4": {
+      "euros": 743276.06,
+      "eur_hab": 3.8,
+      "por_capitulo_euros": {
+       "1": 535615.67,
+       "2": 45760.39,
+       "4": 161900.0
+      }
+     },
+     "42": {
+      "euros": 401760.4,
+      "eur_hab": 2.05,
+      "por_capitulo_euros": {
+       "1": 400920.4,
+       "2": 840.0
+      }
+     },
+     "420": {
+      "euros": 401760.4,
+      "eur_hab": 2.05,
+      "por_capitulo_euros": {
+       "1": 400920.4,
+       "2": 840.0
+      }
+     },
+     "49": {
+      "euros": 341515.66,
+      "eur_hab": 1.74,
+      "por_capitulo_euros": {
+       "1": 134695.27,
+       "2": 44920.39,
+       "4": 161900.0
+      }
+     },
+     "491": {
+      "euros": 341515.66,
+      "eur_hab": 1.74,
+      "por_capitulo_euros": {
+       "1": 134695.27,
+       "2": 44920.39,
+       "4": 161900.0
+      }
+     }
+    },
+    "2022": {
+     "13": {
+      "euros": 15347075.3,
+      "eur_hab": 78.41,
+      "por_capitulo_euros": {
+       "1": 10661095.01,
+       "2": 3974409.46,
+       "4": 661752.71,
+       "6": 49818.12
+      }
+     },
+     "130": {
+      "euros": 317657.74,
+      "eur_hab": 1.62,
+      "por_capitulo_euros": {
+       "1": 267839.62,
+       "6": 49818.12
+      }
+     },
+     "132": {
+      "euros": 11172747.29,
+      "eur_hab": 57.08,
+      "por_capitulo_euros": {
+       "1": 10375619.9,
+       "2": 797127.39
+      }
+     },
+     "133": {
+      "euros": 702499.06,
+      "eur_hab": 3.59,
+      "por_capitulo_euros": {
+       "2": 40746.35,
+       "4": 661752.71
+      }
+     },
+     "135": {
+      "euros": 42620.12,
+      "eur_hab": 0.22,
+      "por_capitulo_euros": {
+       "2": 42620.12
+      }
+     },
+     "136": {
+      "euros": 3111551.09,
+      "eur_hab": 15.9,
+      "por_capitulo_euros": {
+       "1": 17635.49,
+       "2": 3093915.6
+      }
+     },
+     "4": {
+      "euros": 689305.41,
+      "eur_hab": 3.52,
+      "por_capitulo_euros": {
+       "1": 657234.69,
+       "2": 32070.72
+      }
+     },
+     "42": {
+      "euros": 411466.68,
+      "eur_hab": 2.1,
+      "por_capitulo_euros": {
+       "1": 409966.76,
+       "2": 1499.92
+      }
+     },
+     "420": {
+      "euros": 411466.68,
+      "eur_hab": 2.1,
+      "por_capitulo_euros": {
+       "1": 409966.76,
+       "2": 1499.92
+      }
+     },
+     "49": {
+      "euros": 277838.73,
+      "eur_hab": 1.42,
+      "por_capitulo_euros": {
+       "1": 247267.93,
+       "2": 30570.8
+      }
+     },
+     "491": {
+      "euros": 277838.73,
+      "eur_hab": 1.42,
+      "por_capitulo_euros": {
+       "1": 247267.93,
+       "2": 30570.8
+      }
+     }
+    },
+    "2023": {
+     "13": {
+      "euros": 15237219.16,
+      "eur_hab": 77.85,
+      "por_capitulo_euros": {
+       "1": 12220636.39,
+       "2": 2147153.98,
+       "4": 788359.37,
+       "6": 81069.42
+      }
+     },
+     "130": {
+      "euros": 400347.48,
+      "eur_hab": 2.05,
+      "por_capitulo_euros": {
+       "1": 296587.8,
+       "2": 59890.26,
+       "6": 43869.42
+      }
+     },
+     "132": {
+      "euros": 12407037.57,
+      "eur_hab": 63.39,
+      "por_capitulo_euros": {
+       "1": 11924048.59,
+       "2": 445788.98,
+       "6": 37200.0
+      }
+     },
+     "133": {
+      "euros": 790159.37,
+      "eur_hab": 4.04,
+      "por_capitulo_euros": {
+       "2": 1800.0,
+       "4": 788359.37
+      }
+     },
+     "135": {
+      "euros": 92716.94,
+      "eur_hab": 0.47,
+      "por_capitulo_euros": {
+       "2": 92716.94
+      }
+     },
+     "136": {
+      "euros": 1546957.8,
+      "eur_hab": 7.9,
+      "por_capitulo_euros": {
+       "2": 1546957.8
+      }
+     },
+     "4": {
+      "euros": 1169051.02,
+      "eur_hab": 5.97,
+      "por_capitulo_euros": {
+       "1": 832507.89,
+       "2": 336543.13
+      }
+     },
+     "42": {
+      "euros": 555255.95,
+      "eur_hab": 2.84,
+      "por_capitulo_euros": {
+       "1": 553905.54,
+       "2": 1350.41
+      }
+     },
+     "420": {
+      "euros": 555255.95,
+      "eur_hab": 2.84,
+      "por_capitulo_euros": {
+       "1": 553905.54,
+       "2": 1350.41
+      }
+     },
+     "49": {
+      "euros": 613795.07,
+      "eur_hab": 3.14,
+      "por_capitulo_euros": {
+       "1": 278602.35,
+       "2": 335192.72
+      }
+     },
+     "491": {
+      "euros": 613795.07,
+      "eur_hab": 3.14,
+      "por_capitulo_euros": {
+       "1": 278602.35,
+       "2": 335192.72
+      }
+     }
+    },
+    "2024": {
+     "13": {
+      "euros": 18962698.88,
+      "eur_hab": 96.88,
+      "por_capitulo_euros": {
+       "1": 13409567.01,
+       "2": 5413160.12,
+       "6": 139971.75
+      }
+     },
+     "130": {
+      "euros": 349514.06,
+      "eur_hab": 1.79,
+      "por_capitulo_euros": {
+       "1": 308841.88,
+       "6": 40672.18
+      }
+     },
+     "132": {
+      "euros": 13926213.13,
+      "eur_hab": 71.15,
+      "por_capitulo_euros": {
+       "1": 13100725.13,
+       "2": 726188.43,
+       "6": 99299.57
+      }
+     },
+     "135": {
+      "euros": 46098.29,
+      "eur_hab": 0.24,
+      "por_capitulo_euros": {
+       "2": 46098.29
+      }
+     },
+     "136": {
+      "euros": 4640873.4,
+      "eur_hab": 23.71,
+      "por_capitulo_euros": {
+       "2": 4640873.4
+      }
+     },
+     "4": {
+      "euros": 1115760.85,
+      "eur_hab": 5.7,
+      "por_capitulo_euros": {
+       "1": 780968.8,
+       "2": 334792.05
+      }
+     },
+     "42": {
+      "euros": 433909.71,
+      "eur_hab": 2.22,
+      "por_capitulo_euros": {
+       "1": 432559.3,
+       "2": 1350.41
+      }
+     },
+     "420": {
+      "euros": 433909.71,
+      "eur_hab": 2.22,
+      "por_capitulo_euros": {
+       "1": 432559.3,
+       "2": 1350.41
+      }
+     },
+     "49": {
+      "euros": 681851.14,
+      "eur_hab": 3.48,
+      "por_capitulo_euros": {
+       "1": 348409.5,
+       "2": 333441.64
+      }
+     },
+     "491": {
+      "euros": 681851.14,
+      "eur_hab": 3.48,
+      "por_capitulo_euros": {
+       "1": 348409.5,
+       "2": 333441.64
+      }
+     }
+    }
+   },
+   "media_2021_2024_eur_hab": {
+    "13": 80.62,
+    "130": 1.73,
+    "132": 60.91,
+    "133": 2.89,
+    "135": 0.31,
+    "136": 14.79,
+    "4": 4.75,
+    "42": 2.3,
+    "420": 2.3,
+    "49": 2.44,
+    "491": 2.44
+   }
+  },
+  "fuenlabrada": {
+   "ine": "28058",
+   "poblacion_ine_2025": 190076,
+   "por_anio": {
+    "2021": {
+     "13": {
+      "euros": 17643651.16,
+      "eur_hab": 92.82,
+      "por_capitulo_euros": {
+       "1": 14559389.94,
+       "2": 3000251.07,
+       "4": 10500.0,
+       "6": 73510.15
+      }
+     },
+     "130": {
+      "euros": 291167.85,
+      "eur_hab": 1.53,
+      "por_capitulo_euros": {
+       "1": 291167.85
+      }
+     },
+     "132": {
+      "euros": 12556903.22,
+      "eur_hab": 66.06,
+      "por_capitulo_euros": {
+       "1": 10420894.17,
+       "2": 2122935.32,
+       "4": 10500.0,
+       "6": 2573.73
+      }
+     },
+     "133": {
+      "euros": 576970.46,
+      "eur_hab": 3.04,
+      "por_capitulo_euros": {
+       "2": 576970.46
+      }
+     },
+     "135": {
+      "euros": 9009.32,
+      "eur_hab": 0.05,
+      "por_capitulo_euros": {
+       "2": 9009.32
+      }
+     },
+     "136": {
+      "euros": 4209600.31,
+      "eur_hab": 22.15,
+      "por_capitulo_euros": {
+       "1": 3847327.92,
+       "2": 291335.97,
+       "6": 70936.42
+      }
+     },
+     "4": {
+      "euros": 4102920.92,
+      "eur_hab": 21.59,
+      "por_capitulo_euros": {
+       "1": 1159050.61,
+       "2": 236537.45,
+       "4": 2664197.83,
+       "6": 43135.03
+      }
+     },
+     "42": {
+      "euros": 197767.63,
+      "eur_hab": 1.04,
+      "por_capitulo_euros": {
+       "1": 197767.63
+      }
+     },
+     "422": {
+      "euros": 197767.63,
+      "eur_hab": 1.04,
+      "por_capitulo_euros": {
+       "1": 197767.63
+      }
+     },
+     "43": {
+      "euros": 249415.89,
+      "eur_hab": 1.31,
+      "por_capitulo_euros": {
+       "2": 183280.86,
+       "4": 23000.0,
+       "6": 43135.03
+      }
+     },
+     "430": {
+      "euros": 249415.89,
+      "eur_hab": 1.31,
+      "por_capitulo_euros": {
+       "2": 183280.86,
+       "4": 23000.0,
+       "6": 43135.03
+      }
+     },
+     "44": {
+      "euros": 2245954.42,
+      "eur_hab": 11.82,
+      "por_capitulo_euros": {
+       "2": 53256.59,
+       "4": 2192697.83
+      }
+     },
+     "440": {
+      "euros": 2245954.42,
+      "eur_hab": 11.82,
+      "por_capitulo_euros": {
+       "2": 53256.59,
+       "4": 2192697.83
+      }
+     },
+     "45": {
+      "euros": 1126199.97,
+      "eur_hab": 5.92,
+      "por_capitulo_euros": {
+       "1": 764699.97,
+       "4": 361500.0
+      }
+     },
+     "450": {
+      "euros": 764699.97,
+      "eur_hab": 4.02,
+      "por_capitulo_euros": {
+       "1": 764699.97
+      }
+     },
+     "459": {
+      "euros": 361500.0,
+      "eur_hab": 1.9,
+      "por_capitulo_euros": {
+       "4": 361500.0
+      }
+     },
+     "49": {
+      "euros": 283583.01,
+      "eur_hab": 1.49,
+      "por_capitulo_euros": {
+       "1": 196583.01,
+       "4": 87000.0
+      }
+     },
+     "491": {
+      "euros": 87000.0,
+      "eur_hab": 0.46,
+      "por_capitulo_euros": {
+       "4": 87000.0
+      }
+     },
+     "493": {
+      "euros": 196583.01,
+      "eur_hab": 1.03,
+      "por_capitulo_euros": {
+       "1": 196583.01
+      }
+     }
+    },
+    "2022": {
+     "13": {
+      "euros": 19853570.45,
+      "eur_hab": 104.45,
+      "por_capitulo_euros": {
+       "1": 16451955.92,
+       "2": 3081680.61,
+       "4": 10500.0,
+       "6": 309433.92
+      }
+     },
+     "130": {
+      "euros": 270845.84,
+      "eur_hab": 1.42,
+      "por_capitulo_euros": {
+       "1": 270845.84
+      }
+     },
+     "132": {
+      "euros": 14267001.43,
+      "eur_hab": 75.06,
+      "por_capitulo_euros": {
+       "1": 11832786.96,
+       "2": 2175937.45,
+       "4": 10500.0,
+       "6": 247777.02
+      }
+     },
+     "133": {
+      "euros": 729028.9,
+      "eur_hab": 3.84,
+      "por_capitulo_euros": {
+       "2": 729028.9
+      }
+     },
+     "135": {
+      "euros": 4503.75,
+      "eur_hab": 0.02,
+      "por_capitulo_euros": {
+       "2": 4503.75
+      }
+     },
+     "136": {
+      "euros": 4582190.53,
+      "eur_hab": 24.11,
+      "por_capitulo_euros": {
+       "1": 4348323.12,
+       "2": 172210.51,
+       "6": 61656.9
+      }
+     },
+     "4": {
+      "euros": 7654419.49,
+      "eur_hab": 40.27,
+      "por_capitulo_euros": {
+       "1": 1092168.82,
+       "2": 339647.86,
+       "4": 3540835.23,
+       "6": 312212.34,
+       "7": 2369555.24
+      }
+     },
+     "42": {
+      "euros": 193953.19,
+      "eur_hab": 1.02,
+      "por_capitulo_euros": {
+       "1": 193953.19
+      }
+     },
+     "422": {
+      "euros": 193953.19,
+      "eur_hab": 1.02,
+      "por_capitulo_euros": {
+       "1": 193953.19
+      }
+     },
+     "43": {
+      "euros": 329166.11,
+      "eur_hab": 1.73,
+      "por_capitulo_euros": {
+       "2": 206433.58,
+       "4": 122732.53
+      }
+     },
+     "430": {
+      "euros": 329166.11,
+      "eur_hab": 1.73,
+      "por_capitulo_euros": {
+       "2": 206433.58,
+       "4": 122732.53
+      }
+     },
+     "44": {
+      "euros": 5702584.56,
+      "eur_hab": 30.0,
+      "por_capitulo_euros": {
+       "2": 133214.28,
+       "4": 2887602.7,
+       "6": 312212.34,
+       "7": 2369555.24
+      }
+     },
+     "440": {
+      "euros": 5702584.56,
+      "eur_hab": 30.0,
+      "por_capitulo_euros": {
+       "2": 133214.28,
+       "4": 2887602.7,
+       "6": 312212.34,
+       "7": 2369555.24
+      }
+     },
+     "45": {
+      "euros": 1179815.26,
+      "eur_hab": 6.21,
+      "por_capitulo_euros": {
+       "1": 726315.26,
+       "4": 453500.0
+      }
+     },
+     "450": {
+      "euros": 726315.26,
+      "eur_hab": 3.82,
+      "por_capitulo_euros": {
+       "1": 726315.26
+      }
+     },
+     "459": {
+      "euros": 453500.0,
+      "eur_hab": 2.39,
+      "por_capitulo_euros": {
+       "4": 453500.0
+      }
+     },
+     "49": {
+      "euros": 248900.37,
+      "eur_hab": 1.31,
+      "por_capitulo_euros": {
+       "1": 171900.37,
+       "4": 77000.0
+      }
+     },
+     "491": {
+      "euros": 77000.0,
+      "eur_hab": 0.41,
+      "por_capitulo_euros": {
+       "4": 77000.0
+      }
+     },
+     "493": {
+      "euros": 171900.37,
+      "eur_hab": 0.9,
+      "por_capitulo_euros": {
+       "1": 171900.37
+      }
+     }
+    },
+    "2023": {
+     "13": {
+      "euros": 20794325.09,
+      "eur_hab": 109.4,
+      "por_capitulo_euros": {
+       "1": 16761169.4,
+       "2": 3073090.43,
+       "4": 10500.0,
+       "6": 949565.26
+      }
+     },
+     "130": {
+      "euros": 316692.11,
+      "eur_hab": 1.67,
+      "por_capitulo_euros": {
+       "1": 316692.11
+      }
+     },
+     "132": {
+      "euros": 14098461.16,
+      "eur_hab": 74.17,
+      "por_capitulo_euros": {
+       "1": 11863066.48,
+       "2": 2224894.68,
+       "4": 10500.0
+      }
+     },
+     "133": {
+      "euros": 1101529.9,
+      "eur_hab": 5.8,
+      "por_capitulo_euros": {
+       "2": 550680.51,
+       "6": 550849.39
+      }
+     },
+     "135": {
+      "euros": 3685.27,
+      "eur_hab": 0.02,
+      "por_capitulo_euros": {
+       "2": 3685.27
+      }
+     },
+     "136": {
+      "euros": 5273956.65,
+      "eur_hab": 27.75,
+      "por_capitulo_euros": {
+       "1": 4581410.81,
+       "2": 293829.97,
+       "6": 398715.87
+      }
+     },
+     "4": {
+      "euros": 8715011.55,
+      "eur_hab": 45.85,
+      "por_capitulo_euros": {
+       "1": 1217897.64,
+       "2": 255863.66,
+       "4": 3601161.79,
+       "6": 2994205.5,
+       "7": 645882.96
+      }
+     },
+     "42": {
+      "euros": 72677.95,
+      "eur_hab": 0.38,
+      "por_capitulo_euros": {
+       "1": 72677.95
+      }
+     },
+     "422": {
+      "euros": 72677.95,
+      "eur_hab": 0.38,
+      "por_capitulo_euros": {
+       "1": 72677.95
+      }
+     },
+     "43": {
+      "euros": 283674.56,
+      "eur_hab": 1.49,
+      "por_capitulo_euros": {
+       "2": 174479.43,
+       "4": 109195.13
+      }
+     },
+     "430": {
+      "euros": 283674.56,
+      "eur_hab": 1.49,
+      "por_capitulo_euros": {
+       "2": 174479.43,
+       "4": 109195.13
+      }
+     },
+     "44": {
+      "euros": 6689939.35,
+      "eur_hab": 35.2,
+      "por_capitulo_euros": {
+       "2": 81384.23,
+       "4": 2984466.66,
+       "6": 2994205.5,
+       "7": 629882.96
+      }
+     },
+     "440": {
+      "euros": 6689939.35,
+      "eur_hab": 35.2,
+      "por_capitulo_euros": {
+       "2": 81384.23,
+       "4": 2984466.66,
+       "6": 2994205.5,
+       "7": 629882.96
+      }
+     },
+     "45": {
+      "euros": 1403789.47,
+      "eur_hab": 7.39,
+      "por_capitulo_euros": {
+       "1": 967289.47,
+       "4": 436500.0
+      }
+     },
+     "450": {
+      "euros": 967289.47,
+      "eur_hab": 5.09,
+      "por_capitulo_euros": {
+       "1": 967289.47
+      }
+     },
+     "459": {
+      "euros": 436500.0,
+      "eur_hab": 2.3,
+      "por_capitulo_euros": {
+       "4": 436500.0
+      }
+     },
+     "49": {
+      "euros": 264930.22,
+      "eur_hab": 1.39,
+      "por_capitulo_euros": {
+       "1": 177930.22,
+       "4": 71000.0,
+       "7": 16000.0
+      }
+     },
+     "491": {
+      "euros": 87000.0,
+      "eur_hab": 0.46,
+      "por_capitulo_euros": {
+       "4": 71000.0,
+       "7": 16000.0
+      }
+     },
+     "493": {
+      "euros": 177930.22,
+      "eur_hab": 0.94,
+      "por_capitulo_euros": {
+       "1": 177930.22
+      }
+     }
+    },
+    "2024": {
+     "13": {
+      "euros": 21411447.38,
+      "eur_hab": 112.65,
+      "por_capitulo_euros": {
+       "1": 16398160.74,
+       "2": 3345406.77,
+       "4": 10500.0,
+       "6": 1657379.87
+      }
+     },
+     "130": {
+      "euros": 295580.78,
+      "eur_hab": 1.56,
+      "por_capitulo_euros": {
+       "1": 295580.78
+      }
+     },
+     "132": {
+      "euros": 15266631.44,
+      "eur_hab": 80.32,
+      "por_capitulo_euros": {
+       "1": 11344599.34,
+       "2": 2591741.04,
+       "4": 10500.0,
+       "6": 1319791.06
+      }
+     },
+     "133": {
+      "euros": 793998.54,
+      "eur_hab": 4.18,
+      "por_capitulo_euros": {
+       "2": 532573.18,
+       "6": 261425.36
+      }
+     },
+     "135": {
+      "euros": 4156.24,
+      "eur_hab": 0.02,
+      "por_capitulo_euros": {
+       "2": 4156.24
+      }
+     },
+     "136": {
+      "euros": 5051080.38,
+      "eur_hab": 26.57,
+      "por_capitulo_euros": {
+       "1": 4757980.62,
+       "2": 216936.31,
+       "6": 76163.45
+      }
+     },
+     "4": {
+      "euros": 5616473.69,
+      "eur_hab": 29.55,
+      "por_capitulo_euros": {
+       "1": 1072350.56,
+       "2": 339421.8,
+       "4": 2883334.73,
+       "7": 1321366.6
+      }
+     },
+     "42": {
+      "euros": 350.31,
+      "eur_hab": 0.0,
+      "por_capitulo_euros": {
+       "1": 350.31
+      }
+     },
+     "422": {
+      "euros": 350.31,
+      "eur_hab": 0.0,
+      "por_capitulo_euros": {
+       "1": 350.31
+      }
+     },
+     "43": {
+      "euros": 299516.98,
+      "eur_hab": 1.58,
+      "por_capitulo_euros": {
+       "2": 190217.38,
+       "4": 109299.6
+      }
+     },
+     "430": {
+      "euros": 299516.98,
+      "eur_hab": 1.58,
+      "por_capitulo_euros": {
+       "2": 190217.38,
+       "4": 109299.6
+      }
+     },
+     "44": {
+      "euros": 3765106.15,
+      "eur_hab": 19.81,
+      "por_capitulo_euros": {
+       "2": 149204.42,
+       "4": 2294535.13,
+       "7": 1321366.6
+      }
+     },
+     "440": {
+      "euros": 3765106.15,
+      "eur_hab": 19.81,
+      "por_capitulo_euros": {
+       "2": 149204.42,
+       "4": 2294535.13,
+       "7": 1321366.6
+      }
+     },
+     "45": {
+      "euros": 1388159.8,
+      "eur_hab": 7.3,
+      "por_capitulo_euros": {
+       "1": 908659.8,
+       "4": 479500.0
+      }
+     },
+     "450": {
+      "euros": 908659.8,
+      "eur_hab": 4.78,
+      "por_capitulo_euros": {
+       "1": 908659.8
+      }
+     },
+     "459": {
+      "euros": 479500.0,
+      "eur_hab": 2.52,
+      "por_capitulo_euros": {
+       "4": 479500.0
+      }
+     },
+     "49": {
+      "euros": 163340.45,
+      "eur_hab": 0.86,
+      "por_capitulo_euros": {
+       "1": 163340.45
+      }
+     },
+     "493": {
+      "euros": 163340.45,
+      "eur_hab": 0.86,
+      "por_capitulo_euros": {
+       "1": 163340.45
+      }
+     }
+    }
+   },
+   "media_2021_2024_eur_hab": {
+    "13": 104.83,
+    "130": 1.54,
+    "132": 73.9,
+    "133": 4.21,
+    "135": 0.03,
+    "136": 25.14,
+    "4": 34.31,
+    "42": 0.61,
+    "422": 0.61,
+    "43": 1.53,
+    "430": 1.53,
+    "44": 24.21,
+    "440": 24.21,
+    "45": 6.71,
+    "450": 4.43,
+    "459": 2.28,
+    "49": 1.26,
+    "491": 0.33,
+    "493": 0.93
+   }
+  },
+  "mostoles": {
+   "ine": "28092",
+   "poblacion_ine_2025": 214817,
+   "por_anio": {
+    "2021": {
+     "13": {
+      "euros": 21503680.35,
+      "eur_hab": 100.1,
+      "por_capitulo_euros": {
+       "1": 19704968.42,
+       "2": 1245140.63,
+       "6": 553571.3
+      }
+     },
+     "132": {
+      "euros": 16534992.77,
+      "eur_hab": 76.97,
+      "por_capitulo_euros": {
+       "1": 15912701.21,
+       "2": 602457.62,
+       "6": 19833.94
+      }
+     },
+     "133": {
+      "euros": 478784.03,
+      "eur_hab": 2.23,
+      "por_capitulo_euros": {
+       "2": 478784.03
+      }
+     },
+     "135": {
+      "euros": 37251.19,
+      "eur_hab": 0.17,
+      "por_capitulo_euros": {
+       "2": 27269.2,
+       "6": 9981.99
+      }
+     },
+     "136": {
+      "euros": 4452652.36,
+      "eur_hab": 20.73,
+      "por_capitulo_euros": {
+       "1": 3792267.21,
+       "2": 136629.78,
+       "6": 523755.37
+      }
+     },
+     "4": {
+      "euros": 1438549.97,
+      "eur_hab": 6.7,
+      "por_capitulo_euros": {
+       "1": 364919.04,
+       "2": 11907.31,
+       "4": 1061723.62
+      }
+     },
+     "44": {
+      "euros": 1115961.62,
+      "eur_hab": 5.19,
+      "por_capitulo_euros": {
+       "1": 54238.0,
+       "4": 1061723.62
+      }
+     },
+     "441": {
+      "euros": 1115961.62,
+      "eur_hab": 5.19,
+      "por_capitulo_euros": {
+       "1": 54238.0,
+       "4": 1061723.62
+      }
+     },
+     "4411": {
+      "euros": 1115961.62,
+      "eur_hab": 5.19,
+      "por_capitulo_euros": {
+       "1": 54238.0,
+       "4": 1061723.62
+      }
+     },
+     "49": {
+      "euros": 322588.35,
+      "eur_hab": 1.5,
+      "por_capitulo_euros": {
+       "1": 310681.04,
+       "2": 11907.31
+      }
+     },
+     "493": {
+      "euros": 322588.35,
+      "eur_hab": 1.5,
+      "por_capitulo_euros": {
+       "1": 310681.04,
+       "2": 11907.31
+      }
+     }
+    },
+    "2022": {
+     "13": {
+      "euros": 20777357.39,
+      "eur_hab": 96.72,
+      "por_capitulo_euros": {
+       "1": 19101646.77,
+       "2": 1543369.64,
+       "6": 132340.98
+      }
+     },
+     "132": {
+      "euros": 16657623.07,
+      "eur_hab": 77.54,
+      "por_capitulo_euros": {
+       "1": 15837219.06,
+       "2": 778864.71,
+       "6": 41539.3
+      }
+     },
+     "133": {
+      "euros": 604348.38,
+      "eur_hab": 2.81,
+      "por_capitulo_euros": {
+       "2": 604348.38
+      }
+     },
+     "135": {
+      "euros": 41002.37,
+      "eur_hab": 0.19,
+      "por_capitulo_euros": {
+       "2": 41002.37
+      }
+     },
+     "136": {
+      "euros": 3474383.57,
+      "eur_hab": 16.17,
+      "por_capitulo_euros": {
+       "1": 3264427.71,
+       "2": 119154.18,
+       "6": 90801.68
+      }
+     },
+     "4": {
+      "euros": 1252484.67,
+      "eur_hab": 5.83,
+      "por_capitulo_euros": {
+       "1": 344759.85,
+       "2": 5282.66,
+       "4": 902442.16
+      }
+     },
+     "44": {
+      "euros": 958613.0,
+      "eur_hab": 4.46,
+      "por_capitulo_euros": {
+       "1": 56170.84,
+       "4": 902442.16
+      }
+     },
+     "441": {
+      "euros": 958613.0,
+      "eur_hab": 4.46,
+      "por_capitulo_euros": {
+       "1": 56170.84,
+       "4": 902442.16
+      }
+     },
+     "4411": {
+      "euros": 958613.0,
+      "eur_hab": 4.46,
+      "por_capitulo_euros": {
+       "1": 56170.84,
+       "4": 902442.16
+      }
+     },
+     "49": {
+      "euros": 293871.67,
+      "eur_hab": 1.37,
+      "por_capitulo_euros": {
+       "1": 288589.01,
+       "2": 5282.66
+      }
+     },
+     "493": {
+      "euros": 293871.67,
+      "eur_hab": 1.37,
+      "por_capitulo_euros": {
+       "1": 288589.01,
+       "2": 5282.66
+      }
+     }
+    },
+    "2023": {
+     "13": {
+      "euros": 19872602.79,
+      "eur_hab": 92.51,
+      "por_capitulo_euros": {
+       "1": 16264584.08,
+       "2": 3484026.61,
+       "6": 123992.1
+      }
+     },
+     "132": {
+      "euros": 17453280.79,
+      "eur_hab": 81.25,
+      "por_capitulo_euros": {
+       "1": 16237115.17,
+       "2": 1204643.02,
+       "6": 11522.6
+      }
+     },
+     "133": {
+      "euros": 681859.93,
+      "eur_hab": 3.17,
+      "por_capitulo_euros": {
+       "2": 681859.93
+      }
+     },
+     "135": {
+      "euros": 158687.16,
+      "eur_hab": 0.74,
+      "por_capitulo_euros": {
+       "2": 46217.66,
+       "6": 112469.5
+      }
+     },
+     "136": {
+      "euros": 1578774.91,
+      "eur_hab": 7.35,
+      "por_capitulo_euros": {
+       "1": 27468.91,
+       "2": 1551306.0
+      }
+     },
+     "4": {
+      "euros": 1382381.49,
+      "eur_hab": 6.44,
+      "por_capitulo_euros": {
+       "1": 375398.68,
+       "2": 4861.52,
+       "4": 1002121.29
+      }
+     },
+     "44": {
+      "euros": 1060378.14,
+      "eur_hab": 4.94,
+      "por_capitulo_euros": {
+       "1": 58256.85,
+       "4": 1002121.29
+      }
+     },
+     "441": {
+      "euros": 1060378.14,
+      "eur_hab": 4.94,
+      "por_capitulo_euros": {
+       "1": 58256.85,
+       "4": 1002121.29
+      }
+     },
+     "4411": {
+      "euros": 1060378.14,
+      "eur_hab": 4.94,
+      "por_capitulo_euros": {
+       "1": 58256.85,
+       "4": 1002121.29
+      }
+     },
+     "49": {
+      "euros": 322003.35,
+      "eur_hab": 1.5,
+      "por_capitulo_euros": {
+       "1": 317141.83,
+       "2": 4861.52
+      }
+     },
+     "493": {
+      "euros": 322003.35,
+      "eur_hab": 1.5,
+      "por_capitulo_euros": {
+       "1": 317141.83,
+       "2": 4861.52
+      }
+     }
+    },
+    "2024": {
+     "13": {
+      "euros": 22022424.7,
+      "eur_hab": 102.52,
+      "por_capitulo_euros": {
+       "1": 17068777.91,
+       "2": 4655931.44,
+       "4": 9000.0,
+       "6": 288715.35
+      }
+     },
+     "132": {
+      "euros": 18511288.51,
+      "eur_hab": 86.17,
+      "por_capitulo_euros": {
+       "1": 17066711.53,
+       "2": 1353861.35,
+       "6": 90715.63
+      }
+     },
+     "133": {
+      "euros": 812604.68,
+      "eur_hab": 3.78,
+      "por_capitulo_euros": {
+       "2": 605604.96,
+       "4": 9000.0,
+       "6": 197999.72
+      }
+     },
+     "135": {
+      "euros": 103036.15,
+      "eur_hab": 0.48,
+      "por_capitulo_euros": {
+       "2": 103036.15
+      }
+     },
+     "136": {
+      "euros": 2595495.36,
+      "eur_hab": 12.08,
+      "por_capitulo_euros": {
+       "1": 2066.38,
+       "2": 2593428.98
+      }
+     },
+     "4": {
+      "euros": 1553980.71,
+      "eur_hab": 7.23,
+      "por_capitulo_euros": {
+       "1": 365875.85,
+       "2": 26700.0,
+       "4": 1161404.86
+      }
+     },
+     "43": {
+      "euros": 21342.14,
+      "eur_hab": 0.1,
+      "por_capitulo_euros": {
+       "2": 21342.14
+      }
+     },
+     "432": {
+      "euros": 21342.14,
+      "eur_hab": 0.1,
+      "por_capitulo_euros": {
+       "2": 21342.14
+      }
+     },
+     "44": {
+      "euros": 1232076.12,
+      "eur_hab": 5.74,
+      "por_capitulo_euros": {
+       "1": 70671.26,
+       "4": 1161404.86
+      }
+     },
+     "441": {
+      "euros": 1232076.12,
+      "eur_hab": 5.74,
+      "por_capitulo_euros": {
+       "1": 70671.26,
+       "4": 1161404.86
+      }
+     },
+     "4411": {
+      "euros": 1232076.12,
+      "eur_hab": 5.74,
+      "por_capitulo_euros": {
+       "1": 70671.26,
+       "4": 1161404.86
+      }
+     },
+     "49": {
+      "euros": 300562.45,
+      "eur_hab": 1.4,
+      "por_capitulo_euros": {
+       "1": 295204.59,
+       "2": 5357.86
+      }
+     },
+     "493": {
+      "euros": 300562.45,
+      "eur_hab": 1.4,
+      "por_capitulo_euros": {
+       "1": 295204.59,
+       "2": 5357.86
+      }
+     }
+    }
+   },
+   "media_2021_2024_eur_hab": {
+    "13": 97.96,
+    "132": 80.48,
+    "133": 3.0,
+    "135": 0.4,
+    "136": 14.08,
+    "4": 6.55,
+    "43": 0.03,
+    "432": 0.03,
+    "44": 5.08,
+    "441": 5.08,
+    "4411": 5.08,
+    "49": 1.44,
+    "493": 1.44
+   }
+  },
+  "alcorcon": {
+   "ine": "28007",
+   "poblacion_ine_2025": 175719,
+   "por_anio": {
+    "2021": {
+     "13": {
+      "euros": 20188287.51,
+      "eur_hab": 114.89,
+      "por_capitulo_euros": {
+       "1": 17673981.02,
+       "2": 1369887.03,
+       "4": 644210.35,
+       "6": 500209.11
+      }
+     },
+     "132": {
+      "euros": 14570379.55,
+      "eur_hab": 82.92,
+      "por_capitulo_euros": {
+       "1": 13302196.05,
+       "2": 622459.65,
+       "4": 642410.35,
+       "6": 3313.5
+      }
+     },
+     "134": {
+      "euros": 396569.25,
+      "eur_hab": 2.26,
+      "por_capitulo_euros": {
+       "1": 273.84,
+       "2": 370313.56,
+       "4": 1800.0,
+       "6": 24181.85
+      }
+     },
+     "135": {
+      "euros": 16822.29,
+      "eur_hab": 0.1,
+      "por_capitulo_euros": {
+       "2": 8958.55,
+       "6": 7863.74
+      }
+     },
+     "136": {
+      "euros": 5204516.42,
+      "eur_hab": 29.62,
+      "por_capitulo_euros": {
+       "1": 4371511.13,
+       "2": 368155.27,
+       "6": 464850.02
+      }
+     },
+     "4": {
+      "euros": 2397242.09,
+      "eur_hab": 13.64,
+      "por_capitulo_euros": {
+       "1": 712721.23,
+       "2": 1087963.05,
+       "4": 106747.03,
+       "6": 467418.51,
+       "7": 22392.27
+      }
+     },
+     "42": {
+      "euros": 292577.19,
+      "eur_hab": 1.67,
+      "por_capitulo_euros": {
+       "2": 9755.02,
+       "6": 260429.9,
+       "7": 22392.27
+      }
+     },
+     "425": {
+      "euros": 292577.19,
+      "eur_hab": 1.67,
+      "por_capitulo_euros": {
+       "2": 9755.02,
+       "6": 260429.9,
+       "7": 22392.27
+      }
+     },
+     "44": {
+      "euros": 107678.18,
+      "eur_hab": 0.61,
+      "por_capitulo_euros": {
+       "2": 931.15,
+       "4": 106747.03
+      }
+     },
+     "441": {
+      "euros": 107678.18,
+      "eur_hab": 0.61,
+      "por_capitulo_euros": {
+       "2": 931.15,
+       "4": 106747.03
+      }
+     },
+     "4411": {
+      "euros": 107678.18,
+      "eur_hab": 0.61,
+      "por_capitulo_euros": {
+       "2": 931.15,
+       "4": 106747.03
+      }
+     },
+     "49": {
+      "euros": 1996986.72,
+      "eur_hab": 11.36,
+      "por_capitulo_euros": {
+       "1": 712721.23,
+       "2": 1077276.88,
+       "6": 206988.61
+      }
+     },
+     "491": {
+      "euros": 1700910.36,
+      "eur_hab": 9.68,
+      "por_capitulo_euros": {
+       "1": 416644.87,
+       "2": 1077276.88,
+       "6": 206988.61
+      }
+     },
+     "493": {
+      "euros": 296076.36,
+      "eur_hab": 1.68,
+      "por_capitulo_euros": {
+       "1": 296076.36
+      }
+     }
+    },
+    "2022": {
+     "13": {
+      "euros": 20575949.75,
+      "eur_hab": 117.1,
+      "por_capitulo_euros": {
+       "1": 19025232.5,
+       "2": 1029156.42,
+       "4": 454282.2,
+       "6": 67278.63
+      }
+     },
+     "130": {
+      "euros": 148334.2,
+      "eur_hab": 0.84,
+      "por_capitulo_euros": {
+       "1": 148334.2
+      }
+     },
+     "132": {
+      "euros": 14915764.11,
+      "eur_hab": 84.88,
+      "por_capitulo_euros": {
+       "1": 14050562.62,
+       "2": 396653.57,
+       "4": 452482.2,
+       "6": 16065.72
+      }
+     },
+     "134": {
+      "euros": 466635.2,
+      "eur_hab": 2.66,
+      "por_capitulo_euros": {
+       "1": 13575.43,
+       "2": 451259.77,
+       "4": 1800.0
+      }
+     },
+     "135": {
+      "euros": 9205.2,
+      "eur_hab": 0.05,
+      "por_capitulo_euros": {
+       "2": 977.2,
+       "6": 8228.0
+      }
+     },
+     "136": {
+      "euros": 5036011.04,
+      "eur_hab": 28.66,
+      "por_capitulo_euros": {
+       "1": 4812760.25,
+       "2": 180265.88,
+       "6": 42984.91
+      }
+     },
+     "4": {
+      "euros": 2321713.7,
+      "eur_hab": 13.21,
+      "por_capitulo_euros": {
+       "1": 691750.67,
+       "2": 1008661.49,
+       "6": 504784.54,
+       "7": 116517.0
+      }
+     },
+     "42": {
+      "euros": 286483.92,
+      "eur_hab": 1.63,
+      "por_capitulo_euros": {
+       "2": 26166.28,
+       "6": 143800.64,
+       "7": 116517.0
+      }
+     },
+     "425": {
+      "euros": 286483.92,
+      "eur_hab": 1.63,
+      "por_capitulo_euros": {
+       "2": 26166.28,
+       "6": 143800.64,
+       "7": 116517.0
+      }
+     },
+     "49": {
+      "euros": 2035229.78,
+      "eur_hab": 11.58,
+      "por_capitulo_euros": {
+       "1": 691750.67,
+       "2": 982495.21,
+       "6": 360983.9
+      }
+     },
+     "491": {
+      "euros": 1780896.01,
+      "eur_hab": 10.13,
+      "por_capitulo_euros": {
+       "1": 437416.9,
+       "2": 982495.21,
+       "6": 360983.9
+      }
+     },
+     "493": {
+      "euros": 254333.77,
+      "eur_hab": 1.45,
+      "por_capitulo_euros": {
+       "1": 254333.77
+      }
+     }
+    },
+    "2023": {
+     "13": {
+      "euros": 24438601.63,
+      "eur_hab": 139.08,
+      "por_capitulo_euros": {
+       "1": 21409543.31,
+       "2": 1671847.28,
+       "4": 424574.83,
+       "6": 932636.21
+      }
+     },
+     "130": {
+      "euros": 468007.72,
+      "eur_hab": 2.66,
+      "por_capitulo_euros": {
+       "1": 468007.72
+      }
+     },
+     "132": {
+      "euros": 16935369.07,
+      "eur_hab": 96.38,
+      "por_capitulo_euros": {
+       "1": 15202680.26,
+       "2": 834392.55,
+       "4": 422774.83,
+       "6": 475521.43
+      }
+     },
+     "134": {
+      "euros": 772135.49,
+      "eur_hab": 4.39,
+      "por_capitulo_euros": {
+       "1": 57307.46,
+       "2": 385875.48,
+       "4": 1800.0,
+       "6": 327152.55
+      }
+     },
+     "135": {
+      "euros": 101733.22,
+      "eur_hab": 0.58,
+      "por_capitulo_euros": {
+       "2": 13644.26,
+       "6": 88088.96
+      }
+     },
+     "136": {
+      "euros": 6161356.13,
+      "eur_hab": 35.06,
+      "por_capitulo_euros": {
+       "1": 5681547.87,
+       "2": 437934.99,
+       "6": 41873.27
+      }
+     },
+     "4": {
+      "euros": 4876993.29,
+      "eur_hab": 27.75,
+      "por_capitulo_euros": {
+       "1": 818809.12,
+       "2": 1348257.07,
+       "4": 2122008.13,
+       "6": 278427.14,
+       "7": 309491.83
+      }
+     },
+     "42": {
+      "euros": 478956.79,
+      "eur_hab": 2.73,
+      "por_capitulo_euros": {
+       "2": 113137.08,
+       "6": 56327.88,
+       "7": 309491.83
+      }
+     },
+     "425": {
+      "euros": 478956.79,
+      "eur_hab": 2.73,
+      "por_capitulo_euros": {
+       "2": 113137.08,
+       "6": 56327.88,
+       "7": 309491.83
+      }
+     },
+     "44": {
+      "euros": 2122008.13,
+      "eur_hab": 12.08,
+      "por_capitulo_euros": {
+       "4": 2122008.13
+      }
+     },
+     "441": {
+      "euros": 2122008.13,
+      "eur_hab": 12.08,
+      "por_capitulo_euros": {
+       "4": 2122008.13
+      }
+     },
+     "4411": {
+      "euros": 2122008.13,
+      "eur_hab": 12.08,
+      "por_capitulo_euros": {
+       "4": 2122008.13
+      }
+     },
+     "49": {
+      "euros": 2276028.37,
+      "eur_hab": 12.95,
+      "por_capitulo_euros": {
+       "1": 818809.12,
+       "2": 1235119.99,
+       "6": 222099.26
+      }
+     },
+     "491": {
+      "euros": 2048598.25,
+      "eur_hab": 11.66,
+      "por_capitulo_euros": {
+       "1": 591379.0,
+       "2": 1235119.99,
+       "6": 222099.26
+      }
+     },
+     "493": {
+      "euros": 227430.12,
+      "eur_hab": 1.29,
+      "por_capitulo_euros": {
+       "1": 227430.12
+      }
+     }
+    },
+    "2024": {
+     "13": {
+      "euros": 24886434.08,
+      "eur_hab": 141.63,
+      "por_capitulo_euros": {
+       "1": 21227332.87,
+       "2": 1431330.54,
+       "4": 486136.32,
+       "6": 1741634.35
+      }
+     },
+     "130": {
+      "euros": 317742.07,
+      "eur_hab": 1.81,
+      "por_capitulo_euros": {
+       "1": 317742.07
+      }
+     },
+     "132": {
+      "euros": 17301171.9,
+      "eur_hab": 98.46,
+      "por_capitulo_euros": {
+       "1": 15129269.02,
+       "2": 598638.41,
+       "4": 484336.32,
+       "6": 1088928.15
+      }
+     },
+     "134": {
+      "euros": 952140.93,
+      "eur_hab": 5.42,
+      "por_capitulo_euros": {
+       "1": 40288.19,
+       "2": 431209.95,
+       "4": 1800.0,
+       "6": 478842.79
+      }
+     },
+     "135": {
+      "euros": 32479.68,
+      "eur_hab": 0.18,
+      "por_capitulo_euros": {
+       "2": 9021.85,
+       "6": 23457.83
+      }
+     },
+     "136": {
+      "euros": 6282899.5,
+      "eur_hab": 35.76,
+      "por_capitulo_euros": {
+       "1": 5740033.59,
+       "2": 392460.33,
+       "6": 150405.58
+      }
+     },
+     "4": {
+      "euros": 4736676.58,
+      "eur_hab": 26.96,
+      "por_capitulo_euros": {
+       "1": 925570.31,
+       "2": 1257449.0,
+       "4": 1301675.9,
+       "6": 1197878.21,
+       "7": 54103.16
+      }
+     },
+     "42": {
+      "euros": 1137207.23,
+      "eur_hab": 6.47,
+      "por_capitulo_euros": {
+       "2": 31534.22,
+       "6": 1051569.85,
+       "7": 54103.16
+      }
+     },
+     "425": {
+      "euros": 1137207.23,
+      "eur_hab": 6.47,
+      "por_capitulo_euros": {
+       "2": 31534.22,
+       "6": 1051569.85,
+       "7": 54103.16
+      }
+     },
+     "44": {
+      "euros": 1301675.9,
+      "eur_hab": 7.41,
+      "por_capitulo_euros": {
+       "4": 1301675.9
+      }
+     },
+     "441": {
+      "euros": 1301675.9,
+      "eur_hab": 7.41,
+      "por_capitulo_euros": {
+       "4": 1301675.9
+      }
+     },
+     "4411": {
+      "euros": 1301675.9,
+      "eur_hab": 7.41,
+      "por_capitulo_euros": {
+       "4": 1301675.9
+      }
+     },
+     "49": {
+      "euros": 2297793.45,
+      "eur_hab": 13.08,
+      "por_capitulo_euros": {
+       "1": 925570.31,
+       "2": 1225914.78,
+       "6": 146308.36
+      }
+     },
+     "491": {
+      "euros": 2096349.67,
+      "eur_hab": 11.93,
+      "por_capitulo_euros": {
+       "1": 732709.07,
+       "2": 1217332.24,
+       "6": 146308.36
+      }
+     },
+     "493": {
+      "euros": 201443.78,
+      "eur_hab": 1.15,
+      "por_capitulo_euros": {
+       "1": 192861.24,
+       "2": 8582.54
+      }
+     }
+    }
+   },
+   "media_2021_2024_eur_hab": {
+    "13": 128.18,
+    "130": 1.33,
+    "132": 90.66,
+    "134": 3.68,
+    "135": 0.23,
+    "136": 32.27,
+    "4": 20.39,
+    "42": 3.12,
+    "425": 3.12,
+    "44": 5.03,
+    "441": 5.03,
+    "4411": 5.03,
+    "49": 12.24,
+    "491": 10.85,
+    "493": 1.39
+   }
+  },
+  "alcobendas": {
+   "ine": "28006",
+   "poblacion_ine_2025": 123342,
+   "por_anio": {
+    "2021": {
+     "13": {
+      "euros": 20490437.59,
+      "eur_hab": 166.13,
+      "por_capitulo_euros": {
+       "1": 14633941.75,
+       "2": 5767834.96,
+       "6": 88660.88
+      }
+     },
+     "130": {
+      "euros": 962581.7,
+      "eur_hab": 7.8,
+      "por_capitulo_euros": {
+       "1": 649317.69,
+       "2": 298435.1,
+       "6": 14828.91
+      }
+     },
+     "132": {
+      "euros": 14477665.2,
+      "eur_hab": 117.38,
+      "por_capitulo_euros": {
+       "1": 13941515.88,
+       "2": 514719.36,
+       "6": 21429.96
+      }
+     },
+     "133": {
+      "euros": 1813854.47,
+      "eur_hab": 14.71,
+      "por_capitulo_euros": {
+       "2": 1761452.46,
+       "6": 52402.01
+      }
+     },
+     "134": {
+      "euros": 2190.83,
+      "eur_hab": 0.02,
+      "por_capitulo_euros": {
+       "2": 2190.83
+      }
+     },
+     "135": {
+      "euros": 140229.79,
+      "eur_hab": 1.14,
+      "por_capitulo_euros": {
+       "1": 43108.18,
+       "2": 97121.61
+      }
+     },
+     "136": {
+      "euros": 3093915.6,
+      "eur_hab": 25.08,
+      "por_capitulo_euros": {
+       "2": 3093915.6
+      }
+     },
+     "4": {
+      "euros": 2048544.7,
+      "eur_hab": 16.61,
+      "por_capitulo_euros": {
+       "1": 371364.51,
+       "2": 881180.19,
+       "4": 796000.0
+      }
+     },
+     "43": {
+      "euros": 614685.92,
+      "eur_hab": 4.98,
+      "por_capitulo_euros": {
+       "2": 4685.92,
+       "4": 610000.0
+      }
+     },
+     "431": {
+      "euros": 1718.2,
+      "eur_hab": 0.01,
+      "por_capitulo_euros": {
+       "2": 1718.2
+      }
+     },
+     "4313": {
+      "euros": 1718.2,
+      "eur_hab": 0.01,
+      "por_capitulo_euros": {
+       "2": 1718.2
+      }
+     },
+     "432": {
+      "euros": 612967.72,
+      "eur_hab": 4.97,
+      "por_capitulo_euros": {
+       "2": 2967.72,
+       "4": 610000.0
+      }
+     },
+     "44": {
+      "euros": 1065651.49,
+      "eur_hab": 8.64,
+      "por_capitulo_euros": {
+       "1": 107891.23,
+       "2": 771760.26,
+       "4": 186000.0
+      }
+     },
+     "440": {
+      "euros": 107891.23,
+      "eur_hab": 0.87,
+      "por_capitulo_euros": {
+       "1": 107891.23
+      }
+     },
+     "441": {
+      "euros": 957760.26,
+      "eur_hab": 7.77,
+      "por_capitulo_euros": {
+       "2": 771760.26,
+       "4": 186000.0
+      }
+     },
+     "4411": {
+      "euros": 957760.26,
+      "eur_hab": 7.77,
+      "por_capitulo_euros": {
+       "2": 771760.26,
+       "4": 186000.0
+      }
+     },
+     "49": {
+      "euros": 368207.29,
+      "eur_hab": 2.99,
+      "por_capitulo_euros": {
+       "1": 263473.28,
+       "2": 104734.01
+      }
+     },
+     "491": {
+      "euros": 80261.59,
+      "eur_hab": 0.65,
+      "por_capitulo_euros": {
+       "2": 80261.59
+      }
+     },
+     "493": {
+      "euros": 287945.7,
+      "eur_hab": 2.33,
+      "por_capitulo_euros": {
+       "1": 263473.28,
+       "2": 24472.42
+      }
+     }
+    },
+    "2022": {
+     "13": {
+      "euros": 20310142.99,
+      "eur_hab": 164.67,
+      "por_capitulo_euros": {
+       "1": 14378990.57,
+       "2": 5692914.35,
+       "6": 238238.07
+      }
+     },
+     "130": {
+      "euros": 883851.93,
+      "eur_hab": 7.17,
+      "por_capitulo_euros": {
+       "1": 595964.53,
+       "2": 287887.4
+      }
+     },
+     "132": {
+      "euros": 14087045.94,
+      "eur_hab": 114.21,
+      "por_capitulo_euros": {
+       "1": 13734315.74,
+       "2": 326900.72,
+       "6": 25829.48
+      }
+     },
+     "133": {
+      "euros": 2023349.24,
+      "eur_hab": 16.4,
+      "por_capitulo_euros": {
+       "2": 1857105.65,
+       "6": 166243.59
+      }
+     },
+     "134": {
+      "euros": 6700.26,
+      "eur_hab": 0.05,
+      "por_capitulo_euros": {
+       "2": 6700.26
+      }
+     },
+     "135": {
+      "euros": 215280.02,
+      "eur_hab": 1.75,
+      "por_capitulo_euros": {
+       "1": 48710.3,
+       "2": 120404.72,
+       "6": 46165.0
+      }
+     },
+     "136": {
+      "euros": 3093915.6,
+      "eur_hab": 25.08,
+      "por_capitulo_euros": {
+       "2": 3093915.6
+      }
+     },
+     "4": {
+      "euros": 3995198.8,
+      "eur_hab": 32.39,
+      "por_capitulo_euros": {
+       "1": 408998.21,
+       "2": 1264864.59,
+       "4": 2321336.0
+      }
+     },
+     "43": {
+      "euros": 2321336.0,
+      "eur_hab": 18.82,
+      "por_capitulo_euros": {
+       "4": 2321336.0
+      }
+     },
+     "430": {
+      "euros": 1711336.0,
+      "eur_hab": 13.87,
+      "por_capitulo_euros": {
+       "4": 1711336.0
+      }
+     },
+     "432": {
+      "euros": 610000.0,
+      "eur_hab": 4.95,
+      "por_capitulo_euros": {
+       "4": 610000.0
+      }
+     },
+     "44": {
+      "euros": 1361477.91,
+      "eur_hab": 11.04,
+      "por_capitulo_euros": {
+       "1": 113293.15,
+       "2": 1248184.76
+      }
+     },
+     "440": {
+      "euros": 113293.15,
+      "eur_hab": 0.92,
+      "por_capitulo_euros": {
+       "1": 113293.15
+      }
+     },
+     "441": {
+      "euros": 1248184.76,
+      "eur_hab": 10.12,
+      "por_capitulo_euros": {
+       "2": 1248184.76
+      }
+     },
+     "4411": {
+      "euros": 1248184.76,
+      "eur_hab": 10.12,
+      "por_capitulo_euros": {
+       "2": 1248184.76
+      }
+     },
+     "49": {
+      "euros": 312384.89,
+      "eur_hab": 2.53,
+      "por_capitulo_euros": {
+       "1": 295705.06,
+       "2": 16679.83
+      }
+     },
+     "493": {
+      "euros": 312384.89,
+      "eur_hab": 2.53,
+      "por_capitulo_euros": {
+       "1": 295705.06,
+       "2": 16679.83
+      }
+     }
+    },
+    "2023": {
+     "13": {
+      "euros": 23995065.19,
+      "eur_hab": 194.54,
+      "por_capitulo_euros": {
+       "1": 15112847.47,
+       "2": 6035433.33,
+       "6": 2846784.39
+      }
+     },
+     "130": {
+      "euros": 930588.02,
+      "eur_hab": 7.54,
+      "por_capitulo_euros": {
+       "1": 613274.89,
+       "2": 317313.13
+      }
+     },
+     "132": {
+      "euros": 15600912.39,
+      "eur_hab": 126.48,
+      "por_capitulo_euros": {
+       "1": 14441472.17,
+       "2": 373883.8,
+       "6": 785556.42
+      }
+     },
+     "133": {
+      "euros": 3685177.99,
+      "eur_hab": 29.88,
+      "por_capitulo_euros": {
+       "2": 2097305.14,
+       "6": 1587872.85
+      }
+     },
+     "134": {
+      "euros": 443025.11,
+      "eur_hab": 3.59,
+      "por_capitulo_euros": {
+       "2": 1800.0,
+       "6": 441225.11
+      }
+     },
+     "135": {
+      "euros": 241446.08,
+      "eur_hab": 1.96,
+      "por_capitulo_euros": {
+       "1": 58100.41,
+       "2": 151215.66,
+       "6": 32130.01
+      }
+     },
+     "136": {
+      "euros": 3093915.6,
+      "eur_hab": 25.08,
+      "por_capitulo_euros": {
+       "2": 3093915.6
+      }
+     },
+     "4": {
+      "euros": 4834437.18,
+      "eur_hab": 39.2,
+      "por_capitulo_euros": {
+       "1": 431499.53,
+       "2": 1437609.46,
+       "4": 913000.0,
+       "6": 2052328.19
+      }
+     },
+     "43": {
+      "euros": 820000.0,
+      "eur_hab": 6.65,
+      "por_capitulo_euros": {
+       "4": 820000.0
+      }
+     },
+     "430": {
+      "euros": 160000.0,
+      "eur_hab": 1.3,
+      "por_capitulo_euros": {
+       "4": 160000.0
+      }
+     },
+     "432": {
+      "euros": 660000.0,
+      "eur_hab": 5.35,
+      "por_capitulo_euros": {
+       "4": 660000.0
+      }
+     },
+     "44": {
+      "euros": 3265249.98,
+      "eur_hab": 26.47,
+      "por_capitulo_euros": {
+       "1": 118373.19,
+       "2": 1408948.34,
+       "4": 93000.0,
+       "6": 1644928.45
+      }
+     },
+     "440": {
+      "euros": 118373.19,
+      "eur_hab": 0.96,
+      "por_capitulo_euros": {
+       "1": 118373.19
+      }
+     },
+     "441": {
+      "euros": 3146876.79,
+      "eur_hab": 25.51,
+      "por_capitulo_euros": {
+       "2": 1408948.34,
+       "4": 93000.0,
+       "6": 1644928.45
+      }
+     },
+     "4411": {
+      "euros": 3146876.79,
+      "eur_hab": 25.51,
+      "por_capitulo_euros": {
+       "2": 1408948.34,
+       "4": 93000.0,
+       "6": 1644928.45
+      }
+     },
+     "45": {
+      "euros": 5021.5,
+      "eur_hab": 0.04,
+      "por_capitulo_euros": {
+       "6": 5021.5
+      }
+     },
+     "459": {
+      "euros": 5021.5,
+      "eur_hab": 0.04,
+      "por_capitulo_euros": {
+       "6": 5021.5
+      }
+     },
+     "49": {
+      "euros": 744165.7,
+      "eur_hab": 6.03,
+      "por_capitulo_euros": {
+       "1": 313126.34,
+       "2": 28661.12,
+       "6": 402378.24
+      }
+     },
+     "491": {
+      "euros": 402378.24,
+      "eur_hab": 3.26,
+      "por_capitulo_euros": {
+       "6": 402378.24
+      }
+     },
+     "493": {
+      "euros": 341787.46,
+      "eur_hab": 2.77,
+      "por_capitulo_euros": {
+       "1": 313126.34,
+       "2": 28661.12
+      }
+     }
+    },
+    "2024": {
+     "13": {
+      "euros": 22510148.6,
+      "eur_hab": 182.5,
+      "por_capitulo_euros": {
+       "1": 15315160.81,
+       "2": 6101377.11,
+       "4": 93000.0,
+       "6": 1000610.68
+      }
+     },
+     "130": {
+      "euros": 893964.06,
+      "eur_hab": 7.25,
+      "por_capitulo_euros": {
+       "1": 629292.72,
+       "2": 264671.34
+      }
+     },
+     "132": {
+      "euros": 15154964.27,
+      "eur_hab": 122.87,
+      "por_capitulo_euros": {
+       "1": 14627773.2,
+       "2": 469627.58,
+       "6": 57563.49
+      }
+     },
+     "133": {
+      "euros": 2354469.07,
+      "eur_hab": 19.09,
+      "por_capitulo_euros": {
+       "2": 1509490.23,
+       "6": 844978.84
+      }
+     },
+     "134": {
+      "euros": 561903.27,
+      "eur_hab": 4.56,
+      "por_capitulo_euros": {
+       "2": 460834.91,
+       "4": 93000.0,
+       "6": 8068.36
+      }
+     },
+     "135": {
+      "euros": 450932.33,
+      "eur_hab": 3.66,
+      "por_capitulo_euros": {
+       "1": 58094.89,
+       "2": 302837.45,
+       "6": 89999.99
+      }
+     },
+     "136": {
+      "euros": 3093915.6,
+      "eur_hab": 25.08,
+      "por_capitulo_euros": {
+       "2": 3093915.6
+      }
+     },
+     "4": {
+      "euros": 3720771.7,
+      "eur_hab": 30.17,
+      "por_capitulo_euros": {
+       "1": 175265.72,
+       "2": 1589676.74,
+       "4": 598309.78,
+       "6": 1357519.46
+      }
+     },
+     "43": {
+      "euros": 755365.91,
+      "eur_hab": 6.12,
+      "por_capitulo_euros": {
+       "4": 598309.78,
+       "6": 157056.13
+      }
+     },
+     "430": {
+      "euros": 198309.78,
+      "eur_hab": 1.61,
+      "por_capitulo_euros": {
+       "4": 198309.78
+      }
+     },
+     "432": {
+      "euros": 557056.13,
+      "eur_hab": 4.52,
+      "por_capitulo_euros": {
+       "4": 400000.0,
+       "6": 157056.13
+      }
+     },
+     "44": {
+      "euros": 2454645.45,
+      "eur_hab": 19.9,
+      "por_capitulo_euros": {
+       "2": 1537755.51,
+       "6": 916889.94
+      }
+     },
+     "441": {
+      "euros": 2454645.45,
+      "eur_hab": 19.9,
+      "por_capitulo_euros": {
+       "2": 1537755.51,
+       "6": 916889.94
+      }
+     },
+     "4411": {
+      "euros": 2454645.45,
+      "eur_hab": 19.9,
+      "por_capitulo_euros": {
+       "2": 1537755.51,
+       "6": 916889.94
+      }
+     },
+     "45": {
+      "euros": 175296.54,
+      "eur_hab": 1.42,
+      "por_capitulo_euros": {
+       "6": 175296.54
+      }
+     },
+     "459": {
+      "euros": 175296.54,
+      "eur_hab": 1.42,
+      "por_capitulo_euros": {
+       "6": 175296.54
+      }
+     },
+     "49": {
+      "euros": 335463.8,
+      "eur_hab": 2.72,
+      "por_capitulo_euros": {
+       "1": 175265.72,
+       "2": 51921.23,
+       "6": 108276.85
+      }
+     },
+     "491": {
+      "euros": 108276.85,
+      "eur_hab": 0.88,
+      "por_capitulo_euros": {
+       "6": 108276.85
+      }
+     },
+     "493": {
+      "euros": 227186.95,
+      "eur_hab": 1.84,
+      "por_capitulo_euros": {
+       "1": 175265.72,
+       "2": 51921.23
+      }
+     }
+    }
+   },
+   "media_2021_2024_eur_hab": {
+    "13": 176.96,
+    "130": 7.44,
+    "132": 120.23,
+    "133": 20.02,
+    "134": 2.05,
+    "135": 2.13,
+    "136": 25.08,
+    "4": 29.59,
+    "43": 9.14,
+    "430": 4.2,
+    "431": 0.0,
+    "4313": 0.0,
+    "432": 4.95,
+    "44": 16.51,
+    "440": 0.69,
+    "441": 15.82,
+    "4411": 15.82,
+    "45": 0.36,
+    "459": 0.36,
+    "49": 3.57,
+    "491": 1.2,
+    "493": 2.37
+   }
+  },
+  "pinto": {
+   "ine": "28113",
+   "poblacion_ine_2025": 56651,
+   "por_anio": {
+    "2021": {
+     "13": {
+      "euros": 6829358.8,
+      "eur_hab": 120.55,
+      "por_capitulo_euros": {
+       "1": 4948747.54,
+       "2": 1862624.66,
+       "6": 17986.6
+      }
+     },
+     "132": {
+      "euros": 4568088.28,
+      "eur_hab": 80.64,
+      "por_capitulo_euros": {
+       "1": 4391124.4,
+       "2": 158977.28,
+       "6": 17986.6
+      }
+     },
+     "134": {
+      "euros": 34104.95,
+      "eur_hab": 0.6,
+      "por_capitulo_euros": {
+       "2": 34104.95
+      }
+     },
+     "135": {
+      "euros": 2227165.57,
+      "eur_hab": 39.31,
+      "por_capitulo_euros": {
+       "1": 557623.14,
+       "2": 1669542.43
+      }
+     },
+     "4": {
+      "euros": 8227966.01,
+      "eur_hab": 145.24,
+      "por_capitulo_euros": {
+       "1": 1112537.0,
+       "2": 6603802.25,
+       "4": 32978.82,
+       "6": 478647.94
+      }
+     },
+     "42": {
+      "euros": 14399.0,
+      "eur_hab": 0.25,
+      "por_capitulo_euros": {
+       "2": 14399.0
+      }
+     },
+     "422": {
+      "euros": 14399.0,
+      "eur_hab": 0.25,
+      "por_capitulo_euros": {
+       "2": 14399.0
+      }
+     },
+     "43": {
+      "euros": 189668.17,
+      "eur_hab": 3.35,
+      "por_capitulo_euros": {
+       "2": 189668.17
+      }
+     },
+     "431": {
+      "euros": 81111.42,
+      "eur_hab": 1.43,
+      "por_capitulo_euros": {
+       "2": 81111.42
+      }
+     },
+     "4311": {
+      "euros": 81111.42,
+      "eur_hab": 1.43,
+      "por_capitulo_euros": {
+       "2": 81111.42
+      }
+     },
+     "432": {
+      "euros": 108556.75,
+      "eur_hab": 1.92,
+      "por_capitulo_euros": {
+       "2": 108556.75
+      }
+     },
+     "44": {
+      "euros": 32978.82,
+      "eur_hab": 0.58,
+      "por_capitulo_euros": {
+       "4": 32978.82
+      }
+     },
+     "441": {
+      "euros": 32978.82,
+      "eur_hab": 0.58,
+      "por_capitulo_euros": {
+       "4": 32978.82
+      }
+     },
+     "4411": {
+      "euros": 32978.82,
+      "eur_hab": 0.58,
+      "por_capitulo_euros": {
+       "4": 32978.82
+      }
+     },
+     "45": {
+      "euros": 6679827.78,
+      "eur_hab": 117.91,
+      "por_capitulo_euros": {
+       "1": 679271.74,
+       "2": 5942901.93,
+       "6": 57654.11
+      }
+     },
+     "450": {
+      "euros": 6679827.78,
+      "eur_hab": 117.91,
+      "por_capitulo_euros": {
+       "1": 679271.74,
+       "2": 5942901.93,
+       "6": 57654.11
+      }
+     },
+     "49": {
+      "euros": 1311092.24,
+      "eur_hab": 23.14,
+      "por_capitulo_euros": {
+       "1": 433265.26,
+       "2": 456833.15,
+       "6": 420993.83
+      }
+     },
+     "491": {
+      "euros": 1126855.88,
+      "eur_hab": 19.89,
+      "por_capitulo_euros": {
+       "1": 267138.78,
+       "2": 438723.27,
+       "6": 420993.83
+      }
+     },
+     "492": {
+      "euros": 112888.82,
+      "eur_hab": 1.99,
+      "por_capitulo_euros": {
+       "1": 94778.94,
+       "2": 18109.88
+      }
+     },
+     "493": {
+      "euros": 71347.54,
+      "eur_hab": 1.26,
+      "por_capitulo_euros": {
+       "1": 71347.54
+      }
+     }
+    },
+    "2022": {
+     "13": {
+      "euros": 7404462.12,
+      "eur_hab": 130.7,
+      "por_capitulo_euros": {
+       "1": 5222120.2,
+       "2": 2164288.72,
+       "6": 18053.2
+      }
+     },
+     "132": {
+      "euros": 4822787.98,
+      "eur_hab": 85.13,
+      "por_capitulo_euros": {
+       "1": 4647783.73,
+       "2": 156951.05,
+       "6": 18053.2
+      }
+     },
+     "134": {
+      "euros": 295301.88,
+      "eur_hab": 5.21,
+      "por_capitulo_euros": {
+       "2": 295301.88
+      }
+     },
+     "135": {
+      "euros": 2286372.26,
+      "eur_hab": 40.36,
+      "por_capitulo_euros": {
+       "1": 574336.47,
+       "2": 1712035.79
+      }
+     },
+     "4": {
+      "euros": 9327234.21,
+      "eur_hab": 164.64,
+      "por_capitulo_euros": {
+       "1": 1105663.23,
+       "2": 7235872.71,
+       "4": 111394.71,
+       "6": 874303.56
+      }
+     },
+     "42": {
+      "euros": 300.0,
+      "eur_hab": 0.01,
+      "por_capitulo_euros": {
+       "2": 300.0
+      }
+     },
+     "422": {
+      "euros": 300.0,
+      "eur_hab": 0.01,
+      "por_capitulo_euros": {
+       "2": 300.0
+      }
+     },
+     "43": {
+      "euros": 322755.24,
+      "eur_hab": 5.7,
+      "por_capitulo_euros": {
+       "2": 279723.24,
+       "4": 29964.0,
+       "6": 13068.0
+      }
+     },
+     "431": {
+      "euros": 67157.85,
+      "eur_hab": 1.19,
+      "por_capitulo_euros": {
+       "2": 54089.85,
+       "6": 13068.0
+      }
+     },
+     "4311": {
+      "euros": 67157.85,
+      "eur_hab": 1.19,
+      "por_capitulo_euros": {
+       "2": 54089.85,
+       "6": 13068.0
+      }
+     },
+     "432": {
+      "euros": 255597.39,
+      "eur_hab": 4.51,
+      "por_capitulo_euros": {
+       "2": 225633.39,
+       "4": 29964.0
+      }
+     },
+     "44": {
+      "euros": 81430.71,
+      "eur_hab": 1.44,
+      "por_capitulo_euros": {
+       "4": 81430.71
+      }
+     },
+     "441": {
+      "euros": 81430.71,
+      "eur_hab": 1.44,
+      "por_capitulo_euros": {
+       "4": 81430.71
+      }
+     },
+     "4411": {
+      "euros": 81430.71,
+      "eur_hab": 1.44,
+      "por_capitulo_euros": {
+       "4": 81430.71
+      }
+     },
+     "45": {
+      "euros": 7545419.97,
+      "eur_hab": 133.19,
+      "por_capitulo_euros": {
+       "1": 555641.09,
+       "2": 6415996.29,
+       "6": 573782.59
+      }
+     },
+     "450": {
+      "euros": 7545419.97,
+      "eur_hab": 133.19,
+      "por_capitulo_euros": {
+       "1": 555641.09,
+       "2": 6415996.29,
+       "6": 573782.59
+      }
+     },
+     "49": {
+      "euros": 1377328.29,
+      "eur_hab": 24.31,
+      "por_capitulo_euros": {
+       "1": 550022.14,
+       "2": 539853.18,
+       "6": 287452.97
+      }
+     },
+     "491": {
+      "euros": 1255459.86,
+      "eur_hab": 22.16,
+      "por_capitulo_euros": {
+       "1": 433114.33,
+       "2": 534892.56,
+       "6": 287452.97
+      }
+     },
+     "493": {
+      "euros": 121868.43,
+      "eur_hab": 2.15,
+      "por_capitulo_euros": {
+       "1": 116907.81,
+       "2": 4960.62
+      }
+     }
+    },
+    "2023": {
+     "13": {
+      "euros": 8405644.27,
+      "eur_hab": 148.38,
+      "por_capitulo_euros": {
+       "1": 5596243.18,
+       "2": 2066277.15,
+       "6": 743123.94
+      }
+     },
+     "132": {
+      "euros": 5898294.26,
+      "eur_hab": 104.12,
+      "por_capitulo_euros": {
+       "1": 4980572.29,
+       "2": 279382.82,
+       "6": 638339.15
+      }
+     },
+     "134": {
+      "euros": 53958.21,
+      "eur_hab": 0.95,
+      "por_capitulo_euros": {
+       "2": 43553.42,
+       "6": 10404.79
+      }
+     },
+     "135": {
+      "euros": 2453391.8,
+      "eur_hab": 43.31,
+      "por_capitulo_euros": {
+       "1": 615670.89,
+       "2": 1743340.91,
+       "6": 94380.0
+      }
+     },
+     "4": {
+      "euros": 9832421.45,
+      "eur_hab": 173.56,
+      "por_capitulo_euros": {
+       "1": 1108592.31,
+       "2": 7467711.7,
+       "4": 141894.97,
+       "6": 1114222.47
+      }
+     },
+     "42": {
+      "euros": 2286.89,
+      "eur_hab": 0.04,
+      "por_capitulo_euros": {
+       "2": 2286.89
+      }
+     },
+     "422": {
+      "euros": 2286.89,
+      "eur_hab": 0.04,
+      "por_capitulo_euros": {
+       "2": 2286.89
+      }
+     },
+     "43": {
+      "euros": 701992.72,
+      "eur_hab": 12.39,
+      "por_capitulo_euros": {
+       "2": 411124.17,
+       "4": 26615.08,
+       "6": 264253.47
+      }
+     },
+     "431": {
+      "euros": 387376.99,
+      "eur_hab": 6.84,
+      "por_capitulo_euros": {
+       "2": 123123.52,
+       "6": 264253.47
+      }
+     },
+     "4311": {
+      "euros": 387376.99,
+      "eur_hab": 6.84,
+      "por_capitulo_euros": {
+       "2": 123123.52,
+       "6": 264253.47
+      }
+     },
+     "432": {
+      "euros": 314615.73,
+      "eur_hab": 5.55,
+      "por_capitulo_euros": {
+       "2": 288000.65,
+       "4": 26615.08
+      }
+     },
+     "44": {
+      "euros": 115279.89,
+      "eur_hab": 2.03,
+      "por_capitulo_euros": {
+       "4": 115279.89
+      }
+     },
+     "441": {
+      "euros": 115279.89,
+      "eur_hab": 2.03,
+      "por_capitulo_euros": {
+       "4": 115279.89
+      }
+     },
+     "4411": {
+      "euros": 115279.89,
+      "eur_hab": 2.03,
+      "por_capitulo_euros": {
+       "4": 115279.89
+      }
+     },
+     "45": {
+      "euros": 7167359.05,
+      "eur_hab": 126.52,
+      "por_capitulo_euros": {
+       "1": 533296.68,
+       "2": 6583709.25,
+       "6": 50353.12
+      }
+     },
+     "450": {
+      "euros": 7167359.05,
+      "eur_hab": 126.52,
+      "por_capitulo_euros": {
+       "1": 533296.68,
+       "2": 6583709.25,
+       "6": 50353.12
+      }
+     },
+     "49": {
+      "euros": 1845502.9,
+      "eur_hab": 32.58,
+      "por_capitulo_euros": {
+       "1": 575295.63,
+       "2": 470591.39,
+       "6": 799615.88
+      }
+     },
+     "491": {
+      "euros": 1721507.55,
+      "eur_hab": 30.39,
+      "por_capitulo_euros": {
+       "1": 452414.11,
+       "2": 469477.56,
+       "6": 799615.88
+      }
+     },
+     "493": {
+      "euros": 123995.35,
+      "eur_hab": 2.19,
+      "por_capitulo_euros": {
+       "1": 122881.52,
+       "2": 1113.83
+      }
+     }
+    },
+    "2024": {
+     "13": {
+      "euros": 8891402.75,
+      "eur_hab": 156.95,
+      "por_capitulo_euros": {
+       "1": 5778876.72,
+       "2": 2063718.74,
+       "6": 1048807.29
+      }
+     },
+     "132": {
+      "euros": 5401946.5,
+      "eur_hab": 95.35,
+      "por_capitulo_euros": {
+       "1": 5145230.92,
+       "2": 202163.06,
+       "6": 54552.52
+      }
+     },
+     "134": {
+      "euros": 897941.76,
+      "eur_hab": 15.85,
+      "por_capitulo_euros": {
+       "2": 124744.61,
+       "6": 773197.15
+      }
+     },
+     "135": {
+      "euros": 2591514.49,
+      "eur_hab": 45.75,
+      "por_capitulo_euros": {
+       "1": 633645.8,
+       "2": 1736811.07,
+       "6": 221057.62
+      }
+     },
+     "4": {
+      "euros": 10668649.27,
+      "eur_hab": 188.32,
+      "por_capitulo_euros": {
+       "1": 1147181.52,
+       "2": 8081136.2,
+       "4": 257459.39,
+       "6": 1182872.16
+      }
+     },
+     "42": {
+      "euros": 2247.2,
+      "eur_hab": 0.04,
+      "por_capitulo_euros": {
+       "2": 2247.2
+      }
+     },
+     "422": {
+      "euros": 2247.2,
+      "eur_hab": 0.04,
+      "por_capitulo_euros": {
+       "2": 2247.2
+      }
+     },
+     "43": {
+      "euros": 532459.87,
+      "eur_hab": 9.4,
+      "por_capitulo_euros": {
+       "2": 410698.37,
+       "4": 28000.0,
+       "6": 93761.5
+      }
+     },
+     "431": {
+      "euros": 218023.0,
+      "eur_hab": 3.85,
+      "por_capitulo_euros": {
+       "2": 124261.5,
+       "6": 93761.5
+      }
+     },
+     "4311": {
+      "euros": 218023.0,
+      "eur_hab": 3.85,
+      "por_capitulo_euros": {
+       "2": 124261.5,
+       "6": 93761.5
+      }
+     },
+     "432": {
+      "euros": 314436.87,
+      "eur_hab": 5.55,
+      "por_capitulo_euros": {
+       "2": 286436.87,
+       "4": 28000.0
+      }
+     },
+     "44": {
+      "euros": 229459.39,
+      "eur_hab": 4.05,
+      "por_capitulo_euros": {
+       "4": 229459.39
+      }
+     },
+     "441": {
+      "euros": 229459.39,
+      "eur_hab": 4.05,
+      "por_capitulo_euros": {
+       "4": 229459.39
+      }
+     },
+     "4411": {
+      "euros": 229459.39,
+      "eur_hab": 4.05,
+      "por_capitulo_euros": {
+       "4": 229459.39
+      }
+     },
+     "45": {
+      "euros": 7349794.93,
+      "eur_hab": 129.74,
+      "por_capitulo_euros": {
+       "1": 556895.89,
+       "2": 6789543.01,
+       "6": 3356.03
+      }
+     },
+     "450": {
+      "euros": 7349794.93,
+      "eur_hab": 129.74,
+      "por_capitulo_euros": {
+       "1": 556895.89,
+       "2": 6789543.01,
+       "6": 3356.03
+      }
+     },
+     "49": {
+      "euros": 2554687.88,
+      "eur_hab": 45.1,
+      "por_capitulo_euros": {
+       "1": 590285.63,
+       "2": 878647.62,
+       "6": 1085754.63
+      }
+     },
+     "491": {
+      "euros": 2425661.56,
+      "eur_hab": 42.82,
+      "por_capitulo_euros": {
+       "1": 461761.46,
+       "2": 878145.47,
+       "6": 1085754.63
+      }
+     },
+     "493": {
+      "euros": 129026.32,
+      "eur_hab": 2.28,
+      "por_capitulo_euros": {
+       "1": 128524.17,
+       "2": 502.15
+      }
+     }
+    }
+   },
+   "media_2021_2024_eur_hab": {
+    "13": 139.14,
+    "132": 91.31,
+    "134": 5.65,
+    "135": 42.18,
+    "4": 167.94,
+    "42": 0.09,
+    "422": 0.09,
+    "43": 7.71,
+    "431": 3.33,
+    "4311": 3.33,
+    "432": 4.38,
+    "44": 2.02,
+    "441": 2.02,
+    "4411": 2.02,
+    "45": 126.84,
+    "450": 126.84,
+    "49": 31.28,
+    "491": 28.82,
+    "492": 0.5,
+    "493": 1.97
+   }
+  },
+  "torrejon": {
+   "ine": "28148",
+   "poblacion_ine_2025": 143526,
+   "por_anio": {
+    "2021": {
+     "13": {
+      "euros": 19640427.31,
+      "eur_hab": 136.84,
+      "por_capitulo_euros": {
+       "1": 14104054.76,
+       "2": 5003454.96,
+       "6": 532917.59
+      }
+     },
+     "130": {
+      "euros": 222175.17,
+      "eur_hab": 1.55,
+      "por_capitulo_euros": {
+       "2": 222175.17
+      }
+     },
+     "132": {
+      "euros": 15315868.42,
+      "eur_hab": 106.71,
+      "por_capitulo_euros": {
+       "1": 14104054.76,
+       "2": 1168779.98,
+       "6": 43033.68
+      }
+     },
+     "133": {
+      "euros": 637336.35,
+      "eur_hab": 4.44,
+      "por_capitulo_euros": {
+       "2": 177696.39,
+       "6": 459639.96
+      }
+     },
+     "135": {
+      "euros": 371131.77,
+      "eur_hab": 2.59,
+      "por_capitulo_euros": {
+       "2": 340887.82,
+       "6": 30243.95
+      }
+     },
+     "136": {
+      "euros": 3093915.6,
+      "eur_hab": 21.56,
+      "por_capitulo_euros": {
+       "2": 3093915.6
+      }
+     },
+     "4": {
+      "euros": 5037291.0,
+      "eur_hab": 35.1,
+      "por_capitulo_euros": {
+       "1": 1495068.47,
+       "2": 443992.19,
+       "4": 2409292.31,
+       "6": 688938.03
+      }
+     },
+     "43": {
+      "euros": 494257.77,
+      "eur_hab": 3.44,
+      "por_capitulo_euros": {
+       "2": 298186.86,
+       "4": 156362.34,
+       "6": 39708.57
+      }
+     },
+     "432": {
+      "euros": 72285.16,
+      "eur_hab": 0.5,
+      "por_capitulo_euros": {
+       "2": 32576.59,
+       "6": 39708.57
+      }
+     },
+     "433": {
+      "euros": 421972.61,
+      "eur_hab": 2.94,
+      "por_capitulo_euros": {
+       "2": 265610.27,
+       "4": 156362.34
+      }
+     },
+     "44": {
+      "euros": 2252929.97,
+      "eur_hab": 15.7,
+      "por_capitulo_euros": {
+       "4": 2252929.97
+      }
+     },
+     "441": {
+      "euros": 2252929.97,
+      "eur_hab": 15.7,
+      "por_capitulo_euros": {
+       "4": 2252929.97
+      }
+     },
+     "4412": {
+      "euros": 2252929.97,
+      "eur_hab": 15.7,
+      "por_capitulo_euros": {
+       "4": 2252929.97
+      }
+     },
+     "45": {
+      "euros": 2186647.45,
+      "eur_hab": 15.24,
+      "por_capitulo_euros": {
+       "1": 1391612.66,
+       "2": 145805.33,
+       "6": 649229.46
+      }
+     },
+     "450": {
+      "euros": 1479856.29,
+      "eur_hab": 10.31,
+      "por_capitulo_euros": {
+       "1": 1391612.66,
+       "6": 88243.63
+      }
+     },
+     "459": {
+      "euros": 706791.16,
+      "eur_hab": 4.92,
+      "por_capitulo_euros": {
+       "2": 145805.33,
+       "6": 560985.83
+      }
+     },
+     "49": {
+      "euros": 103455.81,
+      "eur_hab": 0.72,
+      "por_capitulo_euros": {
+       "1": 103455.81
+      }
+     },
+     "493": {
+      "euros": 103455.81,
+      "eur_hab": 0.72,
+      "por_capitulo_euros": {
+       "1": 103455.81
+      }
+     }
+    },
+    "2022": {
+     "13": {
+      "euros": 21295982.38,
+      "eur_hab": 148.38,
+      "por_capitulo_euros": {
+       "1": 14574107.97,
+       "2": 2725901.83,
+       "4": 3093915.6,
+       "6": 902056.98
+      }
+     },
+     "130": {
+      "euros": 950344.36,
+      "eur_hab": 6.62,
+      "por_capitulo_euros": {
+       "2": 950344.36
+      }
+     },
+     "132": {
+      "euros": 15972778.46,
+      "eur_hab": 111.29,
+      "por_capitulo_euros": {
+       "1": 14574107.97,
+       "2": 1220520.27,
+       "6": 178150.22
+      }
+     },
+     "133": {
+      "euros": 842240.47,
+      "eur_hab": 5.87,
+      "por_capitulo_euros": {
+       "2": 162515.71,
+       "6": 679724.76
+      }
+     },
+     "135": {
+      "euros": 436703.49,
+      "eur_hab": 3.04,
+      "por_capitulo_euros": {
+       "2": 392521.49,
+       "6": 44182.0
+      }
+     },
+     "136": {
+      "euros": 3093915.6,
+      "eur_hab": 21.56,
+      "por_capitulo_euros": {
+       "4": 3093915.6
+      }
+     },
+     "4": {
+      "euros": 6313236.47,
+      "eur_hab": 43.99,
+      "por_capitulo_euros": {
+       "1": 81496.33,
+       "2": 1969375.08,
+       "4": 1829157.92,
+       "6": 2433207.14
+      }
+     },
+     "43": {
+      "euros": 2755073.91,
+      "eur_hab": 19.2,
+      "por_capitulo_euros": {
+       "2": 1737392.62,
+       "4": 18612.34,
+       "6": 999068.95
+      }
+     },
+     "432": {
+      "euros": 1034650.1,
+      "eur_hab": 7.21,
+      "por_capitulo_euros": {
+       "2": 35581.15,
+       "6": 999068.95
+      }
+     },
+     "433": {
+      "euros": 1720423.81,
+      "eur_hab": 11.99,
+      "por_capitulo_euros": {
+       "2": 1701811.47,
+       "4": 18612.34
+      }
+     },
+     "44": {
+      "euros": 1810545.58,
+      "eur_hab": 12.61,
+      "por_capitulo_euros": {
+       "4": 1810545.58
+      }
+     },
+     "441": {
+      "euros": 1810545.58,
+      "eur_hab": 12.61,
+      "por_capitulo_euros": {
+       "4": 1810545.58
+      }
+     },
+     "4412": {
+      "euros": 1810545.58,
+      "eur_hab": 12.61,
+      "por_capitulo_euros": {
+       "4": 1810545.58
+      }
+     },
+     "45": {
+      "euros": 1666120.65,
+      "eur_hab": 11.61,
+      "por_capitulo_euros": {
+       "2": 231982.46,
+       "6": 1434138.19
+      }
+     },
+     "459": {
+      "euros": 1666120.65,
+      "eur_hab": 11.61,
+      "por_capitulo_euros": {
+       "2": 231982.46,
+       "6": 1434138.19
+      }
+     },
+     "49": {
+      "euros": 81496.33,
+      "eur_hab": 0.57,
+      "por_capitulo_euros": {
+       "1": 81496.33
+      }
+     },
+     "493": {
+      "euros": 81496.33,
+      "eur_hab": 0.57,
+      "por_capitulo_euros": {
+       "1": 81496.33
+      }
+     }
+    },
+    "2023": {
+     "13": {
+      "euros": 25491768.79,
+      "eur_hab": 177.61,
+      "por_capitulo_euros": {
+       "1": 15950225.97,
+       "2": 3150189.32,
+       "4": 3094912.11,
+       "6": 3296441.39
+      }
+     },
+     "130": {
+      "euros": 1453498.31,
+      "eur_hab": 10.13,
+      "por_capitulo_euros": {
+       "1": 356949.45,
+       "2": 1096548.86
+      }
+     },
+     "132": {
+      "euros": 17262993.17,
+      "eur_hab": 120.28,
+      "por_capitulo_euros": {
+       "1": 15593276.52,
+       "2": 1336098.17,
+       "4": 996.51,
+       "6": 332621.97
+      }
+     },
+     "133": {
+      "euros": 640104.93,
+      "eur_hab": 4.46,
+      "por_capitulo_euros": {
+       "2": 271665.49,
+       "6": 368439.44
+      }
+     },
+     "134": {
+      "euros": 2585685.46,
+      "eur_hab": 18.02,
+      "por_capitulo_euros": {
+       "6": 2585685.46
+      }
+     },
+     "135": {
+      "euros": 455571.32,
+      "eur_hab": 3.17,
+      "por_capitulo_euros": {
+       "2": 445876.8,
+       "6": 9694.52
+      }
+     },
+     "136": {
+      "euros": 3093915.6,
+      "eur_hab": 21.56,
+      "por_capitulo_euros": {
+       "4": 3093915.6
+      }
+     },
+     "4": {
+      "euros": 5020458.65,
+      "eur_hab": 34.98,
+      "por_capitulo_euros": {
+       "1": 71648.14,
+       "2": 2312699.09,
+       "4": 949002.84,
+       "6": 1687108.58
+      }
+     },
+     "43": {
+      "euros": 3187060.65,
+      "eur_hab": 22.21,
+      "por_capitulo_euros": {
+       "2": 2091270.82,
+       "4": 18462.34,
+       "6": 1077327.49
+      }
+     },
+     "432": {
+      "euros": 1208947.48,
+      "eur_hab": 8.42,
+      "por_capitulo_euros": {
+       "2": 131619.99,
+       "6": 1077327.49
+      }
+     },
+     "433": {
+      "euros": 1978113.17,
+      "eur_hab": 13.78,
+      "por_capitulo_euros": {
+       "2": 1959650.83,
+       "4": 18462.34
+      }
+     },
+     "44": {
+      "euros": 930540.5,
+      "eur_hab": 6.48,
+      "por_capitulo_euros": {
+       "4": 930540.5
+      }
+     },
+     "441": {
+      "euros": 930540.5,
+      "eur_hab": 6.48,
+      "por_capitulo_euros": {
+       "4": 930540.5
+      }
+     },
+     "4412": {
+      "euros": 930540.5,
+      "eur_hab": 6.48,
+      "por_capitulo_euros": {
+       "4": 930540.5
+      }
+     },
+     "45": {
+      "euros": 831209.36,
+      "eur_hab": 5.79,
+      "por_capitulo_euros": {
+       "2": 221428.27,
+       "6": 609781.09
+      }
+     },
+     "450": {
+      "euros": 36811.19,
+      "eur_hab": 0.26,
+      "por_capitulo_euros": {
+       "6": 36811.19
+      }
+     },
+     "459": {
+      "euros": 794398.17,
+      "eur_hab": 5.53,
+      "por_capitulo_euros": {
+       "2": 221428.27,
+       "6": 572969.9
+      }
+     },
+     "49": {
+      "euros": 71648.14,
+      "eur_hab": 0.5,
+      "por_capitulo_euros": {
+       "1": 71648.14
+      }
+     },
+     "493": {
+      "euros": 71648.14,
+      "eur_hab": 0.5,
+      "por_capitulo_euros": {
+       "1": 71648.14
+      }
+     }
+    },
+    "2024": {
+     "13": {
+      "euros": 27954661.86,
+      "eur_hab": 194.77,
+      "por_capitulo_euros": {
+       "1": 15891382.57,
+       "2": 3327588.97,
+       "4": 3206133.44,
+       "6": 5529556.88
+      }
+     },
+     "130": {
+      "euros": 1664456.82,
+      "eur_hab": 11.6,
+      "por_capitulo_euros": {
+       "1": 383942.61,
+       "2": 1280514.21
+      }
+     },
+     "132": {
+      "euros": 17147944.34,
+      "eur_hab": 119.48,
+      "por_capitulo_euros": {
+       "1": 15507439.96,
+       "2": 1259693.15,
+       "4": 112217.84,
+       "6": 268593.39
+      }
+     },
+     "133": {
+      "euros": 4885217.53,
+      "eur_hab": 34.04,
+      "por_capitulo_euros": {
+       "2": 205539.0,
+       "6": 4679678.53
+      }
+     },
+     "134": {
+      "euros": 192700.04,
+      "eur_hab": 1.34,
+      "por_capitulo_euros": {
+       "6": 192700.04
+      }
+     },
+     "135": {
+      "euros": 608536.5,
+      "eur_hab": 4.24,
+      "por_capitulo_euros": {
+       "2": 581842.61,
+       "6": 26693.89
+      }
+     },
+     "136": {
+      "euros": 3455806.63,
+      "eur_hab": 24.08,
+      "por_capitulo_euros": {
+       "4": 3093915.6,
+       "6": 361891.03
+      }
+     },
+     "4": {
+      "euros": 7062809.22,
+      "eur_hab": 49.21,
+      "por_capitulo_euros": {
+       "1": 73891.55,
+       "2": 3349949.21,
+       "4": 2037142.27,
+       "6": 1601826.19
+      }
+     },
+     "43": {
+      "euros": 3669473.69,
+      "eur_hab": 25.57,
+      "por_capitulo_euros": {
+       "2": 3125898.11,
+       "4": 18112.34,
+       "6": 525463.24
+      }
+     },
+     "431": {
+      "euros": 512077.47,
+      "eur_hab": 3.57,
+      "por_capitulo_euros": {
+       "2": 512077.47
+      }
+     },
+     "4312": {
+      "euros": 512077.47,
+      "eur_hab": 3.57,
+      "por_capitulo_euros": {
+       "2": 512077.47
+      }
+     },
+     "432": {
+      "euros": 3116006.66,
+      "eur_hab": 21.71,
+      "por_capitulo_euros": {
+       "2": 2590543.42,
+       "6": 525463.24
+      }
+     },
+     "433": {
+      "euros": 41389.56,
+      "eur_hab": 0.29,
+      "por_capitulo_euros": {
+       "2": 23277.22,
+       "4": 18112.34
+      }
+     },
+     "44": {
+      "euros": 2019029.93,
+      "eur_hab": 14.07,
+      "por_capitulo_euros": {
+       "4": 2019029.93
+      }
+     },
+     "441": {
+      "euros": 2019029.93,
+      "eur_hab": 14.07,
+      "por_capitulo_euros": {
+       "4": 2019029.93
+      }
+     },
+     "4412": {
+      "euros": 2019029.93,
+      "eur_hab": 14.07,
+      "por_capitulo_euros": {
+       "4": 2019029.93
+      }
+     },
+     "45": {
+      "euros": 1300414.05,
+      "eur_hab": 9.06,
+      "por_capitulo_euros": {
+       "2": 224051.1,
+       "6": 1076362.95
+      }
+     },
+     "450": {
+      "euros": 123429.68,
+      "eur_hab": 0.86,
+      "por_capitulo_euros": {
+       "6": 123429.68
+      }
+     },
+     "459": {
+      "euros": 1176984.37,
+      "eur_hab": 8.2,
+      "por_capitulo_euros": {
+       "2": 224051.1,
+       "6": 952933.27
+      }
+     },
+     "49": {
+      "euros": 73891.55,
+      "eur_hab": 0.51,
+      "por_capitulo_euros": {
+       "1": 73891.55
+      }
+     },
+     "493": {
+      "euros": 73891.55,
+      "eur_hab": 0.51,
+      "por_capitulo_euros": {
+       "1": 73891.55
+      }
+     }
+    }
+   },
+   "media_2021_2024_eur_hab": {
+    "13": 164.4,
+    "130": 7.48,
+    "132": 114.44,
+    "133": 12.2,
+    "134": 4.84,
+    "135": 3.26,
+    "136": 22.19,
+    "4": 40.82,
+    "43": 17.61,
+    "431": 0.89,
+    "4312": 0.89,
+    "432": 9.46,
+    "433": 7.25,
+    "44": 12.21,
+    "441": 12.21,
+    "4412": 12.21,
+    "45": 10.43,
+    "450": 2.86,
+    "459": 7.56,
+    "49": 0.57,
+    "493": 0.57
+   }
+  },
+  "pozuelo": {
+   "ine": "28115",
+   "poblacion_ine_2025": 89770,
+   "por_anio": {
+    "2021": {
+     "13": {
+      "euros": 15021332.11,
+      "eur_hab": 167.33,
+      "por_capitulo_euros": {
+       "1": 10565523.42,
+       "2": 4061745.98,
+       "6": 394062.71
+      }
+     },
+     "130": {
+      "euros": 1081627.09,
+      "eur_hab": 12.05,
+      "por_capitulo_euros": {
+       "1": 404263.81,
+       "2": 283300.57,
+       "6": 394062.71
+      }
+     },
+     "132": {
+      "euros": 10161259.61,
+      "eur_hab": 113.19,
+      "por_capitulo_euros": {
+       "1": 10161259.61
+      }
+     },
+     "133": {
+      "euros": 1048917.7,
+      "eur_hab": 11.68,
+      "por_capitulo_euros": {
+       "2": 1048917.7
+      }
+     },
+     "135": {
+      "euros": 44210.08,
+      "eur_hab": 0.49,
+      "por_capitulo_euros": {
+       "2": 44210.08
+      }
+     },
+     "136": {
+      "euros": 2685317.63,
+      "eur_hab": 29.91,
+      "por_capitulo_euros": {
+       "2": 2685317.63
+      }
+     },
+     "4": {
+      "euros": 1523632.19,
+      "eur_hab": 16.97,
+      "por_capitulo_euros": {
+       "1": 404367.85,
+       "2": 629815.04,
+       "4": 489449.3
+      }
+     },
+     "43": {
+      "euros": 871535.09,
+      "eur_hab": 9.71,
+      "por_capitulo_euros": {
+       "1": 222659.53,
+       "2": 159426.26,
+       "4": 489449.3
+      }
+     },
+     "433": {
+      "euros": 871535.09,
+      "eur_hab": 9.71,
+      "por_capitulo_euros": {
+       "1": 222659.53,
+       "2": 159426.26,
+       "4": 489449.3
+      }
+     },
+     "44": {
+      "euros": 568853.17,
+      "eur_hab": 6.34,
+      "por_capitulo_euros": {
+       "1": 98464.39,
+       "2": 470388.78
+      }
+     },
+     "441": {
+      "euros": 568853.17,
+      "eur_hab": 6.34,
+      "por_capitulo_euros": {
+       "1": 98464.39,
+       "2": 470388.78
+      }
+     },
+     "4411": {
+      "euros": 568853.17,
+      "eur_hab": 6.34,
+      "por_capitulo_euros": {
+       "1": 98464.39,
+       "2": 470388.78
+      }
+     },
+     "49": {
+      "euros": 83243.93,
+      "eur_hab": 0.93,
+      "por_capitulo_euros": {
+       "1": 83243.93
+      }
+     },
+     "493": {
+      "euros": 83243.93,
+      "eur_hab": 0.93,
+      "por_capitulo_euros": {
+       "1": 83243.93
+      }
+     }
+    },
+    "2024": {
+     "13": {
+      "euros": 19263219.71,
+      "eur_hab": 214.58,
+      "por_capitulo_euros": {
+       "1": 12127067.61,
+       "2": 6073534.58,
+       "6": 1062617.52
+      }
+     },
+     "130": {
+      "euros": 1283832.3,
+      "eur_hab": 14.3,
+      "por_capitulo_euros": {
+       "1": 579295.7,
+       "2": 635953.22,
+       "6": 68583.38
+      }
+     },
+     "132": {
+      "euros": 11729186.39,
+      "eur_hab": 130.66,
+      "por_capitulo_euros": {
+       "1": 11547771.91,
+       "2": 24583.96,
+       "6": 156830.52
+      }
+     },
+     "133": {
+      "euros": 3475280.8,
+      "eur_hab": 38.71,
+      "por_capitulo_euros": {
+       "2": 2638077.18,
+       "6": 837203.62
+      }
+     },
+     "135": {
+      "euros": 36591.77,
+      "eur_hab": 0.41,
+      "por_capitulo_euros": {
+       "2": 36591.77
+      }
+     },
+     "136": {
+      "euros": 2738328.45,
+      "eur_hab": 30.5,
+      "por_capitulo_euros": {
+       "2": 2738328.45
+      }
+     },
+     "4": {
+      "euros": 1156922.11,
+      "eur_hab": 12.89,
+      "por_capitulo_euros": {
+       "1": 559317.49,
+       "2": 225146.76,
+       "4": 372457.86
+      }
+     },
+     "43": {
+      "euros": 615009.1,
+      "eur_hab": 6.85,
+      "por_capitulo_euros": {
+       "1": 348016.57,
+       "2": 204244.93,
+       "4": 62747.6
+      }
+     },
+     "433": {
+      "euros": 615009.1,
+      "eur_hab": 6.85,
+      "por_capitulo_euros": {
+       "1": 348016.57,
+       "2": 204244.93,
+       "4": 62747.6
+      }
+     },
+     "44": {
+      "euros": 427743.26,
+      "eur_hab": 4.76,
+      "por_capitulo_euros": {
+       "1": 101459.01,
+       "2": 16573.99,
+       "4": 309710.26
+      }
+     },
+     "441": {
+      "euros": 427743.26,
+      "eur_hab": 4.76,
+      "por_capitulo_euros": {
+       "1": 101459.01,
+       "2": 16573.99,
+       "4": 309710.26
+      }
+     },
+     "4411": {
+      "euros": 427743.26,
+      "eur_hab": 4.76,
+      "por_capitulo_euros": {
+       "1": 101459.01,
+       "2": 16573.99,
+       "4": 309710.26
+      }
+     },
+     "49": {
+      "euros": 114169.75,
+      "eur_hab": 1.27,
+      "por_capitulo_euros": {
+       "1": 109841.91,
+       "2": 4327.84
+      }
+     },
+     "493": {
+      "euros": 114169.75,
+      "eur_hab": 1.27,
+      "por_capitulo_euros": {
+       "1": 109841.91,
+       "2": 4327.84
+      }
+     }
+    }
+   },
+   "media_2021_2024_eur_hab": {
+    "13": 190.96,
+    "130": 13.18,
+    "132": 121.92,
+    "133": 25.2,
+    "135": 0.45,
+    "136": 30.2,
+    "4": 14.93,
+    "43": 8.28,
+    "433": 8.28,
+    "44": 5.55,
+    "441": 5.55,
+    "4411": 5.55,
+    "49": 1.1,
+    "493": 1.1
+   }
+  },
+  "majadahonda": {
+   "ine": "28080",
+   "poblacion_ine_2025": 73625,
+   "por_anio": {
+    "2021": {
+     "13": {
+      "euros": 11680910.76,
+      "eur_hab": 158.65,
+      "por_capitulo_euros": {
+       "1": 8947429.96,
+       "2": 2684744.63,
+       "6": 48736.17
+      }
+     },
+     "130": {
+      "euros": 618074.28,
+      "eur_hab": 8.39,
+      "por_capitulo_euros": {
+       "1": 342706.16,
+       "2": 246188.39,
+       "6": 29179.73
+      }
+     },
+     "132": {
+      "euros": 7884146.65,
+      "eur_hab": 107.09,
+      "por_capitulo_euros": {
+       "1": 7807217.81,
+       "2": 63053.35,
+       "6": 13875.49
+      }
+     },
+     "133": {
+      "euros": 539229.31,
+      "eur_hab": 7.32,
+      "por_capitulo_euros": {
+       "1": 528412.96,
+       "2": 10816.35
+      }
+     },
+     "134": {
+      "euros": 318734.88,
+      "eur_hab": 4.33,
+      "por_capitulo_euros": {
+       "1": 189120.44,
+       "2": 123933.49,
+       "6": 5680.95
+      }
+     },
+     "135": {
+      "euros": 93400.33,
+      "eur_hab": 1.27,
+      "por_capitulo_euros": {
+       "1": 79972.59,
+       "2": 13427.74
+      }
+     },
+     "136": {
+      "euros": 2227325.31,
+      "eur_hab": 30.25,
+      "por_capitulo_euros": {
+       "2": 2227325.31
+      }
+     },
+     "4": {
+      "euros": 890773.63,
+      "eur_hab": 12.1,
+      "por_capitulo_euros": {
+       "1": 199135.72,
+       "2": 154379.17,
+       "3": 4.4,
+       "4": 531544.79,
+       "6": 5709.55
+      }
+     },
+     "43": {
+      "euros": 469050.72,
+      "eur_hab": 6.37,
+      "por_capitulo_euros": {
+       "1": 147341.49,
+       "2": 91704.83,
+       "3": 4.4,
+       "4": 230000.0
+      }
+     },
+     "431": {
+      "euros": 469050.72,
+      "eur_hab": 6.37,
+      "por_capitulo_euros": {
+       "1": 147341.49,
+       "2": 91704.83,
+       "3": 4.4,
+       "4": 230000.0
+      }
+     },
+     "4312": {
+      "euros": 313680.52,
+      "eur_hab": 4.26,
+      "por_capitulo_euros": {
+       "2": 83676.12,
+       "3": 4.4,
+       "4": 230000.0
+      }
+     },
+     "4313": {
+      "euros": 155370.2,
+      "eur_hab": 2.11,
+      "por_capitulo_euros": {
+       "1": 147341.49,
+       "2": 8028.71
+      }
+     },
+     "44": {
+      "euros": 301544.79,
+      "eur_hab": 4.1,
+      "por_capitulo_euros": {
+       "4": 301544.79
+      }
+     },
+     "441": {
+      "euros": 301544.79,
+      "eur_hab": 4.1,
+      "por_capitulo_euros": {
+       "4": 301544.79
+      }
+     },
+     "4411": {
+      "euros": 301544.79,
+      "eur_hab": 4.1,
+      "por_capitulo_euros": {
+       "4": 301544.79
+      }
+     },
+     "49": {
+      "euros": 120178.12,
+      "eur_hab": 1.63,
+      "por_capitulo_euros": {
+       "1": 51794.23,
+       "2": 62674.34,
+       "6": 5709.55
+      }
+     },
+     "491": {
+      "euros": 23216.8,
+      "eur_hab": 0.32,
+      "por_capitulo_euros": {
+       "2": 17507.25,
+       "6": 5709.55
+      }
+     },
+     "493": {
+      "euros": 96961.32,
+      "eur_hab": 1.32,
+      "por_capitulo_euros": {
+       "1": 51794.23,
+       "2": 45167.09
+      }
+     }
+    },
+    "2022": {
+     "13": {
+      "euros": 12646215.09,
+      "eur_hab": 171.77,
+      "por_capitulo_euros": {
+       "1": 9461932.57,
+       "2": 2949519.28,
+       "6": 234763.24
+      }
+     },
+     "130": {
+      "euros": 953956.27,
+      "eur_hab": 12.96,
+      "por_capitulo_euros": {
+       "1": 332353.28,
+       "2": 462684.5,
+       "6": 158918.49
+      }
+     },
+     "132": {
+      "euros": 8243994.46,
+      "eur_hab": 111.97,
+      "por_capitulo_euros": {
+       "1": 8165431.11,
+       "2": 59905.15,
+       "6": 18658.2
+      }
+     },
+     "133": {
+      "euros": 678326.33,
+      "eur_hab": 9.21,
+      "por_capitulo_euros": {
+       "1": 646222.35,
+       "2": 15514.88,
+       "6": 16589.1
+      }
+     },
+     "134": {
+      "euros": 344503.92,
+      "eur_hab": 4.68,
+      "por_capitulo_euros": {
+       "1": 151237.69,
+       "2": 158061.99,
+       "6": 35204.24
+      }
+     },
+     "135": {
+      "euros": 194891.13,
+      "eur_hab": 2.65,
+      "por_capitulo_euros": {
+       "1": 166688.14,
+       "2": 22809.78,
+       "6": 5393.21
+      }
+     },
+     "136": {
+      "euros": 2230542.98,
+      "eur_hab": 30.3,
+      "por_capitulo_euros": {
+       "2": 2230542.98
+      }
+     },
+     "4": {
+      "euros": 1532582.4,
+      "eur_hab": 20.82,
+      "por_capitulo_euros": {
+       "1": 146174.26,
+       "2": 505365.3,
+       "4": 800495.13,
+       "6": 80547.71
+      }
+     },
+     "43": {
+      "euros": 611303.61,
+      "eur_hab": 8.3,
+      "por_capitulo_euros": {
+       "1": 92261.56,
+       "2": 408864.73,
+       "4": 100000.0,
+       "6": 10177.32
+      }
+     },
+     "431": {
+      "euros": 611303.61,
+      "eur_hab": 8.3,
+      "por_capitulo_euros": {
+       "1": 92261.56,
+       "2": 408864.73,
+       "4": 100000.0,
+       "6": 10177.32
+      }
+     },
+     "4312": {
+      "euros": 491715.22,
+      "eur_hab": 6.68,
+      "por_capitulo_euros": {
+       "2": 381537.9,
+       "4": 100000.0,
+       "6": 10177.32
+      }
+     },
+     "4313": {
+      "euros": 119588.39,
+      "eur_hab": 1.62,
+      "por_capitulo_euros": {
+       "1": 92261.56,
+       "2": 27326.83
+      }
+     },
+     "44": {
+      "euros": 770865.52,
+      "eur_hab": 10.47,
+      "por_capitulo_euros": {
+       "4": 700495.13,
+       "6": 70370.39
+      }
+     },
+     "441": {
+      "euros": 770865.52,
+      "eur_hab": 10.47,
+      "por_capitulo_euros": {
+       "4": 700495.13,
+       "6": 70370.39
+      }
+     },
+     "4411": {
+      "euros": 770865.52,
+      "eur_hab": 10.47,
+      "por_capitulo_euros": {
+       "4": 700495.13,
+       "6": 70370.39
+      }
+     },
+     "49": {
+      "euros": 150413.27,
+      "eur_hab": 2.04,
+      "por_capitulo_euros": {
+       "1": 53912.7,
+       "2": 96500.57
+      }
+     },
+     "491": {
+      "euros": 52914.63,
+      "eur_hab": 0.72,
+      "por_capitulo_euros": {
+       "2": 52914.63
+      }
+     },
+     "493": {
+      "euros": 97498.64,
+      "eur_hab": 1.32,
+      "por_capitulo_euros": {
+       "1": 53912.7,
+       "2": 43585.94
+      }
+     }
+    },
+    "2023": {
+     "13": {
+      "euros": 14508347.68,
+      "eur_hab": 197.06,
+      "por_capitulo_euros": {
+       "1": 10185437.75,
+       "2": 4119112.58,
+       "3": 25134.16,
+       "6": 178663.19
+      }
+     },
+     "130": {
+      "euros": 1246290.64,
+      "eur_hab": 16.93,
+      "por_capitulo_euros": {
+       "1": 337655.69,
+       "2": 799562.37,
+       "6": 109072.58
+      }
+     },
+     "132": {
+      "euros": 8900761.58,
+      "eur_hab": 120.89,
+      "por_capitulo_euros": {
+       "1": 8758778.01,
+       "2": 76029.01,
+       "6": 65954.56
+      }
+     },
+     "133": {
+      "euros": 848569.13,
+      "eur_hab": 11.53,
+      "por_capitulo_euros": {
+       "1": 832167.09,
+       "2": 16402.04
+      }
+     },
+     "134": {
+      "euros": 1075599.89,
+      "eur_hab": 14.61,
+      "por_capitulo_euros": {
+       "1": 95557.89,
+       "2": 954907.84,
+       "3": 25134.16
+      }
+     },
+     "135": {
+      "euros": 206212.19,
+      "eur_hab": 2.8,
+      "por_capitulo_euros": {
+       "1": 161279.07,
+       "2": 41297.07,
+       "6": 3636.05
+      }
+     },
+     "136": {
+      "euros": 2230914.25,
+      "eur_hab": 30.3,
+      "por_capitulo_euros": {
+       "2": 2230914.25
+      }
+     },
+     "4": {
+      "euros": 899555.2,
+      "eur_hab": 12.22,
+      "por_capitulo_euros": {
+       "1": 156936.03,
+       "2": 199484.16,
+       "4": 543135.01
+      }
+     },
+     "43": {
+      "euros": 265960.9,
+      "eur_hab": 3.61,
+      "por_capitulo_euros": {
+       "1": 100967.2,
+       "2": 64993.7,
+       "4": 100000.0
+      }
+     },
+     "431": {
+      "euros": 265960.9,
+      "eur_hab": 3.61,
+      "por_capitulo_euros": {
+       "1": 100967.2,
+       "2": 64993.7,
+       "4": 100000.0
+      }
+     },
+     "4313": {
+      "euros": 265960.9,
+      "eur_hab": 3.61,
+      "por_capitulo_euros": {
+       "1": 100967.2,
+       "2": 64993.7,
+       "4": 100000.0
+      }
+     },
+     "44": {
+      "euros": 443135.01,
+      "eur_hab": 6.02,
+      "por_capitulo_euros": {
+       "4": 443135.01
+      }
+     },
+     "441": {
+      "euros": 443135.01,
+      "eur_hab": 6.02,
+      "por_capitulo_euros": {
+       "4": 443135.01
+      }
+     },
+     "4411": {
+      "euros": 443135.01,
+      "eur_hab": 6.02,
+      "por_capitulo_euros": {
+       "4": 443135.01
+      }
+     },
+     "49": {
+      "euros": 190459.29,
+      "eur_hab": 2.59,
+      "por_capitulo_euros": {
+       "1": 55968.83,
+       "2": 134490.46
+      }
+     },
+     "491": {
+      "euros": 131117.86,
+      "eur_hab": 1.78,
+      "por_capitulo_euros": {
+       "2": 131117.86
+      }
+     },
+     "493": {
+      "euros": 59341.43,
+      "eur_hab": 0.81,
+      "por_capitulo_euros": {
+       "1": 55968.83,
+       "2": 3372.6
+      }
+     }
+    },
+    "2024": {
+     "13": {
+      "euros": 16470817.35,
+      "eur_hab": 223.71,
+      "por_capitulo_euros": {
+       "1": 10851837.22,
+       "2": 4666387.18,
+       "3": 73653.97,
+       "6": 878938.98
+      }
+     },
+     "130": {
+      "euros": 1928557.17,
+      "eur_hab": 26.19,
+      "por_capitulo_euros": {
+       "1": 576296.9,
+       "2": 872381.41,
+       "6": 479878.86
+      }
+     },
+     "132": {
+      "euros": 9441481.1,
+      "eur_hab": 128.24,
+      "por_capitulo_euros": {
+       "1": 9128955.06,
+       "2": 68807.85,
+       "6": 243718.19
+      }
+     },
+     "133": {
+      "euros": 727896.89,
+      "eur_hab": 9.89,
+      "por_capitulo_euros": {
+       "1": 724346.64,
+       "2": 3550.25
+      }
+     },
+     "134": {
+      "euros": 1856791.92,
+      "eur_hab": 25.22,
+      "por_capitulo_euros": {
+       "1": 213047.63,
+       "2": 1414748.39,
+       "3": 73653.97,
+       "6": 155341.93
+      }
+     },
+     "135": {
+      "euros": 277224.66,
+      "eur_hab": 3.77,
+      "por_capitulo_euros": {
+       "1": 209190.99,
+       "2": 68033.67
+      }
+     },
+     "136": {
+      "euros": 2238865.61,
+      "eur_hab": 30.41,
+      "por_capitulo_euros": {
+       "2": 2238865.61
+      }
+     },
+     "4": {
+      "euros": 608006.55,
+      "eur_hab": 8.26,
+      "por_capitulo_euros": {
+       "1": 125628.61,
+       "2": 255933.43,
+       "4": 220394.81,
+       "6": 6049.7
+      }
+     },
+     "43": {
+      "euros": 253904.67,
+      "eur_hab": 3.45,
+      "por_capitulo_euros": {
+       "1": 54508.71,
+       "2": 93346.26,
+       "4": 100000.0,
+       "6": 6049.7
+      }
+     },
+     "431": {
+      "euros": 253904.67,
+      "eur_hab": 3.45,
+      "por_capitulo_euros": {
+       "1": 54508.71,
+       "2": 93346.26,
+       "4": 100000.0,
+       "6": 6049.7
+      }
+     },
+     "4313": {
+      "euros": 253904.67,
+      "eur_hab": 3.45,
+      "por_capitulo_euros": {
+       "1": 54508.71,
+       "2": 93346.26,
+       "4": 100000.0,
+       "6": 6049.7
+      }
+     },
+     "44": {
+      "euros": 136447.14,
+      "eur_hab": 1.85,
+      "por_capitulo_euros": {
+       "2": 16052.33,
+       "4": 120394.81
+      }
+     },
+     "441": {
+      "euros": 136447.14,
+      "eur_hab": 1.85,
+      "por_capitulo_euros": {
+       "2": 16052.33,
+       "4": 120394.81
+      }
+     },
+     "4411": {
+      "euros": 136447.14,
+      "eur_hab": 1.85,
+      "por_capitulo_euros": {
+       "2": 16052.33,
+       "4": 120394.81
+      }
+     },
+     "49": {
+      "euros": 217654.74,
+      "eur_hab": 2.96,
+      "por_capitulo_euros": {
+       "1": 71119.9,
+       "2": 146534.84
+      }
+     },
+     "491": {
+      "euros": 109701.1,
+      "eur_hab": 1.49,
+      "por_capitulo_euros": {
+       "2": 109701.1
+      }
+     },
+     "493": {
+      "euros": 107953.64,
+      "eur_hab": 1.47,
+      "por_capitulo_euros": {
+       "1": 71119.9,
+       "2": 36833.74
+      }
+     }
+    }
+   },
+   "media_2021_2024_eur_hab": {
+    "13": 187.8,
+    "130": 16.12,
+    "132": 117.05,
+    "133": 9.49,
+    "134": 12.21,
+    "135": 2.62,
+    "136": 30.32,
+    "4": 13.35,
+    "43": 5.43,
+    "431": 5.43,
+    "4312": 2.73,
+    "4313": 2.7,
+    "44": 5.61,
+    "441": 5.61,
+    "4411": 5.61,
+    "49": 2.3,
+    "491": 1.08,
+    "493": 1.23
+   }
+  }
+ }
+}

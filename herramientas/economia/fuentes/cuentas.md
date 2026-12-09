@@ -89,7 +89,8 @@ gasto total en los once municipios y los cuatro años, y no hay áreas fuera del
 reparto entre áreas depende de cómo etiquete cada ayuntamiento, igual que con la limpieza:
 
 - **Área 4 (actuaciones económicas)** no es comparable: Parla apunta ahí el tranvía
-  (política 44, transporte público, ~104 €/hab) y Pinto las vías públicas (política 45,
+  (política 44, transporte público, ~104 €/hab; desglose por programa y pruebas de que es el
+  tranvía en `transporte.md`) y Pinto las vías públicas (política 45,
   ~127 €/hab), que los demás llevan a la política 15, en el área 1. Leganés y Móstoles salen
   con 5-7 €.
 - **Áreas 1 y 9** absorben lo que las demás no recogen (el área 9 es un cajón: administración

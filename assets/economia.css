@@ -73,3 +73,45 @@
 /* La pobreza por edad (economia.js, pobreza()): la rejilla de la espera de
    sanidad, con la línea de la Comunidad bajo cada grupo, a todo lo ancho. */
 .pobreza-edad__com { grid-column: 1 / -1; margin-top: .45rem; font-size: .8125rem; line-height: 1.4; color: var(--ink-3); }
+
+/* ── En qué gasta (economia.js, enQueGasta()): el reparto en euros ──────
+   Cada barra mide lo que suma su ciudad, con un borde fino para que se vea
+   dónde acaba aunque la última parte sea clara; la raya discontinua es la
+   media de la Comunidad sin Madrid capital. Seis partes, seis tonos. */
+.reparto__suma { margin-left: .5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.reparto--absoluto .reparto__barra { outline: 1px solid currentColor; outline-offset: -1px; }
+.reparto--absoluto .reparto__s--1 { --k: 78%; }
+.reparto--absoluto .reparto__s--2 { --k: 58%; }
+.reparto--absoluto .reparto__s--3 { --k: 42%; }
+.reparto--absoluto .reparto__s--4 { --k: 28%; }
+.reparto__s--5 { --k: 16%; }
+.reparto__pista { position: relative; }
+.reparto__media {
+  position: absolute;
+  top: -.2rem; bottom: -.2rem;
+  margin-left: -1px;
+  border-left: 2px dashed var(--ink);
+  pointer-events: none;
+}
+.reparto__ley { margin-top: .6rem; font-size: .8125rem; color: var(--ink-2); }
+.reparto__ley-marca {
+  display: inline-block;
+  width: 0; height: .9rem;
+  margin-right: .5rem;
+  border-left: 2px dashed var(--ink);
+  vertical-align: -.15rem;
+}
+.reparto__detalle { display: block; margin-top: .1rem; padding-left: 1.2rem; font-size: .75rem; line-height: 1.35; color: var(--ink-3); }
+.reparto__tabla tbody th { vertical-align: top; }
+.reparto__tabla--tres td { width: 5.5rem; }
+.reparto__tabla .reparto__th--media, .reparto__tabla .reparto__td--media { font-weight: 400; color: var(--ink-3); }
+.reparto__tabla .reparto__total th, .reparto__tabla .reparto__total td { font-weight: 700; color: var(--ink); }
+.reparto__tabla .reparto__total .reparto__td--referencia { color: var(--ref); }
+.reparto__tabla .reparto__total .reparto__td--media { color: var(--ink-3); }
+.reparto__tip-media { color: var(--ink-3); }
+@media (max-width: 30rem) {
+  .reparto__tabla--tres td { width: 3.9rem; }
+  .reparto__tabla--tres thead th { font-size: .75rem; }
+  .reparto__detalle { padding-left: 0; }
+}
+.eco #en-que-gasta[hidden] { display: none; }

@@ -904,6 +904,42 @@ const CIFRAS = {
     pie: (id) => pieCiudad(serieDinero('comunidad'), id) + '. ' + fuenteConprel,
     desc: (n, a, b, id) => `La Comunidad de Madrid transfiere ${a} euros por habitante al año para invertir al ayuntamiento de Parla y ${b} al de ${n}. ${estadoUe(id, n)}`
   },
+  /* En qué gasta el ayuntamiento y las huellas de la deuda (assets/economia.js, enQueGasta() y huellas()). */
+  'en-que-gasta': {
+    titulo: 'Todo lo que gasta el ayuntamiento, euros por habitante al año',
+    seccion: 'Economía', unidad: ' €',
+    v: cifraSerie(serieDinero('gasto')),
+    linea: (id) => eurHab(cuentas(id).areas[0]) + ' € para pagar la deuda (área 0)',
+    pos: () => puestoEco((id) => cuentas(id).areas[0]).replace('Parla', 'En pagar la deuda, Parla'),
+    pie: (id) => pieCuenta('Gasto por habitante, por áreas de la clasificación por programas, media de 2021 a 2024', id) + '. ' + fuenteConprel,
+    desc: (n, a, b, id) => `El ayuntamiento de Parla gasta ${a} euros por vecino al año, y ${eurHab(cuentas(D.REFERENCIA).areas[0])} de ellos van a pagar la deuda; el de ${n}, ${b}, y ${eurHab(cuentas(id).areas[0])} para la deuda. Media de 2021 a 2024.`
+  },
+  demora: {
+    titulo: 'Intereses por pagar tarde y otros gastos financieros, euros por habitante al año',
+    seccion: 'Economía', unidad: ' €',
+    v: (id) => eurHab(cuentas(id).demora),
+    pos: () => puestoEco((id) => cuentas(id).demora),
+    pie: (id) => pieCuenta('Intereses de demora y otros gastos financieros (artículo 35 del capítulo 3 de gastos), media de 2021 a 2024', id) + '. ' + fuenteConprel,
+    desc: (n, a, b) => `El ayuntamiento de Parla paga ${a} euros por habitante al año en intereses por pagar tarde y otros gastos financieros; el de ${n}, ${b}. Media de 2021 a 2024.`
+  },
+  prestamos: {
+    titulo: 'Préstamos recibidos de 2021 a 2024, sumados, euros por habitante',
+    seccion: 'Economía', unidad: ' €',
+    v: (id) => eurHab(cuentas(id).prestamosSuma),
+    pos: () => puestoEco((id) => cuentas(id).prestamosSuma),
+    pie: (id) => (id === 'pozuelo' ? 'Pasivos financieros (capítulo 9 de ingresos), suma de 2021 a 2024 (Pozuelo de Alarcón, solo 2021 y 2024)'
+      : 'Pasivos financieros (capítulo 9 de ingresos), suma de 2021 a 2024') + '. ' + fuenteConprel,
+    desc: (n, a, b) => `De 2021 a 2024, el ayuntamiento de Parla recibió ${a} euros por habitante en préstamos; el de ${n}, ${b}.`
+  },
+  /* Lo que el Estado se queda de la participación en sus tributos para cobrarse deudas: sin dato, sin página. */
+  'pie-retenida': {
+    titulo: 'Lo que el Estado se queda para cobrarse deudas, euros por habitante al año',
+    seccion: 'Economía', unidad: ' €',
+    v: (id) => (cuentas(id).retenciones ? eurHab(cuentas(id).retenciones.media) : null),
+    pos: () => puestoEco((id) => cuentas(id).retenciones.media),
+    pie: () => 'Retenciones de la participación en los tributos del Estado, media de 2021 a 2024. ' + fuenteEco('pie'),
+    desc: (n, a, b) => `Para cobrarse deudas, el Estado se queda ${a} euros por habitante al año de lo que le toca al ayuntamiento de Parla de sus impuestos; del de ${n}, ${b}. Media de 2021 a 2024.`
+  },
   personas: {
     titulo: 'Personas con discapacidad reconocida por cada 1.000 vecinos',
     seccion: 'Inclusión', unidad: '',
@@ -1266,7 +1302,8 @@ for (const m of D.MUNICIPIOS) {
     ['edad', `../economia/?ir=pobreza-edad`, 'La pobreza por edad en Parla y en ' + m.nombre],
     ['vulnerables', `../economia/?ir=vulnerables`, 'Los barrios vulnerables de Parla y de ' + m.nombre],
     ['produce', `../economia/?ir=dinero-pib`, 'Lo que se produce en Parla y en ' + m.nombre],
-    ['inversion', `../economia/?ir=dinero-inversion`, 'Lo que construye el ayuntamiento en Parla y en ' + m.nombre],
+    /* La inversión va en las huellas de la deuda, con el id de siempre (dinero-inversion). */
+    ['inversion', `../economia/?ir=dinero-inversion`, 'Lo que invierte el ayuntamiento de Parla y el de ' + m.nombre],
     ['gasto', `../economia/?ir=dinero-gasto`, 'Lo que gasta el ayuntamiento en Parla y en ' + m.nombre],
     ['deuda', `../economia/?ir=dinero-deuda`, 'La deuda del ayuntamiento de Parla y la del de ' + m.nombre],
     ['pmp', `../economia/?ir=pmp`, 'Lo que tarda en pagar el ayuntamiento de Parla y el de ' + m.nombre],
@@ -1285,6 +1322,10 @@ for (const m of D.MUNICIPIOS) {
     ['deuda-anual', `../economia/?ir=dinero-deuda-anual`, 'Lo que se va en la deuda cada año en Parla y en ' + m.nombre],
     ['ingresos-propios', `../economia/?ir=ingresos-propios`, 'Lo que recauda el ayuntamiento de Parla y el de ' + m.nombre],
     ['comunidad', `../economia/?ir=dinero-comunidad`, 'Lo que pone la Comunidad para invertir en Parla y en ' + m.nombre],
+    ['en-que-gasta', `../economia/?ir=en-que-gasta`, 'En qué gasta el ayuntamiento de Parla y el de ' + m.nombre],
+    ['demora', `../economia/?ir=huella-demora`, 'Lo que paga por pagar tarde el ayuntamiento de Parla y el de ' + m.nombre],
+    ['prestamos', `../economia/?ir=huella-prestamos`, 'Los préstamos que pide el ayuntamiento de Parla y el de ' + m.nombre],
+    ['pie-retenida', `../economia/?ir=huella-pie`, 'Lo que el Estado le retiene al ayuntamiento de Parla y al de ' + m.nombre],
     ['consultas', `../sanidad/?ir=espera-consultas`, 'La primera consulta con el especialista en Parla y en ' + m.nombre],
     ['pruebas', `../sanidad/?ir=espera-pruebas`, 'La espera para una prueba en Parla y en ' + m.nombre]]) {
     const p = await previa(clave, m);

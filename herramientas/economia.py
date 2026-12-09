@@ -133,11 +133,15 @@ def empresas(e):
     }
 
 
+AREAS = ('area_0_deuda_publica', 'area_1_servicios_publicos_basicos', 'area_2_proteccion_promocion_social',
+         'area_3_bienes_publicos_preferentes', 'area_4_actuaciones_economicas', 'area_9_actuaciones_generales')
+
+
 def cuentas(c):
     m = c['media_2021_2024']
     r24 = c['por_anio'].get('2024', {}).get('por_habitante', {})
     pmp = c['pmp']
-    return {
+    r = {
         'intereses': m['g3_intereses'],
         'demora': m['g3_art35_intereses_demora_otros'],
         'amortizacion': m['g9_amortizacion'],
@@ -157,11 +161,50 @@ def cuentas(c):
                            for a in ('2021', '2024') if a in c['por_anio']},
         'prestamos2223': sum(c['por_anio'][a]['euros']['i9_pasivos_financieros']
                              for a in ('2022', '2023') if a in c['por_anio']),
+        # En qué gasta, por áreas de la clasificación por programas (0, 1, 2, 3, 4 y 9,
+        # en ese orden); suman el gasto total. Y las huellas de la deuda, con su desglose
+        # por año, que la media sola esconde (el 2022 de Parla, los préstamos de 2023).
+        'gasto': m['gasto_total'],
+        'areas': [m[k] for k in AREAS],
+        'inversion': m['g6_inversion'],
+        'anios': {a: {'demora': c['por_anio'][a]['por_habitante']['g3_art35_intereses_demora_otros'],
+                      'demoraEuros': c['por_anio'][a]['euros']['g3_art35_intereses_demora_otros'],
+                      'inversion': c['por_anio'][a]['por_habitante']['g6_inversion'],
+                      'prestamos': c['por_anio'][a]['por_habitante']['i9_pasivos_financieros'],
+                      'prestamosEuros': c['por_anio'][a]['euros']['i9_pasivos_financieros'],
+                      'remanenteEuros': c['por_anio'][a]['euros']['remanente_gg_ajustado']}
+                  for a in sorted(c['por_anio'])},
+        # Préstamos recibidos (capítulo 9 de ingresos), sumados en los años publicados.
+        'prestamosSuma': round(sum(c['por_anio'][a]['por_habitante']['i9_pasivos_financieros']
+                                   for a in c['por_anio']), 2),
         'pmp': pmp['media_12_meses_dias'],
         'pmpUltimo': pmp['ultimo_pmp_dias'],
         'pmpPeriodo': pmp['ultimo_periodo'],
         'pmpN': pmp['n_periodos'],
     }
+    return r
+
+
+def transporte(t):
+    """Política de gasto 44 (transporte público), € por habitante: media 2021-2024 y cada año
+    (fuentes/transporte.json; en Parla, el tranvía)."""
+    return {'media': t['media_2021_2024_eur_hab'].get('44', 0.0),
+            'anios': {a: x.get('44', {}).get('eur_hab', 0.0) for a, x in sorted(t['por_anio'].items())}}
+
+
+def retenciones(p):
+    """Lo que el Estado retiene de la participación en sus tributos para cobrarse deudas
+    (compensación de deudas + otras retenciones; fuera los reintegros de liquidaciones
+    negativas y la retención del art. 36), € por habitante: media 2021-2024 y cada año,
+    2025 incluido, con los meses en que se retuvo el 50 % de la entrega."""
+    anios = {}
+    for a, x in sorted(p['por_anio'].items()):
+        meses = sorted(mm for mm, v in p['por_mes'].items() if mm.startswith(a))
+        mitad = [mm for mm in meses if p['por_mes'][mm][0] and
+                 abs((p['por_mes'][mm][2] + p['por_mes'][mm][3]) / p['por_mes'][mm][0] - 0.5) < 0.001]
+        anios[a] = {'hab': x['por_habitante']['retenciones_deuda'], 'euros': x['euros']['retenciones_deuda'],
+                    'mitad': len(mitad)}
+    return {'media': p['media_2021_2024']['retenciones_deuda'], 'anios': anios}
 
 
 def pobreza(po, i, r):
@@ -184,7 +227,8 @@ def sin_nacionalidad(r):
 
 
 def main():
-    tr, re, em, cu, oc, po = (leer(n) for n in ('trabajo', 'renta', 'empresas', 'cuentas', 'ocupacion', 'pobreza'))
+    tr, re, em, cu, oc, po, pe, tp = (leer(n) for n in ('trabajo', 'renta', 'empresas', 'cuentas', 'ocupacion', 'pobreza',
+                                                        'pie', 'transporte'))
 
     ciudades = {}
     for i in IDS:
@@ -196,6 +240,10 @@ def main():
         }
         if cu and i in cu:
             c['cuentas'] = cuentas(cu[i])
+            if pe and i in pe:
+                c['cuentas']['retenciones'] = retenciones(pe[i])
+            if tp and i in tp['municipios']:
+                c['cuentas']['transporte'] = transporte(tp['municipios'][i])
         if po:
             c['pobreza'] = pobreza(po, i, re[i])
         ciudades[i] = c
@@ -231,6 +279,15 @@ def main():
         fuentes['pmp'] = ['Ministerio de Hacienda · Periodo medio de pago a proveedores de las entidades locales, '
                           'septiembre de 2025 a agosto de 2026', cu['_meta']['fuentes']['pmp_consulta']]
 
+    if pe:
+        fuentes['pie'] = ['Ministerio de Hacienda · Entregas a cuenta de la participación en los tributos del Estado, 2021 a 2025',
+                          pe['_meta']['fuentes']['pagina']]
+
+    if tp:
+        # Lo que dice el ayuntamiento de lo que paga por el tranvía (detalle en fuentes/transporte.md).
+        fuentes['tranvia'] = ['Madridiario · Entrevista al alcalde de Parla sobre el tranvía, 15 de febrero de 2022',
+                              'https://www.madridiario.es/ramon-jurado-ayuntamiento-parla-alcalde-entrevista']
+
     if po:
         for k, (txt, url) in po['_meta']['fuentes'].items():
             if k != 'nacionalidad':
@@ -246,8 +303,15 @@ def main():
     }
     if cu and 'media' in cu:
         salida['media'] = {k: {c: cu['media'][k]['media_2021_2024'][c]
-                               for c in ('g3_intereses', 'deuda_3_mas_9', 'i123_propios', 'i4_art42_estado')}
+                               for c in ('g3_intereses', 'deuda_3_mas_9', 'i123_propios', 'i4_art42_estado',
+                                         'gasto_total', 'g6_inversion', 'g3_art35_intereses_demora_otros')}
                            for k in ('con_capital', 'sin_capital')}
+        for k in ('con_capital', 'sin_capital'):
+            mm = cu['media'][k]
+            salida['media'][k]['areas'] = [mm['media_2021_2024'][a] for a in AREAS]
+            salida['media'][k]['prestamosSuma'] = round(sum(x['i9_pasivos_financieros']
+                                                            for x in mm['por_anio'].values()), 2)
+
 
     if po:
         salida['pobreza'] = {

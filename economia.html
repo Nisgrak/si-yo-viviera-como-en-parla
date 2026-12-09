@@ -248,6 +248,19 @@
     <div class="dinero" id="ayto-fichas"></div>
     <div class="dinero dinero--contexto" id="ayto-mas"></div>
     <p class="dinero__cierre" id="ayto-cierre"></p>
+
+    <!-- En qué gasta, por áreas (economia.js, enQueGasta()): la barra de cada
+         ciudad mide su gasto total, partida por áreas; debajo, las huellas de la deuda. -->
+    <div id="en-que-gasta" hidden>
+      <h3 class="bloque__h3" id="en-que-gasta-h">En qué gasta el ayuntamiento, por vecino</h3>
+      <p class="bloque__intro" id="en-que-gasta-txt"></p>
+      <div class="reparto reparto--absoluto" id="en-que-gasta-reparto"></div>
+      <p class="cautela" id="en-que-gasta-nota"></p>
+      <div class="seccion__botones" id="en-que-gasta-botones"></div>
+      <h3 class="bloque__h3" id="huellas">Las huellas de la deuda</h3>
+      <p class="bloque__intro" id="huellas-txt"></p>
+      <div class="dinero dinero--contexto" id="huellas-fichas"></div>
+    </div>
   </div>
 </section>
 
@@ -285,6 +298,34 @@
         media de los ejercicios de 2021 a 2024, porque la inversión cambia mucho de un año a otro.
         La deuda viva y el remanente de tesorería son saldos a 31 de diciembre, así que va el último
         publicado, y el plazo de pago es la media de los últimos doce meses.
+      </p>
+
+      <h3>En qué gasta el ayuntamiento y las huellas de la deuda</h3>
+      <p>
+        El reparto sale de la clasificación por programas de las mismas liquidaciones: el primer
+        número de cada programa es su área (Orden EHA/3565/2008). Las seis áreas suman, al céntimo,
+        el gasto total de cada ciudad y cada año. Cada ayuntamiento elige el programa de cada gasto,
+        así que las áreas 1, 4 y 9 se comparan con cautela. El transporte público es la política 44.
+        En Parla, casi todo son transferencias de capital en «otro transporte de viajeros» (programa
+        4412) y, en 2022, 29,8 millones más en «infraestructuras del transporte» (442): por vecino,
+        77&nbsp;€ en 2021, 283 en 2022, 35 en 2023 y 23 en 2024. El alcalde dijo en 2022 que el
+        tranvía le cuesta al ayuntamiento unos 13 millones al año, casi 10 por la obra
+        (<a data-fuente="tranvia" href="#">Madridiario</a>). En 2023 y 2024 la liquidación recoge
+        mucho menos, 4,8 y 3,1 millones, sin decir por qué.
+      </p>
+      <p>
+        Las huellas de la deuda van por capítulos, que no dependen de esa elección: lo que se paga
+        por pagar tarde es el artículo 35 del capítulo 3 de gastos; los préstamos, el capítulo 9 de
+        ingresos, sumado de 2021 a 2024 porque llegan de golpe; la inversión, el capítulo 6 de
+        gastos. Las medias de la Comunidad suman todos los ayuntamientos de la provincia con
+        liquidación publicada y los dividen por su población de cada año.
+      </p>
+      <p>
+        Lo que el Estado se queda para cobrarse deudas sale de las entregas a cuenta mensuales de la
+        participación en sus tributos: la retención por compensación de deudas más las otras
+        retenciones, sumadas por año. Quedan fuera las devoluciones de liquidaciones negativas, la
+        retención por no mandar las cuentas y la liquidación definitiva de cada año. No se suma a
+        «Pagar la deuda», porque puede estar ya en los capítulos 3 y 9.
       </p>
 
       <h3>Lo que paga un vecino</h3>
